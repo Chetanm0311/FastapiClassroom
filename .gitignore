@@ -1,0 +1,21 @@
+# Python virtual environments (everyone creates their own: python3 -m venv venv)
+venv/
+.venv/
+env/
+
+# Python caches
+__pycache__/
+*.py[cod]
+
+# Databases created while running the examples
+*.db
+*.sqlite3
+
+# Secrets / local settings
+.env
+.env.*
+
+# OS / editor files
+.DS_Store
+.idea/
+.vscode/

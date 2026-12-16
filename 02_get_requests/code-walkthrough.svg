@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" width="800" height="360" font-family="Arial, sans-serif">
+  <rect width="800" height="360" rx="16" fill="#1e1e2e"/>
+  <text x="400" y="34" font-size="20" text-anchor="middle" fill="#f9e2af" font-weight="bold">🧑‍🍳 GET ka code: line by line</text>
+
+  <rect x="20" y="55" width="480" height="270" rx="10" fill="#11111b"/>
+
+  <rect x="26" y="78" width="468" height="30" rx="5" fill="#f9e2af" opacity="0">
+    <animate attributeName="opacity" dur="15s" repeatCount="indefinite" values="0;0;0.35;0.35;0;0" keyTimes="0;0;0.01;0.19;0.2;1"/></rect>
+  <rect x="26" y="138" width="468" height="30" rx="5" fill="#f9e2af" opacity="0">
+    <animate attributeName="opacity" dur="15s" repeatCount="indefinite" values="0;0;0.35;0.35;0;0" keyTimes="0;0.2;0.21;0.39;0.4;1"/></rect>
+  <rect x="26" y="198" width="468" height="30" rx="5" fill="#f9e2af" opacity="0">
+    <animate attributeName="opacity" dur="15s" repeatCount="indefinite" values="0;0;0.35;0.35;0;0" keyTimes="0;0.4;0.41;0.59;0.6;1"/></rect>
+  <rect x="26" y="228" width="468" height="30" rx="5" fill="#f9e2af" opacity="0">
+    <animate attributeName="opacity" dur="15s" repeatCount="indefinite" values="0;0;0.35;0.35;0;0" keyTimes="0;0.6;0.61;0.79;0.8;1"/></rect>
+  <rect x="26" y="258" width="468" height="30" rx="5" fill="#f9e2af" opacity="0">
+    <animate attributeName="opacity" dur="15s" repeatCount="indefinite" values="0;0;0.35;0.35;0;0" keyTimes="0;0.8;0.81;0.99;1;1"/></rect>
+
+  <g font-family="Menlo, Consolas, monospace" font-size="16" fill="#cdd6f4">
+    <text x="40" y="100">from fastapi import FastAPI</text>
+    <text x="40" y="160">app = FastAPI()</text>
+    <text x="40" y="220">@app.get("/drinks/{drink_id}")</text>
+    <text x="40" y="250">def get_drink(drink_id: int):</text>
+    <text x="40" y="280" xml:space="preserve">    return {"id": drink_id}</text>
+  </g>
+
+  <g font-size="16" fill="#a6e3a1">
+    <g opacity="0">
+      <text x="520" y="120" font-size="30">🛒</text>
+      <text x="520" y="160">FastAPI ko dukaan</text><text x="520" y="182">se mangwaya.</text>
+      <animate attributeName="opacity" dur="15s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0;0.01;0.19;0.2;1"/></g>
+    <g opacity="0">
+      <text x="520" y="120" font-size="30">🏪</text>
+      <text x="520" y="160">Café khola.</text><text x="520" y="182">app = poori dukaan.</text>
+      <animate attributeName="opacity" dur="15s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.2;0.21;0.39;0.4;1"/></g>
+    <g opacity="0">
+      <text x="520" y="120" font-size="30">🪧</text>
+      <text x="520" y="160">Board lagaya:</text><text x="520" y="182">"GET /drinks/kuch"</text><text x="520" y="204">{drink_id} = khali jagah.</text>
+      <animate attributeName="opacity" dur="15s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.4;0.41;0.59;0.6;1"/></g>
+    <g opacity="0">
+      <text x="520" y="120" font-size="30">👨‍🍳</text>
+      <text x="520" y="160">Cook ko kaam diya.</text><text x="520" y="182">: int = sirf number</text><text x="520" y="204">chalega. "banana" ❌</text>
+      <animate attributeName="opacity" dur="15s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.6;0.61;0.79;0.8;1"/></g>
+    <g opacity="0">
+      <text x="520" y="120" font-size="30">🍵</text>
+      <text x="520" y="160">Thali mein dict</text><text x="520" y="182">parosa. FastAPI use</text><text x="520" y="204">khud JSON bana dega!</text>
+      <animate attributeName="opacity" dur="15s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.8;0.81;0.99;1;1"/></g>
+  </g>
+
+  <text x="400" y="348" font-size="14" text-anchor="middle" fill="#9399b2">Sirf 5 line mein ek poora GET API 🎉</text>
+</svg>

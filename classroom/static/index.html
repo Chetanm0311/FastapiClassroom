@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>☕ Chai Café Classroom</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Optional (needs internet): code colors + Mermaid diagrams. The app works without them. -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="brand">☕ Chai Café Classroom</div>
+    <div class="spacer"></div>
+    <span id="srv-pill" class="pill off">server band</span>
+    <div class="fs">
+      <button id="fs-minus" title="Chhota text">A−</button>
+      <button id="fs-plus" title="Bada text">A+</button>
+    </div>
+  </header>
+
+  <div id="layout">
+    <nav id="sidebar"></nav>
+    <main>
+      <div id="tabs">
+        <button data-tab="lesson">📖 Lesson</button>
+        <button data-tab="code">💻 Code</button>
+        <button data-tab="play">🧪 Playground</button>
+        <button data-tab="exercise" style="display:none">✍️ Exercise</button>
+        <div class="spacer"></div>
+        <span class="hint">← → se module badlo</span>
+      </div>
+      <section id="lesson" class="panel"></section>
+      <section id="code" class="panel"></section>
+      <section id="play" class="panel"></section>
+      <section id="exercise" class="panel"></section>
+      <section id="lab" class="panel"></section>
+    </main>
+  </div>
+
+  <script src="labs.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
