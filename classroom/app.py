@@ -25,12 +25,17 @@ from pydantic import BaseModel, Field
 import labs_api
 
 from exercises import GROUPS
-from judge import judge_test, run_student_code, runner_step
+from judge import judge_func_test, judge_test, run_func_code, run_student_code, runner_step
 
 ROOT = Path(__file__).resolve().parent.parent
 STATIC = Path(__file__).resolve().parent / "static"
 PORT_RANGE = range(8001, 8021)  # the module being taught runs on the first free port here
-MODULE_RE = re.compile(r"^\d{2}_[a-z_]+$")
+# Three tracks. FastAPI modules live at the repo root; RAG and MCP modules in their own folders.
+TRACKS = {
+    "fastapi": {"title": "FastAPI", "emoji": "⚡", "root": ROOT, "pattern": re.compile(r"^\d{2}_[a-z_]+$")},
+    "rag": {"title": "RAG", "emoji": "📚", "root": ROOT / "tracks" / "rag", "pattern": re.compile(r"^rag_\d{2}_[a-z0-9_]+$")},
+    "mcp": {"title": "MCP", "emoji": "🔌", "root": ROOT / "tracks" / "mcp", "pattern": re.compile(r"^mcp_\d{2}_[a-z0-9_]+$")},
+}
 IMAGE_EXT = {".svg", ".png", ".jpg", ".jpeg", ".gif", ".webp"}
 LOG_FILE = Path(tempfile.gettempdir()) / "fastapi_classroom_server.log"
 
@@ -121,12 +126,10 @@ def is_running() -> bool:
 
 
 def module_dir(mid: str) -> Path:
-    if not MODULE_RE.match(mid):
-        raise HTTPException(404, "Module nahi mila")
-    d = ROOT / mid
-    if not d.is_dir():
-        raise HTTPException(404, "Module nahi mila")
-    return d
+    for track in TRACKS.values():
+        if track["pattern"].match(mid) and (track["root"] / mid).is_dir():
+            return track["root"] / mid
+    raise HTTPException(404, "Module nahi mila")
 
 
 def port_in_use(port: int) -> bool:
@@ -160,8 +163,12 @@ def fix_markdown(text: str) -> str:
     return "\n".join(out)
 
 
-def list_modules() -> list[Path]:
-    return sorted(p for p in ROOT.iterdir() if p.is_dir() and MODULE_RE.match(p.name))
+def list_modules() -> list[tuple[str, Path]]:
+    found = []
+    for name, track in TRACKS.items():
+        if track["root"].is_dir():
+            found += [(name, p) for p in sorted(track["root"].iterdir()) if p.is_dir() and track["pattern"].match(p.name)]
+    return found
 
 
 def readme_title(d: Path) -> str:
@@ -184,17 +191,36 @@ async def lifespan(_: FastAPI):
 app = FastAPI(title="Chai Café Classroom", lifespan=lifespan)
 
 
+sys.path.insert(0, str(ROOT / "tracks" / "rag"))
+import minirag  # noqa: E402  (Ollama helpers live in the RAG toolkit)
+
+
+@app.get("/api/ollama")
+def ollama_info():
+    """Is the local Ollama ready? The header pill and the Inspector's 'ask the model' box use this."""
+    status = minirag.ollama_status()
+    return {**status, "ready": bool(status["chat_model"] and status["embed_model"]), "can_chat": bool(status["chat_model"])}
+
+
+@app.get("/api/tracks")
+def tracks():
+    return [{"id": k, "title": t["title"], "emoji": t["emoji"]} for k, t in TRACKS.items()]
+
+
 @app.get("/api/modules")
 def modules():
     result = []
-    for d in list_modules():
-        number, _, rest = d.name.partition("_")
+    for track, d in list_modules():
+        parts = d.name.split("_")
+        skip = 1 if track == "fastapi" else 2     # rag_01_chunking -> number "01", short "Chunking"
         result.append({
             "id": d.name,
-            "number": number,
-            "short": rest.replace("_", " ").title(),
+            "track": track,
+            "number": parts[skip - 1],
+            "short": " ".join(parts[skip:]).title(),
             "title": readme_title(d),
-            "can_run": (d / "main.py").exists(),
+            "can_run": track == "fastapi" and (d / "main.py").exists(),
+            "has_demo": (d / "demo.py").exists(),
             "has_exercise": d.name in GROUPS,
             "presets": PRESETS.get(d.name, []),
         })
@@ -217,6 +243,24 @@ def lesson(mid: str):
 def code(mid: str):
     d = module_dir(mid)
     return {"files": {p.name: p.read_text(encoding="utf-8") for p in sorted(d.glob("*.py"))}}
+
+
+@app.post("/api/modules/{mid}/demo")
+def run_demo(mid: str):
+    """Run the module's own demo.py (our code, not student code) and return what it prints."""
+    d = module_dir(mid)
+    if not (d / "demo.py").exists():
+        raise HTTPException(400, "Is module mein demo nahi hai")
+    started = time.time()
+    try:
+        r = subprocess.run([sys.executable, "demo.py"], cwd=d, capture_output=True, text=True, timeout=40,
+                           env={**os.environ, "PYTHONUNBUFFERED": "1", "PYTHONIOENCODING": "utf-8"})
+    except subprocess.TimeoutExpired:
+        return {"output": "⏱️ Demo 40 second mein khatam nahi hua.", "exit_code": -1, "seconds": 40}
+    output = r.stdout
+    if r.returncode != 0 and r.stderr.strip():
+        output += "\n--- error ---\n" + r.stderr[-1500:]
+    return {"output": output[-20000:], "exit_code": r.returncode, "seconds": round(time.time() - started, 1)}
 
 
 @app.get("/files/{mid}/{name}")
@@ -334,6 +378,21 @@ def _find(mid: str, eid: str) -> dict:
     raise HTTPException(404, "Exercise nahi mila")
 
 
+def run_func_exercise(group: dict, ex: dict, student_code: str) -> dict:
+    """Function exercises: call the student's functions and compare with the expected values."""
+    ran = run_func_code(student_code, ex["tests"], group.get("files"))
+    total = len(ex["tests"])
+    if ran["error"]:
+        return {"error": ran["error"], "results": [], "passed": 0, "total": total, "all_passed": False, "server_error": ""}
+    results, passed, required_ok = [], 0, True
+    for test, entry in zip(ex["tests"], ran["tests"]):
+        problem = judge_func_test(test, entry)
+        passed += not problem
+        required_ok = required_ok and (not problem or test["bonus"])
+        results.append({"label": test["label"], "summary": test["expr"], "ok": not problem, "bonus": test["bonus"], "detail": problem})
+    return {"error": None, "results": results, "passed": passed, "total": total, "all_passed": required_ok, "server_error": ""}
+
+
 @app.get("/api/modules/{mid}/exercises")
 def exercises(mid: str):
     module_dir(mid)
@@ -342,7 +401,7 @@ def exercises(mid: str):
         raise HTTPException(404, "Is module mein exercise nahi hai")
     items = [{k: ex[k] for k in ("id", "title", "story", "task", "hints", "starter", "try_default")}
              | {"test_count": len(ex["tests"])} for ex in group["exercises"]]
-    return {"exercises": items, "data": group.get("data")}
+    return {"kind": group.get("kind", "http"), "exercises": items, "data": group.get("data")}
 
 
 @app.get("/api/modules/{mid}/exercises/{eid}/solution")
@@ -355,6 +414,8 @@ def exercise_solution(mid: str, eid: str):
 def exercise_run(mid: str, eid: str, body: CodeIn):
     module_dir(mid)
     ex = _find(mid, eid)
+    if GROUPS[mid].get("kind") == "func":
+        return run_func_exercise(GROUPS[mid], ex, body.code)
     tests = ex["tests"]
     ran = run_student_code(body.code, [[runner_step(s) for s in t["steps"]] for t in tests], GROUPS[mid].get("inject"))
     if ran["error"]:
@@ -387,6 +448,21 @@ def exercise_try(body: TryIn):
         out.append({"method": s["method"], "path": s["path"], "status": res["status"], "text": res["text"],
                     "exception": res.get("exception", "")})
     return {"error": None, "responses": out}
+
+
+class TryFuncIn(CodeIn):
+    module: str
+    lines: list[str] = Field(min_length=1, max_length=15)
+
+
+@app.post("/api/exercises/try-func")
+def exercise_try_func(body: TryFuncIn):
+    """The Try box of function exercises: run Python lines one after another in one namespace."""
+    group = GROUPS.get(body.module)
+    if not group or group.get("kind") != "func":
+        raise HTTPException(404, "Is module mein function exercises nahi hain")
+    ran = run_func_code(body.code, None, group.get("files"), body.lines)
+    return {"error": ran["error"], "lines": [{"line": ln, **entry} for ln, entry in zip(body.lines, ran["lines"])]}
 
 
 app.include_router(labs_api.router)

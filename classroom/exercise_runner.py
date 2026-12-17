@@ -35,6 +35,8 @@ def load_module():
     """Execute the student's code in a brand-new module inside a fresh empty directory."""
     workdir = tempfile.mkdtemp(dir=base)
     os.chdir(workdir)
+    if workdir not in sys.path:
+        sys.path.insert(0, workdir)   # so hidden helper files (e.g. minirag.py) can be imported
     for rel, content in (payload.get("files") or {}).items():
         path = os.path.join(workdir, rel)
         os.makedirs(os.path.dirname(path), exist_ok=True)

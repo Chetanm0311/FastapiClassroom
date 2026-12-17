@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 320" width="860" height="320" font-family="Arial, sans-serif">
+<rect width="860" height="320" rx="16" fill="#1e1e2e"/>
+<text x="430" y="34" font-size="20" text-anchor="middle" fill="#f9e2af" font-weight="bold">📊 hit@k: line by line</text>
+<rect x="20" y="55" width="540" height="170" rx="10" fill="#11111b"/>
+<rect x="26" y="65" width="528" height="26" rx="5" fill="#f9e2af" opacity="0"><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;0.35;0.35;0;0" keyTimes="0;0.0;0.005;0.245;0.25;1"/></rect>
+<rect x="26" y="93" width="528" height="26" rx="5" fill="#f9e2af" opacity="0"><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;0.35;0.35;0;0" keyTimes="0;0.25;0.255;0.495;0.5;1"/></rect>
+<rect x="26" y="149" width="528" height="26" rx="5" fill="#f9e2af" opacity="0"><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;0.35;0.35;0;0" keyTimes="0;0.5;0.505;0.745;0.75;1"/></rect>
+<rect x="26" y="177" width="528" height="26" rx="5" fill="#f9e2af" opacity="0"><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;0.35;0.35;0;0" keyTimes="0;0.75;0.755;0.995;1.0;1"/></rect>
+<g font-family="Menlo, Consolas, monospace" font-size="14" fill="#cdd6f4">
+<text x="38" y="85">def hit_at_k(results, relevant_id, k):</text>
+<text x="38" y="113">    return relevant_id in results[:k]</text>
+<text x="38" y="169">hits = [hit_at_k(r, rel, 3) for r, rel in cases]</text>
+<text x="38" y="197">print(sum(hits) / len(hits))</text>
+</g>
+<g font-size="16" fill="#a6e3a1">
+<g opacity="0">
+<text x="590" y="110" font-size="32">🎯</text>
+<text x="590" y="150">Ek sawaal ke ranked</text>
+<text x="590" y="174">results aur sahi id.</text>
+<animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.0;0.005;0.245;0.25;1"/>
+</g>
+<g opacity="0">
+<text x="590" y="110" font-size="32">✅</text>
+<text x="590" y="150">Sahi doc top-k</text>
+<text x="590" y="174">mein hai? True/False.</text>
+<animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.25;0.255;0.495;0.5;1"/>
+</g>
+<g opacity="0">
+<text x="590" y="110" font-size="32">🔁</text>
+<text x="590" y="150">Saare test sawaalon</text>
+<text x="590" y="174">par chalao.</text>
+<animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.5;0.505;0.745;0.75;1"/>
+</g>
+<g opacity="0">
+<text x="590" y="110" font-size="32">📊</text>
+<text x="590" y="150">True ka average</text>
+<text x="590" y="174">= hit rate.</text>
+<animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.75;0.755;0.995;1.0;1"/>
+</g>
+</g>
+<text x="430" y="306" font-size="13" text-anchor="middle" fill="#9399b2">Har line ka kaam samjho, tab code yaad rehta hai 🧠</text>
+</svg>

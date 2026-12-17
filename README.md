@@ -104,6 +104,31 @@ Starter code mein `🎯 TODO` likhe hain: wahi tumhe poore karne hain. Atak jao 
 - Preview ka server khaali port par chalta hai (8101 se shuru). Har **Run** par server dobara start hota hai, to memory ka data saaf ho jata hai.
 - Ye projects bhi student ka code tumhare laptop par chalate hain. Classroom ko sirf apne laptop par chalao.
 
+## 📚 RAG aur 🔌 MCP tracks
+
+Classroom ke upar 3 tabs hain: **⚡ FastAPI | 📚 RAG | 🔌 MCP**. Teeno mein same style: lesson + animations, ▶ Demo, ✍️ Exercise (function likho, tests chalte hain) aur Micro Projects.
+
+| Track | Folder | Modules | Labs |
+|---|---|---|---|
+| ⚡ FastAPI | `00_setup` … `07_mini_project` | 8 | 12 |
+| 📚 RAG | `tracks/rag/rag_00 … rag_07` | 8 (chunking, embeddings, vector search, quality, generation, API, Ollama) | 6 |
+| 🔌 MCP | `tracks/mcp/mcp_00 … mcp_08` | 9 (protocol, tools, resources, prompts, hosts, security, agent) | 7 (Inspector se tools call karo) |
+
+**Bina internet / bina Ollama ke bhi sab chalta hai.** RAG mein ek chhota offline toolkit (`tracks/rag/minirag.py`, hash embeddings + fake LLM) hai, aur exercises/tests hamesha isi offline mode mein chalte hain.
+
+**Real mode (optional): local Ollama**
+
+```bash
+ollama pull llama3.2          # chat + tool calling
+ollama pull nomic-embed-text  # real embeddings
+```
+Classroom ke header mein Ollama pill dikhata hai ki ready hai ya nahi. Ready ho to RAG chatbot lab mein engine select kar sakte ho, aur MCP labs mein agent box se `llama3.2` tools khud call karta hai. Chhota model kabhi galat jawab ya galat arguments deta hai. Wo bhi lesson ka hissa hai.
+
+Notes:
+- MCP ke liye official SDK `mcp` v2 use hota hai (`from mcp.server import MCPServer`). Purana `FastMCP` naam badal gaya hai.
+- Track folder `tracks/mcp/` hai, root par `mcp/` nahi, warna wo PyPI package `mcp` ko shadow kar deta.
+- Tests: `python classroom/tests/verify_exercises.py` aur `python classroom/tests/verify_labs.py` (repo root se).
+
 ## 🧑‍🏫 Teaching tips
 
 - Spend ~30–45 min per module: 10 min story, 15 min live coding, 10 min "try it" exercises.

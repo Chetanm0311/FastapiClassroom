@@ -140,6 +140,7 @@ def page(title: str, body: str) -> str:
 
 
 def S(method: str, path: str, body=None, headers: dict | None = None, save: dict | None = None, **expect) -> dict:
+    """One request step. Expectations: status, json_equals, json_subset, json_paths, absent_keys, has_keys, ids, ids_ordered, ..."""
     return {"method": method, "path": path, "json": body, "headers": headers or {}, "save": save, "expect": expect}
 
 

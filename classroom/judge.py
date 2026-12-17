@@ -1,6 +1,7 @@
 """Shared engine for exercises and micro-projects: run student code safely and judge the answers."""
 import json
 import math
+import os
 import subprocess
 import sys
 import tempfile
@@ -9,8 +10,11 @@ from pathlib import Path
 from fastapi import HTTPException
 
 RUNNER = Path(__file__).resolve().parent / "exercise_runner.py"
+FUNC_RUNNER = Path(__file__).resolve().parent / "func_runner.py"
 MAX_CODE = 60_000
 RUN_TIMEOUT = 40
+# Graders never use a local AI, so a check gives the same answer on every machine.
+GRADER_ENV = {**os.environ, "MINIRAG_OFFLINE": "1"}
 
 
 def run_student_code(code: str, tests: list[list[dict]], inject: dict | None = None, files: dict | None = None) -> dict:
@@ -24,7 +28,7 @@ def run_student_code(code: str, tests: list[list[dict]], inject: dict | None = N
     payload = json.dumps({"code": code, "tests": tests, "inject": inject or {}, "files": files or {}})
     with tempfile.TemporaryDirectory() as tmp:
         try:
-            proc = subprocess.run([sys.executable, str(RUNNER)], input=payload, cwd=tmp,
+            proc = subprocess.run([sys.executable, str(RUNNER)], input=payload, cwd=tmp, env=GRADER_ENV,
                                   capture_output=True, text=True, timeout=RUN_TIMEOUT)
         except subprocess.TimeoutExpired:
             return {"error": f"⏱️ Code {RUN_TIMEOUT} second mein khatam nahi hua. Kahin infinite loop to nahi hai?", "tests": []}
@@ -57,7 +61,15 @@ def _short(value, n: int = 260) -> str:
     return text if len(text) <= n else text[:n] + "…"
 
 
-JSON_KEYS = ("json_equals", "json_subset", "absent_keys", "has_keys", "ids", "ids_ordered", "json_len", "list_min_len", "item_keys")
+def _dig(data, path: str):
+    """'sources.0.id' -> data['sources'][0]['id']"""
+    cur = data
+    for part in path.split("."):
+        cur = cur[int(part)] if isinstance(cur, list) else cur[part]
+    return cur
+
+
+JSON_KEYS = ("json_equals", "json_subset", "json_paths", "absent_keys", "has_keys", "ids", "ids_ordered", "json_len", "list_min_len", "item_keys")
 
 
 def judge_step(step: dict, res: dict) -> str:
@@ -79,6 +91,13 @@ def judge_step(step: dict, res: dict) -> str:
         return f"Response ye chahiye tha: {_short(exp['json_equals'])} | mila: {_short(data)}"
     if "json_subset" in exp and not _subset(exp["json_subset"], data):
         return f"Response mein ye hona chahiye: {_short(exp['json_subset'])} | mila: {_short(data)}"
+    for path, want in exp.get("json_paths", {}).items():
+        try:
+            got = _dig(data, path)
+        except (KeyError, IndexError, ValueError, TypeError):
+            return f"Response mein '{path}' nahi mila | mila: {_short(data)}"
+        if not _eq(got, want):
+            return f"'{path}' ki value {_short(want)} honi chahiye | mili: {_short(got)}"
     for key in exp.get("absent_keys", []):
         if isinstance(data, dict) and key in data:
             return f"'{key}' response mein NAHI hona chahiye, par aa raha hai"
@@ -134,3 +153,33 @@ def judge_test(test: dict, step_results: list[dict]) -> tuple[str, str]:
             prefix = f"Step {i} ({step['method']} {step['path']}): " if len(test["steps"]) > 1 else ""
             return prefix + problem, server_error
     return "", server_error
+
+
+# ---------------------------------------------------------------- function exercises (RAG / MCP modules)
+def run_func_code(code: str, tests: list[dict] | None = None, files: dict | None = None, lines: list[str] | None = None) -> dict:
+    """Run student functions: each test = {"setup", "expr", "ok_expr"}; or `lines` for the Try box (shared namespace)."""
+    if len(code) > MAX_CODE:
+        raise HTTPException(413, "Code bahut bada hai")
+    payload = json.dumps({"code": code, "files": files or {}, "lines": lines or [],
+                          "tests": [{"setup": t.get("setup"), "expr": t["expr"], "ok_expr": t.get("ok_expr")} for t in (tests or [])]})
+    with tempfile.TemporaryDirectory() as tmp:
+        try:
+            proc = subprocess.run([sys.executable, str(FUNC_RUNNER)], input=payload, cwd=tmp, env=GRADER_ENV,
+                                  capture_output=True, text=True, timeout=RUN_TIMEOUT)
+        except subprocess.TimeoutExpired:
+            return {"error": f"⏱️ Code {RUN_TIMEOUT} second mein khatam nahi hua. Kahin infinite loop to nahi hai?", "tests": [], "lines": []}
+    line = next((ln for ln in reversed(proc.stdout.splitlines()) if ln.startswith("@@RESULT@@")), None)
+    if line is None:
+        return {"error": (proc.stderr or proc.stdout)[-1500:] or "Kuch gadbad hui", "tests": [], "lines": []}
+    return json.loads(line[len("@@RESULT@@"):])
+
+
+def judge_func_test(test: dict, entry: dict) -> str:
+    """'' = pass, else a Hinglish explanation."""
+    if entry["exception"]:
+        return f"Error aaya: {entry['exception']}"
+    if "equals" in test and not _eq(entry["value"], test["equals"]):
+        return f"Chahiye: {_short(test['equals'])} | mila: {entry['repr']}"
+    if test.get("ok_expr") and not entry["ok_expr"]:
+        return f"Ye condition poori nahi hui: {test['ok_expr']} (result = {entry['repr']})"
+    return ""

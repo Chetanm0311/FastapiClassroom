@@ -1,6 +1,6 @@
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
-const state = { modules: [], current: null, tab: "lesson", server: { running: false, module: null }, codeFile: null };
+const state = { tracks: [], track: localStorage.getItem("track") || "fastapi", modules: [], current: null, tab: "lesson", server: { running: false, module: null }, codeFile: null };
 
 const STATUS_HINT = {
   200: "OK: kaam ho gaya", 201: "Created: nayi cheez ban gayi", 204: "No Content: ho gaya, bhejne ko kuch nahi",
@@ -20,9 +20,10 @@ const post = (path, body) => api(path, { method: "POST", headers: { "Content-Typ
 
 /* ---------------- boot ---------------- */
 async function init() {
-  state.modules = await api("/api/modules");
+  [state.tracks, state.modules] = await Promise.all([api("/api/tracks"), api("/api/modules")]);
+  await loadLabs();
+  buildTrackTabs();
   buildSidebar();
-  await buildLabSidebar();
   $$("#tabs button").forEach(b => b.onclick = () => go(state.current, b.dataset.tab));
   $("#fs-plus").onclick = () => setFont(+1);
   $("#fs-minus").onclick = () => setFont(-1);
@@ -31,6 +32,7 @@ async function init() {
   setFont(0);
   await refreshStatus();
   setInterval(refreshStatus, 3000);
+  setInterval(refreshOllama, 10000);
   route();
 }
 
@@ -44,22 +46,58 @@ function setFont(delta) {
 function onKey(e) {
   if (document.body.classList.contains("lab-mode")) return;
   if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) return;
-  const i = state.modules.findIndex(m => m.id === state.current);
-  if (e.key === "ArrowRight" && i < state.modules.length - 1) go(state.modules[i + 1].id, state.tab);
-  if (e.key === "ArrowLeft" && i > 0) go(state.modules[i - 1].id, state.tab);
+  const list = trackModules();
+  const i = list.findIndex(m => m.id === state.current);
+  if (e.key === "ArrowRight" && i < list.length - 1) go(list[i + 1].id, state.tab);
+  if (e.key === "ArrowLeft" && i > 0) go(list[i - 1].id, state.tab);
 }
 
 function go(id, tab = "lesson") { location.hash = `#${id}/${tab}`; }
 
+const trackModules = (t = state.track) => state.modules.filter(m => m.track === t);
+
+function buildTrackTabs() {
+  $("#track-tabs").innerHTML = state.tracks.map(t => `<button data-track="${t.id}">${t.emoji} ${t.title}</button>`).join("");
+  $$("#track-tabs button").forEach(b => b.onclick = () => {
+    const first = trackModules(b.dataset.track)[0];
+    if (first) go(first.id, "lesson");
+  });
+  markTrack();
+}
+
+function markTrack() {
+  $$("#track-tabs button").forEach(b => b.classList.toggle("active", b.dataset.track === state.track));
+}
+
+function setTrack(track) {
+  if (track === state.track && $("#sidebar").children.length) { markTrack(); return; }
+  state.track = track;
+  localStorage.setItem("track", track);
+  markTrack();
+  buildSidebar();
+  refreshOllama(true);
+}
+
 function route() {
   const [id, tab] = location.hash.slice(1).split("/");
   document.body.classList.toggle("lab-mode", id === "lab");
-  if (id === "lab") { routeLab(tab); return; }
-  const mod = state.modules.find(m => m.id === id) || state.modules[0];
+  if (id === "lab") {
+    const lab = labState.list.find(l => l.id === tab);
+    setTrack(lab ? lab.track : state.track);
+    routeLab(tab);
+    return;
+  }
+  const mod = state.modules.find(m => m.id === id) || trackModules()[0] || state.modules[0];
+  setTrack(mod.track);
   state.current = mod.id;
   state.tab = ["lesson", "code", "play", "exercise"].includes(tab) ? tab : "lesson";
   $('#tabs button[data-tab="exercise"]').style.display = mod.has_exercise ? "" : "none";
   if (state.tab === "exercise" && !mod.has_exercise) state.tab = "lesson";
+  const playBtn = $('#tabs button[data-tab="play"]');
+  const hasPlay = mod.can_run || mod.has_demo;
+  playBtn.style.display = hasPlay ? "" : "none";
+  playBtn.textContent = mod.can_run ? "🧪 Playground" : "▶ Demo";
+  if (state.tab === "play" && !hasPlay) state.tab = "lesson";
   $$("#sidebar a").forEach(a => a.classList.toggle("active", a.dataset.id === mod.id));
   $$("#tabs button").forEach(b => b.classList.toggle("active", b.dataset.tab === state.tab));
   $$(".panel").forEach(p => p.classList.toggle("active", p.id === state.tab));
@@ -71,8 +109,23 @@ function route() {
 }
 
 function buildSidebar() {
-  $("#sidebar").innerHTML = state.modules.map(m =>
+  $("#sidebar").innerHTML = trackModules().map(m =>
     `<a href="#${m.id}/lesson" data-id="${m.id}"><span class="num">${m.number}</span>${m.short}<span class="dot"></span></a>`).join("");
+  buildLabSidebar();
+}
+
+let lastOllama = 0;
+async function refreshOllama(force = false) {
+  const pill = $("#ollama-pill");
+  pill.style.display = state.track === "fastapi" ? "none" : "";
+  if (state.track === "fastapi" || (!force && Date.now() - lastOllama < 10000)) return;
+  lastOllama = Date.now();
+  try {
+    const o = await api("/api/ollama");
+    pill.className = "pill " + (o.ready ? "on" : "off");
+    pill.textContent = o.ready ? `🦙 ${o.chat_model} + ${o.embed_model}` : o.running ? "🦙 Ollama chalu, model kam hain (module 7)" : "🦙 Ollama band (toy mode)";
+    pill.title = o.running ? "Models: " + o.models.join(", ") : "Ollama chalane ke liye app kholo ya `ollama serve`";
+  } catch { pill.className = "pill off"; pill.textContent = "🦙 ?"; }
 }
 
 async function refreshStatus() {
@@ -93,11 +146,12 @@ async function renderLesson(mod) {
     el.innerHTML = html;
   } catch (e) { el.innerHTML = `<p class="error">${e.message}</p>`; return; }
   await decorate(el);
-  const i = state.modules.findIndex(m => m.id === mod.id);
+  const list = trackModules(mod.track);
+  const i = list.findIndex(m => m.id === mod.id);
   const nav = document.createElement("p");
   nav.style.cssText = "display:flex;justify-content:space-between;margin-top:40px";
-  nav.innerHTML = `${i > 0 ? `<a href="#${state.modules[i - 1].id}/lesson">← ${state.modules[i - 1].short}</a>` : "<span></span>"}
-    ${i < state.modules.length - 1 ? `<a href="#${state.modules[i + 1].id}/lesson">${state.modules[i + 1].short} →</a>` : ""}`;
+  nav.innerHTML = `${i > 0 ? `<a href="#${list[i - 1].id}/lesson">← ${list[i - 1].short}</a>` : "<span></span>"}
+    ${i < list.length - 1 ? `<a href="#${list[i + 1].id}/lesson">${list[i + 1].short} →</a>` : ""}`;
   el.appendChild(nav);
 }
 
@@ -141,10 +195,28 @@ async function renderCode(mod) {
   show(names.includes("main.py") ? "main.py" : names[0]);
 }
 
+/* ---------------- demo (RAG / MCP modules run their demo.py) ---------------- */
+function renderDemo(mod) {
+  const el = $("#play");
+  el.innerHTML = `<div class="srvbar"><button class="btn go" id="demo-run">▶ Demo chalao</button>
+      <span class="explain">Ye <code>demo.py</code> chalata hai aur jo wo print karta hai wahi niche dikhata hai. Code tab mein file khol ke line-by-line padho.</span></div>
+    <pre id="demo-out" class="demo-out">(abhi kuch nahi chala. ▶ dabao)</pre><p id="demo-meta" class="explain"></p>`;
+  $("#demo-run").onclick = async () => {
+    const btn = $("#demo-run"), out = $("#demo-out");
+    btn.disabled = true; out.textContent = "⏳ chal raha hai…";
+    try {
+      const r = await post(`/api/modules/${mod.id}/demo`);
+      out.textContent = r.output || "(kuch print nahi hua)";
+      $("#demo-meta").textContent = `Exit code ${r.exit_code} · ${r.seconds}s`;
+    } catch (e) { out.textContent = e.message; }
+    btn.disabled = false;
+  };
+}
+
 /* ---------------- playground ---------------- */
 function renderPlay(mod) {
   const el = $("#play");
-  if (!mod.can_run) { el.innerHTML = "<p>Is module mein chalane layak API nahi hai. Agle module par jao 🙂</p>"; return; }
+  if (!mod.can_run) { renderDemo(mod); return; }
   const presets = mod.presets.map((p, i) => `<button data-i="${i}"><span class="m ${p.method}">${p.method}</span>${p.label}</button>`).join("");
   el.innerHTML = `
     <div class="srvbar">
@@ -251,6 +323,7 @@ function drawExercise() {
   const list = ex.data.exercises, cur = list[ex.idx];
   ex.hintsShown = 0; ex.attempts = 0;
   const saved = localStorage.getItem(exKey("code", cur.id));
+  const isFunc = ex.data.kind === "func";
   const dataset = ex.data.data;
   let dataHtml = "";
   if (dataset) {
@@ -279,13 +352,14 @@ function drawExercise() {
     <div id="ex-solution"></div>
     <div class="try-box">
       <b>🔍 Apna code try karo</b>
-      <div class="explain">Ek line = ek request. Upar se neeche chalti hain aur data yaad rehta hai. Format: <code>POST /products {"name": "Mouse", "price": 799}</code> · header: <code>-H naam:value</code></div>
+      ${isFunc ? `<div class="explain">Python likho: ek line = ek expression ya statement. Upar likhe functions yahan call karo, jaise <code>chunk_words("a b c d", 2)</code>. Variables agli lines mein yaad rehte hain.</div>`
+                : `<div class="explain">Ek line = ek request. Upar se neeche chalti hain aur data yaad rehta hai. Format: <code>POST /products {"name": "Mouse", "price": 799}</code> · header: <code>-H naam:value</code></div>`}
       <textarea id="ex-try-lines" rows="4" spellcheck="false"></textarea>
       <button class="btn alt" id="ex-try">Try ▶</button>
       <div id="ex-try-out"></div>
     </div>
     <div id="ex-results"></div>`;
-  $("#ex-try-lines").value = cur.try_default || "GET /";
+  $("#ex-try-lines").value = cur.try_default || (isFunc ? "" : "GET /");
   const ed = $("#ex-code");
   ed.value = saved ?? cur.starter;
   ed.oninput = () => localStorage.setItem(exKey("code", cur.id), ed.value);
@@ -367,7 +441,25 @@ function parseTryLines(text) {
   return steps;
 }
 
+async function tryFunc() {
+  const out = $("#ex-try-out");
+  const lines = $("#ex-try-lines").value.split("\n").filter(l => l.trim() && !l.trim().startsWith("#"));
+  if (!lines.length) { out.innerHTML = `<span class="error">Kam se kam ek line likho.</span>`; return; }
+  out.innerHTML = "⏳ …";
+  try {
+    const r = await post("/api/exercises/try-func", { module: ex.mid, code: $("#ex-code").value, lines });
+    if (r.error) { out.innerHTML = `<pre class="err"></pre>`; $(".err", out).textContent = r.error; return; }
+    out.innerHTML = r.lines.map(() => `<div class="try-item"><code class="try-line"></code><pre class="try-pre"></pre></div>`).join("");
+    $$(".try-item", out).forEach((box, i) => {
+      const x = r.lines[i];
+      $(".try-line", box).textContent = ">>> " + x.line;
+      $(".try-pre", box).textContent = x.exception ? "❌ " + x.exception : ((x.stdout || "") + (x.repr !== null && x.repr !== undefined ? x.repr : "")) || "(kuch nahi)";
+    });
+  } catch (e) { out.innerHTML = `<span class="error">${escapeHtml(e.message)}</span>`; }
+}
+
 async function tryRoute() {
+  if (ex.data.kind === "func") return tryFunc();
   const out = $("#ex-try-out");
   let steps;
   try { steps = parseTryLines($("#ex-try-lines").value); }
