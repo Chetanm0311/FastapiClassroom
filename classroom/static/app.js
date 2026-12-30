@@ -20,7 +20,13 @@ const post = (path, body) => api(path, { method: "POST", headers: { "Content-Typ
 
 /* ---------------- boot ---------------- */
 async function init() {
-  [state.tracks, state.modules, state.languages] = await Promise.all([api("/api/tracks"), api("/api/modules"), api("/api/languages")]);
+  let config;
+  [state.tracks, state.modules, state.languages, config] = await Promise.all([
+    api("/api/tracks"), api("/api/modules"), api("/api/languages"), api("/api/config").catch(() => ({ public_mode: false })),
+  ]);
+  state.publicMode = !!config.public_mode;
+  state.repoUrl = config.repo_url || "";
+  if (state.publicMode) setupPublicMode();
   buildLangSelect();
   await loadLabs();
   buildTrackTabs();
@@ -31,11 +37,26 @@ async function init() {
   document.addEventListener("keydown", onKey);
   window.addEventListener("hashchange", route);
   setFont(0);
-  await refreshStatus();
-  setInterval(refreshStatus, 3000);
-  setInterval(refreshOllama, 10000);
+  if (!state.publicMode) {
+    await refreshStatus();
+    setInterval(refreshStatus, 3000);
+    setInterval(refreshOllama, 10000);
+  }
   route();
 }
+
+/* Public (online, read-only) mode: lessons and code can be read, but nothing runs on the server. */
+function setupPublicMode() {
+  document.body.classList.add("public-mode");
+  $("#srv-pill").style.display = "none";
+  const banner = $("#public-banner");
+  banner.innerHTML = `📖 Ye online version hai: lessons, code, hints aur solutions padh sakte ho. Code chalane, tests aur projects ke liye
+    Classroom apne laptop par chalao: <a href="${escapeHtml(state.repoUrl)}" target="_blank" rel="noopener">GitHub se code lo</a>
+    (<code>cd classroom &amp;&amp; uvicorn app:app --port 9000</code>).`;
+  banner.style.display = "";
+}
+
+const localOnlyNote = what => `<div class="local-only">💻 ${what} sirf laptop par chalta hai. Upar diye link se repo lo aur Classroom local chalao.</div>`;
 
 function buildLangSelect() {
   const sel = $("#lang-select");
@@ -48,8 +69,6 @@ function buildLangSelect() {
     route();
   };
 }
-
-const modTitle = m => (m.titles && m.titles[state.lang]) || m.title;
 
 function setFont(delta) {
   const cur = parseInt(localStorage.getItem("fs") || "17", 10);
@@ -109,7 +128,7 @@ function route() {
   $('#tabs button[data-tab="exercise"]').style.display = mod.has_exercise ? "" : "none";
   if (state.tab === "exercise" && !mod.has_exercise) state.tab = "lesson";
   const playBtn = $('#tabs button[data-tab="play"]');
-  const hasPlay = mod.can_run || mod.has_demo;
+  const hasPlay = !state.publicMode && (mod.can_run || mod.has_demo);
   playBtn.style.display = hasPlay ? "" : "none";
   playBtn.textContent = mod.can_run ? "🧪 Playground" : "▶ Demo";
   if (state.tab === "play" && !hasPlay) state.tab = "lesson";
@@ -132,8 +151,8 @@ function buildSidebar() {
 let lastOllama = 0;
 async function refreshOllama(force = false) {
   const pill = $("#ollama-pill");
-  pill.style.display = state.track === "fastapi" ? "none" : "";
-  if (state.track === "fastapi" || (!force && Date.now() - lastOllama < 10000)) return;
+  pill.style.display = state.track === "fastapi" || state.publicMode ? "none" : "";
+  if (state.track === "fastapi" || state.publicMode || (!force && Date.now() - lastOllama < 10000)) return;
   lastOllama = Date.now();
   try {
     const o = await api("/api/ollama");
@@ -390,6 +409,10 @@ function drawExercise() {
   $$(".ex-levels button", el).forEach(b => b.onclick = () => { ex.idx = +b.dataset.i; drawExercise(); });
   $("#ex-run").onclick = runExercise;
   $("#ex-try").onclick = tryRoute;
+  if (state.publicMode) {
+    $("#ex-run").disabled = $("#ex-try").disabled = true;
+    $(".ex-actions", el).insertAdjacentHTML("afterend", localOnlyNote("Tests aur Try box"));
+  }
   $("#ex-hint").onclick = () => showHint(cur);
   $("#ex-sol").onclick = () => showSolution(cur);
   $("#ex-reset").onclick = () => { if (confirm("Code starter par wapas jaye? Tumhara code mit jayega.")) { ed.value = cur.starter; ed.oninput(); $("#ex-results").innerHTML = ""; } };

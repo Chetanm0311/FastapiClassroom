@@ -17,8 +17,8 @@ from typing import Any, Literal
 
 import httpx
 import markdown
-from fastapi import FastAPI, HTTPException
-from fastapi.responses import FileResponse
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
@@ -40,6 +40,14 @@ IMAGE_EXT = {".svg", ".png", ".jpg", ".jpeg", ".gif", ".webp"}
 LOG_FILE = Path(tempfile.gettempdir()) / "fastapi_classroom_server.log"
 
 state: dict = {"proc": None, "module": None, "port": None}
+
+# Public (read-only) mode for hosting on the internet, e.g. Vercel. Lessons, code and exercises can be READ,
+# but nothing that runs code (student code, demo.py, module servers, labs, Ollama) is allowed.
+# On by default on Vercel (it sets VERCEL=1); elsewhere set PUBLIC_MODE=1.
+PUBLIC_MODE = os.environ.get("PUBLIC_MODE", "").lower() in {"1", "true", "yes"} or bool(os.environ.get("VERCEL"))
+REPO_URL = os.environ.get("REPO_URL", "https://github.com/Chetanm0311/FastapiClassroom")
+PUBLIC_SAFE_METHODS = {"GET", "HEAD", "OPTIONS"}
+PUBLIC_BLOCKED_GET = {"/api/logs", "/api/labs/log"}
 
 # One-click requests for the Playground tab.
 STAFF = {"x-staff-key": "chai123"}
@@ -203,6 +211,22 @@ async def lifespan(_: FastAPI):
 app = FastAPI(title="Chai Café Classroom", lifespan=lifespan)
 
 
+@app.middleware("http")
+async def public_mode_guard(request: Request, call_next):
+    """In public mode every endpoint that runs code is a POST, so allow only read requests."""
+    if PUBLIC_MODE and (request.method not in PUBLIC_SAFE_METHODS or request.url.path in PUBLIC_BLOCKED_GET):
+        return JSONResponse(
+            {"detail": f"Online version mein code nahi chalta. Apne laptop par Classroom chalao: {REPO_URL}"},
+            status_code=403,
+        )
+    return await call_next(request)
+
+
+@app.get("/api/config")
+def config():
+    return {"public_mode": PUBLIC_MODE, "repo_url": REPO_URL}
+
+
 sys.path.insert(0, str(ROOT / "tracks" / "rag"))
 import minirag  # noqa: E402  (Ollama helpers live in the RAG toolkit)
 
@@ -210,6 +234,8 @@ import minirag  # noqa: E402  (Ollama helpers live in the RAG toolkit)
 @app.get("/api/ollama")
 def ollama_info():
     """Is the local Ollama ready? The header pill and the Inspector's 'ask the model' box use this."""
+    if PUBLIC_MODE:
+        return {"running": False, "chat_model": None, "embed_model": None, "models": [], "ready": False, "can_chat": False}
     status = minirag.ollama_status()
     return {**status, "ready": bool(status["chat_model"] and status["embed_model"]), "can_chat": bool(status["chat_model"])}
 

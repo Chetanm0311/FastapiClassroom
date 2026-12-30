@@ -43,6 +43,7 @@ function renderLabHome(el) {
     : "Chhote <b>full-stack</b> projects: <b>backend (Python / FastAPI)</b> aur <b>frontend (HTML + JS)</b> dono editor mein. <b>▶ Run &amp; Preview</b> dabake apna app saamne chalta dekho.";
   el.innerHTML = `<h1>🧩 ${track.emoji} ${escapeHtml(track.title)}: Micro Projects</h1>
     <p>${how} <b>✅ Check</b> se auto-tests chalte hain.</p>
+    ${state.publicMode ? localOnlyNote("Projects ka Run aur Check") : ""}
     <p class="explain">Easy se shuru karo. Starter code ke andar <code>🎯 TODO</code> likhe hain: wahi tumhe poore karne hain.</p>
     <div class="lab-cards">${cards || "<p>Is track mein abhi koi project nahi.</p>"}</div>`;
 }
@@ -140,6 +141,12 @@ function drawLab(el) {
     openFile(labState.active);
     $("#lab-results").innerHTML = "";
   };
+  if (state.publicMode) {
+    $("#lab-run", el).disabled = $("#lab-check", el).disabled = true;
+    $(".lab-left .ex-actions", el).insertAdjacentHTML("afterend", localOnlyNote(isMcp ? "Connect, Inspector aur Check" : "Run & Preview aur Check"));
+    if (isMcp) { $("#agent-ask", el).disabled = true; $("#agent-note", el).textContent = "Online version mein model nahi hai"; }
+    return;
+  }
   if (!isMcp) labShowStatus(); else setupAgent();
 }
 
