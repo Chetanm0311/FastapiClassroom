@@ -514,4 +514,5 @@ async function tryRoute() {
   } catch (e) { out.innerHTML = `<span class="error">${escapeHtml(e.message)}</span>`; }
 }
 
+$("#year").textContent = new Date().getFullYear();
 init();
