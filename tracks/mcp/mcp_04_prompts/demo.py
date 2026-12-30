@@ -1,4 +1,4 @@
-"""Demo 04: prompts: server ke diye hue ready-made templates."""
+"""Demo 04: prompts: ready-made templates provided by the server."""
 import json
 import sys
 from pathlib import Path
@@ -16,7 +16,7 @@ with McpClient([sys.executable, str(SERVER)]) as client:
     for prompt in client.list_prompts():
         print(json.dumps(prompt, ensure_ascii=False))
 
-    print("\n=== 2) prompts/get: arguments bharke template mangao ===")
+    print("\n=== 2) prompts/get: fetch the template with arguments ===")
     result = client.get_prompt("order_summary", {"order_id": "1042"})
     print("description:", result.get("description"))
     for message in result["messages"]:
@@ -25,5 +25,5 @@ with McpClient([sys.executable, str(SERVER)]) as client:
     print("\n=== 3) Raw JSON ===")
     print(json.dumps(result, ensure_ascii=False, indent=2))
 
-print("\nPrompt kaun chunta hai? USER (ya UI): jaise slash-command. Tool ko MODEL chunta hai. Resource ko APP chunta hai.")
-print("Prompt khud kuch nahi karta: wo bas model ko jaane wale messages ka template hai.")
+print("\nWho chooses a prompt? The USER (or the UI), for example through a slash command. The MODEL chooses a tool. The APP chooses a resource.")
+print("A prompt does nothing by itself: it is only a template for the messages sent to the model.")

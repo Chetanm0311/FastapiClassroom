@@ -1,4 +1,4 @@
-"""Demo 00: bina kitaab (closed book) vs kitaab ke saath (RAG, open book)."""
+"""Demo 00: closed book (no context) vs open book (RAG)."""
 import sys
 from pathlib import Path
 
@@ -7,7 +7,7 @@ from minirag import KB, cosine, embed, fake_llm
 
 
 def retrieve(question, k=2):
-    """Sabse milte-julte k FAQ paragraph dhundo."""
+    """Return the k FAQ entries most similar to the question."""
     qv = embed(question)
     scored = [(cosine(qv, embed(d["title"] + ". " + d["text"])), d) for d in KB]
     scored.sort(key=lambda pair: pair[0], reverse=True)
@@ -22,20 +22,20 @@ def build_prompt(question, chunks):
 questions = ["How many days do I have to return a product?", "When is delivery free?", "What is the capital of France?"]
 
 print("=" * 64)
-print("1) BINA RAG (closed book): model ke paas DesiKart ka koi context nahi")
+print("1) WITHOUT RAG (closed book): the model has no DesiKart context")
 print("=" * 64)
 for q in questions[:2]:
     print(f"Q: {q}\nA: {fake_llm(f'Question: {q}' + chr(10) + 'Answer:')}")
-    print("   (asli LLM yahan 'shayad 30 din' jaisa confident GALAT guess kar deta: isse hallucination kehte hain)\n")
+    print("   (a real LLM would confidently guess something wrong like 'probably 30 days': this is called hallucination)\n")
 
 print("=" * 64)
-print("2) RAG (open book): pehle sahi paragraph dhundo, phir model ko do")
+print("2) RAG (open book): first find the right passage, then give it to the model")
 print("=" * 64)
 for q in questions:
     chunks = retrieve(q)
     prompt = build_prompt(q, chunks)
     print(f"Q: {q}")
-    print("   Mile paragraph:", [c["title"] for c in chunks] or "koi nahi")
+    print("   Retrieved passages:", [c["title"] for c in chunks] or "none")
     print("A:", fake_llm(prompt), "\n")
 
-print("Ye tha poora RAG: Retrieve (dhundo) -> Augment (prompt mein jodo) -> Generate (jawab banao).")
+print("That is the whole of RAG: Retrieve -> Augment (add to the prompt) -> Generate (write the answer).")

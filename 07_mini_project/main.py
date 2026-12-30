@@ -1,3 +1,5 @@
+from typing import Annotated
+
 from fastapi import Depends, FastAPI, HTTPException
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -7,6 +9,8 @@ import schemas
 from database import Base, engine, get_db
 
 Base.metadata.create_all(engine)
+
+DbSession = Annotated[Session, Depends(get_db)]
 
 app = FastAPI(title="Chai Café API ☕", description="The grand opening: drinks + orders")
 
@@ -18,7 +22,7 @@ def home():
 
 # ---------------- Drinks ----------------
 @app.post("/drinks", response_model=schemas.DrinkOut, status_code=201, tags=["Drinks"])
-def create_drink(data: schemas.DrinkCreate, db: Session = Depends(get_db)):
+def create_drink(data: schemas.DrinkCreate, db: DbSession):
     if db.scalar(select(models.Drink).where(models.Drink.name == data.name)):
         raise HTTPException(status_code=409, detail="Drink already on the menu")
     drink = models.Drink(**data.model_dump())
@@ -29,7 +33,7 @@ def create_drink(data: schemas.DrinkCreate, db: Session = Depends(get_db)):
 
 
 @app.get("/drinks", response_model=list[schemas.DrinkOut], tags=["Drinks"])
-def list_drinks(max_price: float | None = None, db: Session = Depends(get_db)):
+def list_drinks(db: DbSession, max_price: float | None = None):
     query = select(models.Drink)
     if max_price is not None:
         query = query.where(models.Drink.price <= max_price)
@@ -37,7 +41,7 @@ def list_drinks(max_price: float | None = None, db: Session = Depends(get_db)):
 
 
 @app.put("/drinks/{drink_id}", response_model=schemas.DrinkOut, tags=["Drinks"])
-def update_drink(drink_id: int, data: schemas.DrinkCreate, db: Session = Depends(get_db)):
+def update_drink(drink_id: int, data: schemas.DrinkCreate, db: DbSession):
     drink = db.get(models.Drink, drink_id)
     if drink is None:
         raise HTTPException(status_code=404, detail="Drink not found")
@@ -48,7 +52,7 @@ def update_drink(drink_id: int, data: schemas.DrinkCreate, db: Session = Depends
 
 
 @app.delete("/drinks/{drink_id}", status_code=204, tags=["Drinks"])
-def delete_drink(drink_id: int, db: Session = Depends(get_db)):
+def delete_drink(drink_id: int, db: DbSession):
     drink = db.get(models.Drink, drink_id)
     if drink is None:
         raise HTTPException(status_code=404, detail="Drink not found")
@@ -60,7 +64,7 @@ def delete_drink(drink_id: int, db: Session = Depends(get_db)):
 
 # ---------------- Orders ----------------
 @app.post("/orders", response_model=schemas.OrderOut, status_code=201, tags=["Orders"])
-def place_order(data: schemas.OrderCreate, db: Session = Depends(get_db)):
+def place_order(data: schemas.OrderCreate, db: DbSession):
     drink = db.get(models.Drink, data.drink_id)
     if drink is None:
         raise HTTPException(status_code=404, detail="That drink doesn't exist")
@@ -72,12 +76,12 @@ def place_order(data: schemas.OrderCreate, db: Session = Depends(get_db)):
 
 
 @app.get("/orders", response_model=list[schemas.OrderOut], tags=["Orders"])
-def list_orders(db: Session = Depends(get_db)):
+def list_orders(db: DbSession):
     return db.scalars(select(models.Order)).all()
 
 
 @app.get("/orders/{order_id}", response_model=schemas.OrderOut, tags=["Orders"])
-def get_order(order_id: int, db: Session = Depends(get_db)):
+def get_order(order_id: int, db: DbSession):
     order = db.get(models.Order, order_id)
     if order is None:
         raise HTTPException(status_code=404, detail="Order not found")
@@ -85,7 +89,7 @@ def get_order(order_id: int, db: Session = Depends(get_db)):
 
 
 @app.delete("/orders/{order_id}", status_code=204, tags=["Orders"])
-def cancel_order(order_id: int, db: Session = Depends(get_db)):
+def cancel_order(order_id: int, db: DbSession):
     order = db.get(models.Order, order_id)
     if order is None:
         raise HTTPException(status_code=404, detail="Order not found")

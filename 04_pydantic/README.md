@@ -1,133 +1,162 @@
 # 04 · The Strict Security Guard (Pydantic)
 
+## 🎯 What you will learn
+- Describe the shape of a request body with a Pydantic `BaseModel`.
+- Add validation rules with `Field`.
+- Restrict values with `Literal` and write your own `@field_validator`.
+- Use separate input and output models so secrets never leave the API.
+- Nest models and lists inside other models.
+
 ## 📖 Story
-Chotu hires a guard named **Pydantic** who stands at the door and checks every order slip:
+The Chai Café is growing, and the order slips arriving at the counter are getting messy. Chotu hires a guard named **Pydantic** who stands at the door and checks every slip:
+
 - "Price is `-50`? Not today."
-- "Customer name is empty? Go home."
-- "Email says `hello`? That's not an email."
-- Also, when leaving, the guard makes sure no secrets (like the owner's phone number) walk out.
+- "Customer name is empty? Please go home."
+- "Email says `hello`? That is not an email."
+- On the way out, the guard also makes sure no secrets, such as the owner's phone number, leave the café.
 
-Bad data is stopped at the door, so the kitchen (your code) only sees clean data.
+Bad data is stopped at the door, so the kitchen (your code) only ever sees clean data.
 
-## 🎬 Animation
-### 😄 Funny scene
-![Guard ka form](story-scene.svg)
+## 🎬 Animations
+### 😄 The story scene
+![The guard's form](story-scene.svg)
 
-### 💂 Guard ka kaam
+### 💂 What the guard does
 ![Pydantic guard](animation.svg)
 
-### 🧑‍🍳 Model line by line
+### 🧑‍🍳 The model, line by line
 ![Code walkthrough](code-walkthrough.svg)
 
-## 👨‍🏫 Code 5 stage mein banao
+## 👨‍🏫 Building it in five stages
+Type each stage live with the learners and run it in `/docs` before moving on.
 
-### Stage 1 · Pehla model (sirf types)
+### Stage 1 · The first model (types only)
 ```python
 from fastapi import FastAPI
 from pydantic import BaseModel
 
 app = FastAPI()
 
+
 class DrinkIn(BaseModel):
     name: str
     price: float
+
 
 @app.post("/drinks", status_code=201)
 def add_drink(drink: DrinkIn):
     return {"added": drink}
 ```
-🗣️ Bolo: *"`BaseModel` guard ko rulebook deta hai. `price: float` = number hi chalega."*
-🧪 `{"name": "Chai", "price": "bahut"}` bhejo aur 422 ka message padhao.
+**Explain:** `BaseModel` gives the guard a rulebook. `price: float` means only a number is accepted.
 
-### Stage 2 · Rules lagao (`Field`)
+**Try it:** send `{"name": "Chai", "price": "a lot"}` and read the `422` message together.
+
+### Stage 2 · Add rules with `Field`
 ```python
 from pydantic import BaseModel, Field
+
 
 class DrinkIn(BaseModel):
     name: str = Field(min_length=2, max_length=40)
     price: float = Field(gt=0, le=500)
 ```
-🗣️ Bolo: *"`gt=0` = 0 se bada. `le=500` = 500 ya usse kam. `min_length=2` = kam se kam 2 akshar."*
-🧪 `price: -5` bhejo. Phir `price: 9999`.
+**Explain:** `gt=0` means greater than 0. `le=500` means 500 or less. `min_length=2` means at least 2 characters.
 
-### Stage 3 · Choti list aur apna rule
+**Try it:** send `price: -5`, then `price: 9999`.
+
+### Stage 3 · A fixed list of values and your own rule
 ```python
 from typing import Literal
-from pydantic import field_validator
+
+from pydantic import BaseModel, Field, field_validator
+
 
 class DrinkIn(BaseModel):
-    name: str = Field(min_length=2, max_length=40)
-    price: float = Field(gt=0, le=500)
+    name: str = Field(min_length=2, max_length=40, examples=["Masala Chai"])
+    price: float = Field(gt=0, le=500, description="Price in rupees")
     size: Literal["S", "M", "L"] = "M"
 
     @field_validator("name")
     @classmethod
     def no_water_please(cls, v: str) -> str:
         if v.lower() == "water":
-            raise ValueError("Ye café hai, nal nahi 🚰")
+            raise ValueError("We don't sell water. This is a café, not a tap.")
         return v.title()
 ```
-🗣️ Bolo: *"`Literal` = sirf in teen mein se ek. `field_validator` = guard ka apna personal rule."*
-🧪 `"name": "water"`, phir `"size": "XL"`.
+**Explain:** `Literal` accepts only one of these three values. `field_validator` is the guard's own personal rule. It can also clean the value: here it returns the name in title case.
 
-### Stage 4 · Input aur Output model alag (password chhupao)
+**Try it:** send `"name": "water"`, then `"size": "XL"`.
+
+### Stage 4 · Separate input and output models (hide the password)
 ```python
-from pydantic import EmailStr
+from pydantic import BaseModel, EmailStr, Field
+
 
 class CustomerIn(BaseModel):
     name: str = Field(min_length=2)
     email: EmailStr
     password: str = Field(min_length=6)
 
+
 class CustomerOut(BaseModel):
     id: int
     name: str
     email: EmailStr
 
+
 @app.post("/customers", response_model=CustomerOut, status_code=201)
 def register_customer(customer: CustomerIn):
+    # The returned dict contains the password on purpose.
+    # response_model filters it out before it reaches the client.
     return {"id": 1, **customer.model_dump()}
 ```
-🗣️ Bolo: *"Andar password aaya, par bahar nahi jayega. `response_model` bahar nikalte waqt talashi leta hai."*
-🧪 Response mein password dhundo. Nahi milega 🎉
+**Explain:** the password comes in but never goes out. `response_model` is the guard's check at the exit.
 
-### Stage 5 · Model ke andar model (nested)
+**Try it:** look for the password in the response. It is not there. 🎉
+
+### Stage 5 · A model inside a model (nested)
 ```python
 class Address(BaseModel):
     street: str
     city: str
 
+
 class OrderItem(BaseModel):
     drink: str
     qty: int = Field(default=1, ge=1, le=20)
+
 
 class BigOrder(BaseModel):
     customer: str
     address: Address
     items: list[OrderItem] = Field(min_length=1)
 
+
 @app.post("/big-orders")
 def place_big_order(order: BigOrder):
     total_cups = sum(item.qty for item in order.items)
-    return {"message": f"{total_cups} cups chal pade 🛵", "order": order}
+    return {"message": f"Delivering {total_cups} cups to {order.address.city} 🛵", "order": order}
 ```
-🧪 Body:
+**Explain:** a field can itself be a model, or a list of models. Pydantic checks every level, so a wrong `qty` deep inside `items` is still caught at the door.
+
+**Try it:** send this body:
 ```json
 {"customer": "Ravi", "address": {"street": "MG Road", "city": "Pune"},
  "items": [{"drink": "Chai", "qty": 2}, {"drink": "Coffee", "qty": 1}]}
 ```
-> Poora chalne wala code `main.py` mein hai.
 
-### 🧠 Yaad rakhne ke funde
-| Cheez | Funny yaad |
+> The complete, runnable version is in `main.py`.
+
+## 🧠 Key takeaways
+| Concept | How to remember it |
 |---|---|
-| `BaseModel` | Guard ki **rulebook** 📕 |
-| `Field(gt=0)` | "0 se **bada** hona chahiye" |
-| `Literal` | **Sirf in teen option** |
-| `response_model` | Bahar jaate waqt **talashi** 🔍 |
-| 422 | "Form galat bhara hai, **wapas jao**" |
+| `BaseModel` | The guard's **rulebook** 📕 |
+| `Field(gt=0)` | "Must be **greater than** 0" |
+| `Literal` | **Only these options** |
+| `response_model` | The **check at the exit** 🔍 |
+| 422 | "The form is filled in wrong, **go back**" |
 
-## 🔁 Flow
+## 🔁 Request flow
 ```mermaid
 flowchart LR
     A[Client JSON] --> B{Pydantic guard}
@@ -151,53 +180,33 @@ flowchart LR
 | Validator | `@field_validator("name")` | Your own rule |
 | `response_model` | `response_model=DrinkOut` | Filter what goes out |
 
-## 💻 Code highlights
-```python
-class DrinkIn(BaseModel):
-    name: str = Field(min_length=2, max_length=40, examples=["Masala Chai"])
-    price: float = Field(gt=0, le=500)
-    size: Literal["S", "M", "L"] = "M"
-
-    @field_validator("name")
-    @classmethod
-    def no_water_please(cls, v):
-        if v.lower() == "water":
-            raise ValueError("We don't sell water. This is a café, not a tap.")
-        return v.title()
-```
-Separate **input** and **output** models:
-```python
-class CustomerIn(BaseModel):   # has password
-class CustomerOut(BaseModel):  # no password
-@app.post("/customers", response_model=CustomerOut)
-```
-
-## ▶️ Run
+## ▶️ Run it
 ```bash
 cd 04_pydantic
 uvicorn main:app --reload
 ```
+Then open `http://127.0.0.1:8000/docs`.
 
-## ✍️ Practice: khud likho (e-commerce)
-Classroom (`http://127.0.0.1:9000`) mein is module ka **✍️ Exercise** tab kholo. Theme: Seller, customer aur order ka data validate karo. Editor mein code likho, **▶ Run tests** dabao, ✅/❌ dekho.
+## ✍️ Practice: write it yourself (e-commerce)
+Open the **✍️ Exercise** tab of this module in the Classroom (`http://127.0.0.1:9000`). The theme is validating seller, customer and order data. Write the code in the editor, press **▶ Run tests**, and read the ✅/❌ results.
 
-| Level | Kaam | Concept |
+| Level | Task | Concept |
 |---|---|---|
-| 1 | Product ke rules (`Field`) | `gt`, `ge`, `min_length` |
-| 2 | `Literal` category + `@field_validator` | apna rule |
-| 3 | User register, password chhupao | input/output model |
-| 4 | Order: model ke andar model | nested, list |
+| 1 | Rules for a product (`Field`) | `gt`, `ge`, `min_length` |
+| 2 | A `Literal` category and a `@field_validator` | your own rule |
+| 3 | Register a user and hide the password | input/output models |
+| 4 | An order: a model inside a model | nested models, lists |
 
-Atak jao to 💡 Hint, aakhir mein 👀 Solution. Neeche **🔍 Try** box mein apne code ko kisi bhi request se chala sakte ho.
+Use 💡 Hint when stuck and 👀 Solution as the last step. In the **🔍 Try** box below the editor you can send any request to your own code.
 
-## 🧪 Try it
-1. POST `/drinks` with `price: -5`, read the error. 
-2. POST with name `"water"`. 
-3. POST `/customers` and check the password is **not** in the response.
-4. POST `/big-orders` with nested `customer` and a list of `items`.
+## 🧪 Try it yourself
+1. `POST /drinks` with `price: -5` and read the error.
+2. `POST /drinks` with the name `"water"`.
+3. `POST /customers` and check that the password is **not** in the response.
+4. `POST /big-orders` with a nested `address` and a list of `items`.
 5. Add a `calories` field with `ge=0`.
 
 ## 🎯 Quiz
-1. What status code does a failed validation give? *(422)*
-2. Why have `CustomerIn` and `CustomerOut`? *(never leak passwords)*
-3. What is `model_dump()` for? *(model → dict)*
+1. Which status code does a failed validation return? *(422)*
+2. Why have both `CustomerIn` and `CustomerOut`? *(to never leak passwords)*
+3. What is `model_dump()` for? *(it converts a model to a dict)*

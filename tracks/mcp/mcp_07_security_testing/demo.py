@@ -1,4 +1,4 @@
-"""Demo 07: security: path traversal ka hamla, uska bachav, aur server ko TEST karna."""
+"""Demo 07: security: a path traversal attack, its defence, and testing the server."""
 import sys
 from pathlib import Path
 
@@ -15,25 +15,25 @@ def attack(mode: str):
         client.initialize()
         for name in ("todo.txt", "../secret.txt", "../" * 15 + "etc/hosts"):
             result = client.call_tool("read_note", {"name": name})
-            text = text_of(result).strip().splitlines()[0][:60] if text_of(result).strip() else "(khaali)"
+            text = text_of(result).strip().splitlines()[0][:60] if text_of(result).strip() else "(empty)"
             verdict = "❌ LEAK!" if (not result.get("isError") and name != "todo.txt") else "✅"
             shown = name if len(name) <= 22 else name[:6] + "..." + name[-9:]
             print(f"  read_note({shown!r:26}) -> {'ERROR ' if result.get('isError') else ''}{text}   {verdict}")
 
 
-print("Hamlawar (ya bhatka hua model) tool ko aisa 'name' bhejta hai jisme '../' hai, taaki notes folder se BAHAR ki file padh le.")
+print("An attacker (or a misled model) sends a tool a 'name' containing '../' to read a file OUTSIDE the notes folder.")
 attack("unsafe")
 attack("safe")
 
-print("\n######## Server ko TEST karna: 6 line ka script (yahi checks CI mein bhi chalte hain)")
+print("\n######## Testing the server: a 6-line script (the same checks can run in CI)")
 print("""    with McpClient([sys.executable, "notes_servers.py", "safe"]) as c:
         c.initialize()
         result = c.call_tool("read_note", {"name": "../secret.txt"})
-        assert result["isError"], "path traversal band hona chahiye!"
+        assert result["isError"], "path traversal must be blocked!"
 """)
 with McpClient([sys.executable, str(SERVER), "safe"]) as client:
     client.initialize()
     assert client.call_tool("read_note", {"name": "../secret.txt"})["isError"]
-    print("Test pass ✅: safe server ne '../secret.txt' ko roka.")
+    print("Test passed ✅: the safe server blocked '../secret.txt'.")
 
-print("\nChecklist: least privilege · inputs par bharosa nahi · risky tool se pehle user ki haan · secrets kabhi result mein nahi.")
+print("\nChecklist: least privilege · never trust inputs · ask the user before risky tools · never put secrets in results.")

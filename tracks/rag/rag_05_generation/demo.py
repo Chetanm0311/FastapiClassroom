@@ -1,4 +1,4 @@
-"""Demo 05: generation: prompt banana, citations, aur 'nahi pata' bolna."""
+"""Demo 05: generation: building the prompt, citations, and answering "I do not know"."""
 import re
 import sys
 from pathlib import Path
@@ -27,28 +27,28 @@ def citations(answer):
 q = "How many days to return a product?"
 chunks = retrieve(q)
 prompt = build_prompt(q, chunks)
-print("--- Model ko jo PROMPT gaya ---")
+print("--- PROMPT sent to the model ---")
 print(prompt)
 
 answer = fake_llm(prompt)
-print("\n--- Model ka jawab ---")
+print("\n--- Model answer ---")
 print(answer)
 print("Citations:", citations(answer), "->", [chunks[n - 1]["title"] for n in citations(answer)])
 
-print("\n--- Alag-alag sawaal ---")
+print("\n--- More questions ---")
 for q in ["When is delivery free?", "Can I pay with UPI?", "What is the capital of France?"]:
     chunks = retrieve(q)
-    if not chunks:                                   # retrieval ne kuch nahi diya: model ko bulao hi mat
-        print(f"Q: {q}\nA: {NO_ANSWER}   (retrieval khaali: guess nahi)\n")
+    if not chunks:                                   # retrieval returned nothing: do not call the model at all
+        print(f"Q: {q}\nA: {NO_ANSWER}   (retrieval empty: no guessing)\n")
         continue
     print(f"Q: {q}\nA: {fake_llm(build_prompt(q, chunks))}\n")
 
-print("--- BONUS: wahi prompt ASLI LLM (local Ollama) ko ---")
+print("--- BONUS: the same prompt sent to a REAL LLM (local Ollama) ---")
 if not ollama_ready():
-    print("Ollama chal nahi raha, isliye skip. Module 7 mein setup likha hai.")
+    print("Ollama is not running, so this part is skipped. Setup is covered in module 7.")
 else:
     for q in ["How many days to return a product?", "Is there a discount for new users?"]:
         chunks = retrieve(q)
         prompt = build_prompt(q, chunks)
-        print(f"Q: {q}\n   toy LLM  : {fake_llm(prompt)}\n   asli LLM : {ollama_generate(prompt)}\n")
-    print("Asli LLM poora vaakya banata hai, par RULES na maane to context ke bahar bhi bol deta hai: isiliye prompt aur eval zaroori hain.")
+        print(f"Q: {q}\n   toy LLM  : {fake_llm(prompt)}\n   real LLM : {ollama_generate(prompt)}\n")
+    print("A real LLM writes a full sentence, but it may ignore the RULES and go beyond the context. That is why the prompt and evaluation matter.")

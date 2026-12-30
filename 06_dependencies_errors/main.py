@@ -1,7 +1,11 @@
+from typing import Annotated
+
 from fastapi import Depends, FastAPI, Header, HTTPException, Query, Request
 from fastapi.responses import JSONResponse
 
 app = FastAPI(title="Chai Café · Dependencies & Errors")
+
+STAFF_KEY = "chai123"
 
 DRINKS = {
     1: "Masala Chai",
@@ -27,19 +31,25 @@ def burnt_toast_handler(request: Request, exc: BurntToastError):
 
 
 # ---------- Dependencies ----------
-def pagination(skip: int = Query(0, ge=0), limit: int = Query(10, ge=1, le=50)):
+def pagination(
+    skip: Annotated[int, Query(ge=0)] = 0,
+    limit: Annotated[int, Query(ge=1, le=50)] = 10,
+) -> dict[str, int]:
     return {"skip": skip, "limit": limit}
 
 
-def require_staff(x_staff_key: str | None = Header(default=None)):
-    if x_staff_key != "chai123":
+def require_staff(x_staff_key: Annotated[str | None, Header()] = None) -> None:
+    if x_staff_key != STAFF_KEY:
         raise HTTPException(status_code=401, detail="Staff only! Show your key 🔑")
+
+
+Page = Annotated[dict[str, int], Depends(pagination)]
 
 
 # ---------- Endpoints ----------
 @app.get("/drinks")
-def list_drinks(page: dict = Depends(pagination)):
-    items = [{"id": k, "name": v} for k, v in DRINKS.items()]
+def list_drinks(page: Page):
+    items = [{"id": drink_id, "name": name} for drink_id, name in DRINKS.items()]
     return items[page["skip"] : page["skip"] + page["limit"]]
 
 

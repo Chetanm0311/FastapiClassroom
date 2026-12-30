@@ -1,76 +1,103 @@
-# 01 · Chunking: samosa kaise kaatein? ✂️🥟
+# 01 · Chunking: How Do You Cut a Samosa? ✂🥟
+
+## 🎯 What you will learn
+- What a **chunk** is and why retrieval works on chunks, not whole documents.
+- Four chunking strategies: fixed size, overlap, sentence-based, and paragraph or heading based.
+- The trade-off between small and large chunks.
+- How to write `chunk_words` with an overlap.
 
 ## 📖 Story
-DesiKart ka FAQ document 50 page ka hai. Chotu ne poora document prompt mein daal diya... model ka dimaag **bhar gaya** (aur bill bhi bada aaya 💸).
-Doosri koshish: document ko **har 5 shabd** par kaat diya. Ab *"7 din ke andar..."* ek chunk mein aur *"...return ho sakta hai"* doosre mein. Baat **beech mein kat gayi**! 😵
+DesiKart's FAQ document is 50 pages long. Chotu put the whole document into the prompt. The model's context **overflowed**, and the bill was large too 💸.
 
-Seekh: document ko **sahi size** ke tukdon (**chunks**) mein todna ek kala hai.
+On the second attempt he cut the document **every 5 words**. Now *"within 7 days..."* sat in one chunk and *"...the product can be returned"* in another. The idea was **cut in the middle**! 😵
+
+The lesson: splitting a document into pieces of the **right size** (**chunks**) is a craft.
 
 ### 😄 Funny scene
 ![Samosa](story-scene.svg)
 
-### ✂️ Chunking ka flow
+## 🎬 Animation: The chunking flow
 ![Chunking flow](animation.svg)
 
 ## 🧠 Concept
-**Chunk** = document ka ek chhota, focused tukda jo akele padhne par bhi samajh aaye. Chunk hi retrieval ki **ikai** hai: search poora document nahi, chunks par chalta hai.
+A **chunk** is a small, focused piece of a document that still makes sense when read alone. The chunk is the **unit of retrieval**: search runs over chunks, not over the whole document.
 
-| Tareeka | Kaise | Fayda | Nuksaan |
+| Strategy | How | Advantage | Drawback |
 |---|---|---|---|
-| **Fixed size** | har N shabd | Simple, tez | Vaakya beech mein kat sakta hai |
-| **Overlap ke saath** | agla chunk pichle ke kuch shabd dohraata hai | Baat adhoori nahi katti | Thoda data dohrata hai |
-| **Vaakya-wise** | poore vaakya ek chunk mein | Matlab poora rehta hai | Chunk ka size barabar nahi |
-| **Paragraph / heading wise** | document ki banawat ke hisaab se | Sabse natural | Document saaf-suthra hona chahiye |
+| **Fixed size** | every N words | Simple and fast | A sentence may be cut in the middle |
+| **With overlap** | the next chunk repeats a few words of the previous one | Ideas are not cut off | Some data is duplicated |
+| **Sentence-based** | whole sentences in one chunk | Meaning stays intact | Chunk sizes are uneven |
+| **Paragraph or heading based** | follows the structure of the document | Most natural | The document must be clean |
 
-**Size ka tradeoff:**
-| Chhota chunk | Bada chunk |
+**The size trade-off:**
+| Small chunk | Large chunk |
 |---|---|
-| Search sateek, par context kam | Context zyada, par search dhundhla |
-| Prompt mein zyada chunks aa sakte hain | Kam chunks mein prompt bhar jata hai |
+| Precise search, but little context | More context, but blurrier search |
+| More chunks fit in the prompt | Few chunks fill the prompt |
 
-> Thumb rule: shuru 100–300 shabd, 10–20% overlap. Phir **naapke** badlo (module 4).
+> Rule of thumb: start with 100 to 300 words and 10 to 20% overlap. Then **measure** and adjust (module 4).
 
+## 🔁 Chunking strategies
 ```mermaid
 flowchart TD
-    D[📄 Poora document] --> S{Kaise kaatein?}
-    S -->|fixed| F[Har N shabd]
-    S -->|overlap| O[N shabd + pichle ke M shabd]
-    S -->|sentences| T[Poore vaakya]
+    D[📄 Whole document] --> S{How to cut?}
+    S -->|fixed| F[Every N words]
+    S -->|overlap| O[N words + M words from the previous chunk]
+    S -->|sentences| T[Whole sentences]
     F --> C[🧩 Chunks]
     O --> C
     T --> C
 ```
 
-## 🧑‍🍳 Code line by line
+## 👨‍🏫 Code, line by line
 ![Code walkthrough](code-walkthrough.svg)
 
+### Stage 1 · Fixed-size chunks
 ```python
 def chunk_words(text, size, overlap=0):
+    """Fixed-size chunks measured in words. overlap = how many words repeat from the previous chunk."""
     words = text.split()
-    step = size - overlap                    # har baar itna aage
+    step = size - overlap                    # how far to move each time
     chunks, start = [], 0
     while start < len(words):
         chunks.append(" ".join(words[start:start + size]))
-        if start + size >= len(words):       # aakhir tak pahunch gaye
+        if start + size >= len(words):       # reached the end
             break
         start += step
     return chunks
 ```
+**Explain:** `step = size - overlap` decides how far the window moves. With `overlap=0` the chunks do not touch. With `overlap=5` each chunk starts 5 words before the previous one ended. The `break` stops the loop once the last words are covered, so no extra tail chunk is produced.
 
-## ▶ Demo chalao
-**▶ Demo** tab: wahi FAQ teen tarah se kaata gaya (bina overlap, overlap ke saath, vaakya-wise). Dhyan se dekho ki bina overlap wale chunks mein vaakya kahan kat gaye.
+**Try it:** change `overlap` to `size` and think about what `step` becomes. The loop would never advance. That is why the exercise adds a `ValueError`.
+
+### Stage 2 · Sentence-based chunks
+```python
+def chunk_sentences(text, per_chunk=2):
+    """Whole sentences in every chunk, so no idea is cut in the middle."""
+    sents = sentences(text)
+    return [" ".join(sents[i:i + per_chunk]) for i in range(0, len(sents), per_chunk)]
+```
+**Explain:** `sentences()` from `minirag` splits the text at sentence ends. Each chunk groups `per_chunk` sentences, so a sentence is never cut.
+
+## ▶️ Run the demo
+Open the **▶ Demo** tab, or in a terminal:
+```bash
+cd tracks/rag/rag_01_chunking
+python demo.py
+```
+The same FAQ is chunked three ways: without overlap, with overlap, and by sentence. Look closely at where sentences are cut in the chunks without overlap.
 
 ## ✍️ Practice (✍️ Exercise tab)
-| Level | Kaam | Concept |
+| Level | Task | Concept |
 |---|---|---|
-| 1 | `chunk_words(text, size)` | `range(0, n, step)` aur slicing |
-| 2 | `chunk_with_overlap(text, size, overlap)` | `while` loop, ruk-ne ki shart ⭐ bonus: `ValueError` |
-| 3 | `chunk_sentences(text, per_chunk)` | regex se vaakya todna |
+| 1 | `chunk_words(text, size)` | `range(0, n, step)` and slicing |
+| 2 | `chunk_with_overlap(text, size, overlap)` | `while` loop, stop condition ⭐ bonus: `ValueError` |
+| 3 | `chunk_sentences(text, per_chunk)` | Splitting sentences with a regex |
 
-## 🧩 Micro Project
-**✂️ Chunk Explorer**: slider se size aur overlap badlo aur chunks rang-birange dekho.
+## 🧩 Micro project
+**✂ Chunk Explorer**: change size and overlap with sliders and see the chunks in different colours.
 
 ## 🎯 Quiz
-1. Overlap kyun? *(baat beech mein katne se bachane ke liye)*
-2. `overlap >= size` ho to kya hoga? *(step 0 ya negative: loop kabhi aage nahi badhega)*
-3. Bahut bada chunk kyun bura? *(search dhundhla, prompt jaldi bhar jata hai)*
+1. Why use overlap? *(to avoid cutting an idea in the middle)*
+2. What happens if `overlap >= size`? *(the step is 0 or negative, so the loop never advances)*
+3. Why is a very large chunk bad? *(the search becomes blurry and the prompt fills up quickly)*

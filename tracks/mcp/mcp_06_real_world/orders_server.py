@@ -1,4 +1,4 @@
-"""Asli-jaisa server: orders ek (in-memory) SQLite database mein, pagination, aur saaf errors."""
+"""Real-world style server: orders in an in-memory SQLite database, pagination and clear errors."""
 import sqlite3
 
 from mcp.server import MCPServer
@@ -40,7 +40,7 @@ def list_orders(cursor: str | None = None, status: str | None = None) -> OrderPa
     offset = int(cursor or 0)
     query, params = "SELECT * FROM orders", []
     if status:
-        query += " WHERE status = ?"          # ? se bharo, kabhi f-string se nahi (SQL injection se bachav)
+        query += " WHERE status = ?"          # bind with ?, never an f-string (prevents SQL injection)
         params.append(status)
     rows = db.execute(query + " ORDER BY id LIMIT ? OFFSET ?", [*params, PAGE_SIZE + 1, offset]).fetchall()
     page = [Order(**dict(r)) for r in rows[:PAGE_SIZE]]

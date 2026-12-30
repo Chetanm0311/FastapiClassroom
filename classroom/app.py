@@ -171,8 +171,20 @@ def list_modules() -> list[tuple[str, Path]]:
     return found
 
 
-def readme_title(d: Path) -> str:
-    readme = d / "README.md"
+LANGS = {"en": "English", "hi": "हिन्दी", "mr": "मराठी"}
+
+
+def readme_path(d: Path, lang: str = "en") -> Path:
+    """README.md is English. README.hi.md / README.mr.md are translations; fall back to English."""
+    if lang in LANGS and lang != "en":
+        p = d / f"README.{lang}.md"
+        if p.exists():
+            return p
+    return d / "README.md"
+
+
+def readme_title(d: Path, lang: str = "en") -> str:
+    readme = readme_path(d, lang)
     if readme.exists():
         for line in readme.read_text(encoding="utf-8").splitlines():
             if line.startswith("# "):
@@ -207,6 +219,11 @@ def tracks():
     return [{"id": k, "title": t["title"], "emoji": t["emoji"]} for k, t in TRACKS.items()]
 
 
+@app.get("/api/languages")
+def languages():
+    return [{"id": k, "title": v} for k, v in LANGS.items()]
+
+
 @app.get("/api/modules")
 def modules():
     result = []
@@ -219,6 +236,8 @@ def modules():
             "number": parts[skip - 1],
             "short": " ".join(parts[skip:]).title(),
             "title": readme_title(d),
+            "titles": {k: readme_title(d, k) for k in LANGS},
+            "langs": [k for k in LANGS if k == "en" or (d / f"README.{k}.md").exists()],
             "can_run": track == "fastapi" and (d / "main.py").exists(),
             "has_demo": (d / "demo.py").exists(),
             "has_exercise": d.name in GROUPS,
@@ -228,11 +247,11 @@ def modules():
 
 
 @app.get("/api/modules/{mid}/lesson")
-def lesson(mid: str):
+def lesson(mid: str, lang: str = "en"):
     d = module_dir(mid)
-    readme = d / "README.md"
+    readme = readme_path(d, lang)
     if not readme.exists():
-        raise HTTPException(404, "README nahi mila")
+        raise HTTPException(404, "README not found")
     md = markdown.Markdown(extensions=["fenced_code", "tables", "nl2br"])
     body = md.convert(fix_markdown(readme.read_text(encoding="utf-8")))
     body = re.sub(r'src="(?!https?://|/)([^"]+)"', lambda m: f'src="/files/{mid}/{m.group(1)}"', body)

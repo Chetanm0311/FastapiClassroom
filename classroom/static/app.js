@@ -1,6 +1,6 @@
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
-const state = { tracks: [], track: localStorage.getItem("track") || "fastapi", modules: [], current: null, tab: "lesson", server: { running: false, module: null }, codeFile: null };
+const state = { tracks: [], track: localStorage.getItem("track") || "fastapi", lang: localStorage.getItem("lang") || "en", languages: [], modules: [], current: null, tab: "lesson", server: { running: false, module: null }, codeFile: null };
 
 const STATUS_HINT = {
   200: "OK: kaam ho gaya", 201: "Created: nayi cheez ban gayi", 204: "No Content: ho gaya, bhejne ko kuch nahi",
@@ -20,7 +20,8 @@ const post = (path, body) => api(path, { method: "POST", headers: { "Content-Typ
 
 /* ---------------- boot ---------------- */
 async function init() {
-  [state.tracks, state.modules] = await Promise.all([api("/api/tracks"), api("/api/modules")]);
+  [state.tracks, state.modules, state.languages] = await Promise.all([api("/api/tracks"), api("/api/modules"), api("/api/languages")]);
+  buildLangSelect();
   await loadLabs();
   buildTrackTabs();
   buildSidebar();
@@ -35,6 +36,20 @@ async function init() {
   setInterval(refreshOllama, 10000);
   route();
 }
+
+function buildLangSelect() {
+  const sel = $("#lang-select");
+  sel.innerHTML = state.languages.map(l => `<option value="${l.id}">${l.title}</option>`).join("");
+  sel.value = state.lang;
+  sel.onchange = () => {
+    state.lang = sel.value;
+    localStorage.setItem("lang", state.lang);
+    buildSidebar();
+    route();
+  };
+}
+
+const modTitle = m => (m.titles && m.titles[state.lang]) || m.title;
 
 function setFont(delta) {
   const cur = parseInt(localStorage.getItem("fs") || "17", 10);
@@ -142,7 +157,7 @@ async function renderLesson(mod) {
   const el = $("#lesson");
   el.innerHTML = "<p>Load ho raha hai…</p>";
   try {
-    const { html } = await api(`/api/modules/${mod.id}/lesson`);
+    const { html } = await api(`/api/modules/${mod.id}/lesson?lang=${state.lang}`);
     el.innerHTML = html;
   } catch (e) { el.innerHTML = `<p class="error">${e.message}</p>`; return; }
   await decorate(el);

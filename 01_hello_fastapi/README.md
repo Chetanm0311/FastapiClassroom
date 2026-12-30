@@ -1,107 +1,116 @@
-# 01 · The First Customer Says "Chai!"
+# 01 · The First Customer Says "Chai!" (Hello FastAPI)
+
+## 🎯 What you will learn
+- Create a FastAPI application and your first **endpoint**.
+- Start the development server with `uvicorn`.
+- Add a second route and see the server reload automatically.
+- Open the free interactive documentation at `/docs`.
 
 ## 📖 Story
-The first customer walks in and shouts "CHAI!". Our app must answer. That one shout and one reply is your first **endpoint**.
+Chotu has just opened the Chai Café. The first customer walks in and calls out, "Chai!". The café must answer. That single call and a single reply is your first **endpoint**.
 
-## 🎬 Animation
-### 😄 Funny scene
-![Pehla customer](story-scene.svg)
+In the modules that follow, Chotu's café grows from this one greeting into a full ordering system.
 
-### 🔁 Request ka safar
+## 🎬 Animation 1: The story scene
+![The first customer](story-scene.svg)
+
+## 🎬 Animation 2: The journey of a request
 ![Request flow](animation.svg)
 
-### 🧑‍🍳 Code line by line
+## 🎬 Animation 3: The code, line by line
 ![Code walkthrough](code-walkthrough.svg)
 
-## 👨‍🏫 Code 3 stage mein banao
-Seekhne wale ke saath **type karo**, copy-paste nahi.
+## 👨‍🏫 Building the app in three stages
+Type each stage together with the learners. Do not copy and paste.
 
-### Stage 1 · Sabse chhota API
+### Stage 1 · The smallest API
 ```python
 from fastapi import FastAPI
 
 app = FastAPI()
 
+
 @app.get("/")
 def read_root():
     return {"message": "Welcome to Chai Café ☕"}
 ```
-🗣️ Bolo: *"`app` hamari dukaan hai. `@app.get("/")` bahar ka board hai: koi `/` par aaye to neeche wala cook kaam kare. `return` ki dict thali hai, JSON ban jayegi."*
+**Explain:** `app` is the café. `@app.get("/")` is the signboard outside: when a client sends a `GET` request to `/`, FastAPI runs the function below it. The returned `dict` is the plate being served, and FastAPI converts it to JSON.
 
-### Stage 2 · Server chalao
+### Stage 2 · Start the server
 ```bash
 cd 01_hello_fastapi
 uvicorn main:app --reload
 ```
-🧪 Browser mein kholo: `http://127.0.0.1:8000/` aur `http://127.0.0.1:8000/docs`
-🗣️ Bolo: *"`main:app` = file `main.py` ka `app`. `--reload` = save karte hi dukaan khud restart."*
+**Explain:** `main:app` means "the `app` object in the file `main.py`". `--reload` restarts the server automatically whenever you save.
 
-### Stage 3 · Doosra board lagao
+**Try it:** open `http://127.0.0.1:8000/` and `http://127.0.0.1:8000/docs` in the browser.
+
+### Stage 3 · Add a second route
 ```python
 @app.get("/about")
 def about():
     return {"name": "Chai Café", "open": "7am - 10pm", "owner": "Chotu"}
 ```
-🧪 Save karo aur `http://127.0.0.1:8000/about` kholo. Server dobara chalane ki zaroorat nahi padi 😎
+**Explain:** every route is one decorator plus one function. FastAPI keeps them all in the same `app`.
 
-### 😅 Aam galtiyan
-| Error | Matlab | Fix |
+**Try it:** save the file and open `http://127.0.0.1:8000/about`. You did not have to restart the server. 😎
+
+> The complete, runnable version is in `main.py`. It also gives the app a `title` and `description`, which appear in `/docs`.
+
+### 😅 Common mistakes
+| Error | Meaning | Fix |
 |---|---|---|
-| `Error loading ASGI app` | Galat folder se chalaya | `cd 01_hello_fastapi` karo |
-| `Not Found` | URL galat | `/` ya `/about` try karo |
-| Badlaav nahi dikha | File save nahi hui | `Cmd+S` dabao |
+| `Error loading ASGI app` | The server was started from the wrong folder | Run `cd 01_hello_fastapi` first |
+| `Not Found` | The URL is wrong | Try `/` or `/about` |
+| No change visible | The file was not saved | Press `Cmd+S` (or `Ctrl+S`) |
 
-## 🔁 Flow
+## 🧠 Key takeaways
+| Concept | How to remember it |
+|---|---|
+| `app = FastAPI()` | The café itself ☕ |
+| `@app.get("/")` | The signboard outside the shop 🪧 |
+| Function below the decorator | The cook who handles the order 👨‍🍳 |
+| Returned `dict` | The plate served; FastAPI turns it into JSON 🍽️ |
+| `--reload` | The café reopens by itself after every change |
+| `/docs` | Free interactive documentation (Swagger UI) |
+
+## 🔁 Request flow
 ```mermaid
 sequenceDiagram
+    participant Customer
+    participant FastAPI
     Customer->>FastAPI: GET /
-    FastAPI->>FastAPI: runs function read_root()
+    FastAPI->>FastAPI: runs read_root()
     FastAPI-->>Customer: {"message": "Welcome to Chai Café ☕"}
 ```
 
-## 💻 Code (`main.py`)
-```python
-from fastapi import FastAPI
-
-app = FastAPI(title="Chai Café")
-
-@app.get("/")
-def read_root():
-    return {"message": "Welcome to Chai Café ☕"}
-```
-Anatomy:
-- `app = FastAPI()` creates the café.
-- `@app.get("/")` is a **decorator**: "when someone sends GET to `/`, call the function below".
-- Returned dict becomes **JSON** automatically.
-
-## ▶️ Run
+## ▶️ Run it
 ```bash
 cd 01_hello_fastapi
 uvicorn main:app --reload
 ```
-`main:app` = file `main.py`, variable `app`. `--reload` restarts on save.
-
 Then open:
-- http://127.0.0.1:8000/ → your JSON
-- http://127.0.0.1:8000/docs → **free interactive docs** (Swagger UI)
-- http://127.0.0.1:8000/redoc → another docs style
+- `http://127.0.0.1:8000/` for your JSON response.
+- `http://127.0.0.1:8000/docs` for the interactive documentation (Swagger UI).
+- `http://127.0.0.1:8000/redoc` for the same documentation in another style.
 
-## ✍️ Practice: khud likho (e-commerce)
-Classroom (`http://127.0.0.1:9000`) mein is module ka **✍️ Exercise** tab kholo. Theme: DesiKart (online store) ke pehle routes. Editor mein code likho, **▶ Run tests** dabao, ✅/❌ dekho.
+## ✍️ Practice: write it yourself (e-commerce)
+Open the **✍️ Exercise** tab of this module in the Classroom (`http://127.0.0.1:9000`). The theme is DesiKart, an online store, and you write its first routes. Write the code in the editor, press **▶ Run tests**, and read the ✅/❌ results.
 
-| Level | Kaam | Concept |
+| Level | Task | Concept |
 |---|---|---|
-| 1 | `GET /` par welcome message | pehla route |
-| 2 | `/about` page | dict return karna |
-| 3 | `/deals` list aur `/health` | list return karna, kai routes |
+| 1 | A welcome message on `GET /` | Your first route |
+| 2 | An `/about` page | Returning a dict |
+| 3 | A `/deals` list and `/health` | Returning a list, several routes |
 
-Atak jao to 💡 Hint, aakhir mein 👀 Solution. Neeche **🔍 Try** box mein apne code ko kisi bhi request se chala sakte ho.
+Use 💡 Hint when stuck and 👀 Solution as the last step. In the **🔍 Try** box below the editor you can send any request to your own code.
 
-## 🧪 Try it
+## 🧪 Try it yourself
 1. Change the message and save. Refresh the browser.
-2. Add `@app.get("/about")` that returns the café's opening hours.
-3. Add a `def` vs `async def` version. Both work. Use `def` for now.
+2. Change the `/about` route so it also returns the café's closing day.
+3. Write one route with `def` and another with `async def`. Both work. Use `def` for now.
 
 ## 🎯 Quiz
-1. What does `--reload` do? 
-2. What URL gives you the free docs?
+1. What does `--reload` do? *(it restarts the server automatically when you save)*
+2. Which URL gives you the free documentation? *(`/docs`)*
+3. What does FastAPI do with the `dict` your function returns? *(it converts it to JSON)*

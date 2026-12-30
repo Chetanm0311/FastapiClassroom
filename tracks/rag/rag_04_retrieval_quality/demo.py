@@ -1,4 +1,4 @@
-"""Demo 04: keyword vs semantic vs hybrid, aur quality ko NAAPNA (hit@k, MRR)."""
+"""Demo 04: keyword vs semantic vs hybrid, and measuring quality (hit@k, MRR)."""
 import re
 import sys
 from pathlib import Path
@@ -6,7 +6,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from minirag import KB, cosine, embed, ollama_embed, ollama_ready
 
-# (sawaal, sahi doc ka id): ye hamara chhota "test set" hai
+# (question, id of the correct doc): this is our small test set
 CASES = [
     ("how do I get a refund", "returns"),
     ("what does shipping cost", "shipping_fee"),
@@ -56,7 +56,7 @@ def reciprocal_rank(ranked, relevant):
 
 
 def ollama_scores(q):
-    """ASLI embeddings (Ollama). Docs ek baar embed hote hain (cache), isliye baar-baar call sasta hai."""
+    """Real embeddings (Ollama). Docs are embedded once (cached), so repeated calls are cheap."""
     qv = ollama_embed(q)
     dvs = ollama_embed([d["title"] + ". " + d["text"] for d in KB])
     return {d["id"]: cosine(qv, dv) for d, dv in zip(KB, dvs)}
@@ -64,10 +64,10 @@ def ollama_scores(q):
 
 methods = {"keyword": keyword_scores, "semantic": semantic_scores, "hybrid": hybrid_scores}
 if ollama_ready():
-    methods["ollama"] = ollama_scores          # asli embedding model bhi mukabale mein
+    methods["ollama"] = ollama_scores          # include the real embedding model in the comparison
 else:
-    print("(Ollama chal nahi raha: 'ollama' wala column skip. Module 7 mein setup hai.)\n")
-print(f"{'sawaal':38} " + " ".join(f"{name:>9}" for name in methods) + "   (sahi doc ki rank)")
+    print("(Ollama is not running: skipping the 'ollama' column. Setup is covered in module 7.)\n")
+print(f"{'question':38} " + " ".join(f"{name:>9}" for name in methods) + "   (rank of the correct doc)")
 rank_table = {m: [] for m in methods}
 for q, relevant in CASES:
     row = []
@@ -86,7 +86,7 @@ for name in methods:
     mrr = sum(reciprocal_rank(r, rel) for r, (_, rel) in zip(ranks, CASES)) / len(CASES)
     print(f"{name:10} {h1:7.2f} {h3:7.2f} {mrr:7.2f}")
 
-print("\nSeekh 1: andaaze se nahi, NAAPKE faisla karo. Test set bada banao, aur har badlaav ke baad score dekho.")
-print("Seekh 2 (imaandaari): yahan semantic isliye 1.00 hai kyunki hamare toy embedding mein 'refund = return' jaise synonyms")
-print("pehle se daale hain. Asli embeddings ye khud seekhte hain, par kabhi-kabhi galti bhi karte hain. Hybrid aksar asli data par")
-print("sabse safe nikalta hai (exact naam/codes keyword pakadta hai, matlab semantic). Isliye apne data par naapo.")
+print("\nTakeaway 1: decide by measuring, not by guessing. Build a larger test set and re-check the score after every change.")
+print("Takeaway 2 (honesty): semantic scores 1.00 here because our toy embedding already contains synonyms such as 'refund = return'.")
+print("Real embeddings learn this on their own, but they sometimes make mistakes. On real data, hybrid is often the safest choice")
+print("(keyword catches exact names and codes, semantic catches meaning). Measure on your own data.")

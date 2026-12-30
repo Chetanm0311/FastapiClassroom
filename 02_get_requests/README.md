@@ -1,28 +1,35 @@
 # 02 · "What's on the Menu?" (GET Requests)
 
+## 🎯 What you will learn
+- Read data with `GET` and return it as JSON.
+- Identify one item with a **path parameter** (`/drinks/2`).
+- Filter a list with **query parameters** (`/drinks?cold=true`).
+- Return a proper `404` when something does not exist.
+
 ## 📖 Story
-Customers keep asking:
-- "Show me everything!" → list all drinks
-- "Do you have drink number 2?" → **path parameter**
-- "Only cold drinks, max ₹50 please" → **query parameters**
+It is a busy morning at the Chai Café. Customers keep asking the cashier three different kinds of questions:
 
-`GET` = **read only**. Looking at the menu never changes the menu.
+- "Show me everything you have." → list all drinks.
+- "Do you have drink number 2?" → one specific drink, a **path parameter**.
+- "Only cold drinks, under ₹50, please." → a filtered list, **query parameters**.
 
-## 🎬 Animation 1: GET kya hota hai?
-![GET museum](get-museum.svg)
+None of these questions change the menu. Looking at a menu never edits it. That is exactly what `GET` means: **read only**.
 
-GET = museum. **Dekh sakte ho, chhu nahi sakte.** Data badalna hai? Wo POST/PUT/DELETE ka kaam hai (module 03).
+## 🎬 Animation 1: What does GET mean?
+![GET is a museum](get-museum.svg)
 
-## 🎬 Animation 2: URL ke hisse (Path vs Query)
+GET is a museum. You can look, but you cannot touch. Changing data is the job of POST, PUT and DELETE (module 03).
+
+## 🎬 Animation 2: Parts of a URL (path vs query)
 ![Path vs query](animation.svg)
 
-## 🎬 Animation 3: GET ka code, line by line
+## 🎬 Animation 3: The GET code, line by line
 ![Code walkthrough](code-walkthrough.svg)
 
-## 👨‍🏫 GET API ka code: 4 stage mein banate hain
-Seekhne wale ke saath **ek ek stage type karo** aur har stage ke baad `/docs` mein chalao.
+## 👨‍🏫 Building a GET API in four stages
+Type each stage live with the learners and run it in `/docs` before moving on.
 
-### Stage 1 · Sabse chhota GET (poora menu)
+### Stage 1 · The smallest GET: the whole menu
 ```python
 from fastapi import FastAPI
 
@@ -33,13 +40,14 @@ DRINKS = [
     {"id": 2, "name": "Cold Coffee", "price": 60.0, "cold": True},
 ]
 
+
 @app.get("/drinks")
 def list_drinks():
     return DRINKS
 ```
-🗣️ Bolo: *"`@app.get` ek board hai: jab koi GET /drinks bole, neeche wala function chalao. `return` mein list do, FastAPI use JSON bana dega."*
+**Explain:** `@app.get("/drinks")` is a signpost. When a client sends `GET /drinks`, FastAPI calls the function below it. Whatever the function returns is converted to JSON automatically.
 
-### Stage 2 · Path param (ek khaas drink)
+### Stage 2 · Path parameter: one specific drink
 ```python
 @app.get("/drinks/{drink_id}")
 def get_drink(drink_id: int):
@@ -47,24 +55,27 @@ def get_drink(drink_id: int):
         if drink["id"] == drink_id:
             return drink
 ```
-🗣️ Bolo: *"`{drink_id}` khali jagah hai. `: int` ka matlab sirf number chalega."*
-🧪 Test: `/drinks/1` chalao. Phir `/drinks/banana` chalao aur 422 error dikhao 😄
+**Explain:** `{drink_id}` is a placeholder in the URL. The type hint `: int` tells FastAPI to accept only whole numbers and to convert the value for you.
 
-### Stage 3 · Not found (404)
+**Try it:** open `/drinks/1`. Then open `/drinks/banana` and observe the `422` error. You wrote no validation code; the type hint did it.
+
+### Stage 3 · Handle "not found" with a 404
 ```python
 from fastapi import HTTPException
 
+
 @app.get("/drinks/{drink_id}")
 def get_drink(drink_id: int):
     for drink in DRINKS:
         if drink["id"] == drink_id:
             return drink
-    raise HTTPException(status_code=404, detail="Sorry, ye drink khatam ho gayi 😅")
+    raise HTTPException(status_code=404, detail="Drink not found")
 ```
-🗣️ Bolo: *"Agar drink mili hi nahi, to chup nahi rehna. 404 bolo."*
-🧪 Test: `/drinks/99`
+**Explain:** if the loop finds nothing, do not stay silent. Raise an `HTTPException` so the client receives a clear `404` and a message.
 
-### Stage 4 · Query param (filter)
+**Try it:** open `/drinks/99`.
+
+### Stage 4 · Query parameters: filtering
 ```python
 @app.get("/drinks")
 def list_drinks(cold: bool | None = None, max_price: float | None = None):
@@ -75,75 +86,65 @@ def list_drinks(cold: bool | None = None, max_price: float | None = None):
         result = [d for d in result if d["price"] <= max_price]
     return result
 ```
-🗣️ Bolo: *"Jo function argument URL path mein nahi hai, wo apne aap query param ban jata hai. `= None` ka matlab optional."*
-🧪 Test: `/drinks?cold=true`, phir `/drinks?cold=true&max_price=50`
+**Explain:** any function argument that does not appear in the path becomes a query parameter. `= None` makes it optional, so `/drinks` still works without any filter.
 
-> Poora chalne wala code `main.py` mein hai.
+**Try it:** `/drinks?cold=true`, then `/drinks?cold=true&max_price=50`.
 
-## 🧠 Yaad rakhne ke funde
-| Cheez | Funny yaad |
+> The complete, runnable version is in `main.py`.
+
+## 🧠 Key takeaways
+| Concept | How to remember it |
 |---|---|
-| `@app.get("/x")` | Dukaan ke bahar ka **board** 🪧 |
-| `def` function | Andar baitha **cook** 👨‍🍳 |
-| `return {...}` | Thali mein khana parosna 🍵 (JSON ban jata hai) |
-| Path param | **KAUN?** (drink number 2) |
-| Query param | **KAISA?** (thanda, sasta) |
-| Type hint `: int` | Gate par **guard** (galat type = 422) 💂 |
-| `HTTPException(404)` | "Ye item khatam ho gaya" board |
+| `@app.get("/x")` | The signpost outside the shop 🪧 |
+| `def` function | The cook inside the kitchen 👨‍🍳 |
+| `return {...}` | Serving the plate; FastAPI turns it into JSON 🍵 |
+| Path parameter | **WHICH ONE?** (drink number 2) |
+| Query parameter | **WHAT KIND?** (cold, cheap) |
+| Type hint `: int` | The guard at the gate; wrong type means `422` 💂 |
+| `HTTPException(404)` | The "sold out" board |
 
-## 🔁 Flow
+## 🔁 Request flow
 ```mermaid
 flowchart LR
-    R["GET /drinks?cold=true&max_price=50"] --> P{FastAPI reads URL}
+    R["GET /drinks?cold=true&max_price=50"] --> P{FastAPI reads the URL}
     P -->|path part| A["/drinks"]
     P -->|query part| B["cold=true, max_price=50"]
-    A --> F[function runs]
+    A --> F[Function runs]
     B --> F
     F --> J[JSON response]
 ```
 
-## 🧩 Path vs Query
-| Type | Looks like | Use for | Example |
-|------|-----------|---------|---------|
-| Path param | `/drinks/2` | Identify **one thing** | `GET /drinks/2` |
-| Query param | `/drinks?cold=true` | **Filter / sort / page** | `GET /drinks?max_price=50` |
+## 🧩 Path vs query
+| Type | Looks like | Use it for | Example |
+|---|---|---|---|
+| Path parameter | `/drinks/2` | Identify **one resource** | `GET /drinks/2` |
+| Query parameter | `/drinks?cold=true` | **Filter, sort, paginate** | `GET /drinks?max_price=50` |
 
-## 💻 Code highlights
-```python
-@app.get("/drinks/{drink_id}")          # path param
-def get_drink(drink_id: int):           # type hint = auto validation!
-    ...
-
-@app.get("/drinks")
-def list_drinks(cold: bool | None = None, max_price: float | None = None):  # query params
-    ...
-```
-Type hints are magic: `/drinks/banana` → FastAPI replies **422** because `banana` isn't an `int`. You wrote zero validation code.
-
-## ▶️ Run
+## ▶️ Run it
 ```bash
 cd 02_get_requests
 uvicorn main:app --reload
 ```
+Then open `http://127.0.0.1:8000/docs`.
 
-## ✍️ Practice: apna GET route khud likho
-Classroom (`http://127.0.0.1:9000`) mein is module ka **✍️ Exercise** tab kholo. Wahan phones ki list par query-param filters likhne hain, editor mein, bina kuch install kiye:
+## ✍️ Practice: write your own GET route
+Open the **✍️ Exercise** tab of this module in the Classroom (`http://127.0.0.1:9000`). You will write query-parameter filters for a phone catalogue in the built-in editor, with nothing to install.
 
-| Level | Kaam | Naya concept |
+| Level | Task | New concept |
 |---|---|---|
-| 1 | `?brand=samsung` se filter | ek optional query param |
-| 2 | `?min_price=` aur `?max_price=` | `float` aur 422 error |
-| 3 | `?location=pune` | kai filters ek saath |
-| 4 👑 | `in_stock` aur `limit` (bonus: `Query(10, ge=1)`) | `bool`, default value, `Query` |
+| 1 | Filter with `?brand=samsung` | One optional query parameter |
+| 2 | `?min_price=` and `?max_price=` | `float` and the 422 error |
+| 3 | `?location=pune` | Several filters together |
+| 4 👑 | `in_stock` and `limit` (bonus: `Query(10, ge=1)`) | `bool`, default values, `Query` |
 
-Code likho → **▶ Run tests** dabao → ✅/❌ dekho. Atak jao to 💡 Hint, aakhir mein 👀 Solution.
+Write the code, press **▶ Run tests**, and read the ✅/❌ results. Use 💡 Hint when stuck and 👀 Solution as the last step.
 
-## 🧪 Try it
-1. `GET /drinks`, then `GET /drinks?cold=true`, then `GET /drinks?cold=true&max_price=50`
-2. `GET /drinks/1`, then `/drinks/99` (404), then `/drinks/banana` (422)
-3. Add `limit` query param (default 10) to cap the number of results.
+## 🧪 Try it yourself
+1. Call `GET /drinks`, then `GET /drinks?cold=true`, then `GET /drinks?cold=true&max_price=50`.
+2. Call `GET /drinks/1`, then `/drinks/99` (404), then `/drinks/banana` (422).
+3. Add a `limit` query parameter (default 10) that caps the number of results.
 
 ## 🎯 Quiz
 1. Path or query: "find drink number 7"? *(path)*
 2. Path or query: "sort by price"? *(query)*
-3. Why does `/drinks/banana` fail? *(type hint says int)*
+3. Why does `/drinks/banana` fail? *(the type hint says `int`)*

@@ -1,4 +1,4 @@
-"""Demo 03: vector store aur top-k search."""
+"""Demo 03: vector store and top-k search."""
 import sys
 from pathlib import Path
 
@@ -7,7 +7,7 @@ from minirag import KB, cosine, embed
 
 
 class MiniStore:
-    """Sabse chhota vector store: (id, vector, metadata) ki list. Search = sabse compare karo (brute force)."""
+    """Smallest possible vector store: a list of (id, vector, metadata). Search compares against every item (brute force)."""
 
     def __init__(self):
         self.items = []
@@ -27,7 +27,7 @@ store = MiniStore()
 for doc in KB:
     group = "orders" if doc["id"] in {"returns", "delivery", "shipping_fee", "cancel", "damaged"} else "account"
     store.add(doc["id"], doc["title"] + ". " + doc["text"], group=group)
-print(f"Store mein {len(store.items)} chunks hain.\n")
+print(f"The store holds {len(store.items)} chunks.\n")
 
 for q in ["how much does shipping cost", "my phone arrived broken", "can I pay with UPI"]:
     print(f"Q: {q}")
@@ -35,10 +35,10 @@ for q in ["how much does shipping cost", "my phone arrived broken", "can I pay w
         print(f"   {score:4.2f} {'█' * int(score * 40):<28} {item['id']}")
     print()
 
-print("--- Metadata filter: sirf group='account' ke chunks mein dhundo ---")
+print("--- Metadata filter: search only chunks with group='account' ---")
 for score, item in store.search("how much does shipping cost", k=3, where={"group": "account"}):
     print(f"   {score:4.2f} {item['id']}")
 
-print("\nDhyan do: out-of-scope sawaal par bhi top-3 aate hain, par score ~0 hota hai:")
+print("\nNote: an out-of-scope question still returns results, but the score is close to 0:")
 for score, item in store.search("what is the capital of France", k=2):
-    print(f"   {score:4.2f} {item['id']}   <- isi score se bot 'nahi pata' bol sakta hai")
+    print(f"   {score:4.2f} {item['id']}   <- this score lets the bot answer \"I don't know\"")
