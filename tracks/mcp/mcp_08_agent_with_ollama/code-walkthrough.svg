@@ -9,42 +9,42 @@
 <rect x="26" y="177" width="528" height="26" rx="5" fill="#f9e2af" opacity="0"><animate attributeName="opacity" dur="15s" repeatCount="indefinite" values="0;0;0.35;0.35;0;0" keyTimes="0;0.8;0.805;0.995;1.0;1"/></rect>
 <g font-family="Menlo, Consolas, monospace" font-size="14" fill="#cdd6f4">
 <text x="38" y="85">message = ollama_chat(messages, tools=tools)</text>
-<text x="38" y="113">for call in message[&quot;tool_calls&quot;]:</text>
+<text x="38" y="113">for call in message["tool_calls"]:</text>
 <text x="38" y="141">    result = client.call_tool(name, args)</text>
-<text x="38" y="169">    messages.append({&quot;role&quot;: &quot;tool&quot;, &quot;content&quot;: text})</text>
+<text x="38" y="169">    messages.append({"role": "tool", "content": text})</text>
 <text x="38" y="197">final = ollama_chat(messages, tools=tools)</text>
 </g>
 <g font-size="16" fill="#a6e3a1">
 <g opacity="0">
 <text x="590" y="110" font-size="32">🤖</text>
-<text x="590" y="150">Model ko sawaal aur</text>
-<text x="590" y="174">tools ki list do.</text>
+<text x="590" y="150">Give the model the</text>
+<text x="590" y="174">question and tools list.</text>
 <animate attributeName="opacity" dur="15s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.0;0.005;0.195;0.2;1"/>
 </g>
 <g opacity="0">
 <text x="590" y="110" font-size="32">🔧</text>
-<text x="590" y="150">Model ne tool manga?</text>
-<text x="590" y="174">Har call ke liye...</text>
+<text x="590" y="150">Model asked for a tool?</text>
+<text x="590" y="174">For each call...</text>
 <animate attributeName="opacity" dur="15s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.2;0.205;0.395;0.4;1"/>
 </g>
 <g opacity="0">
 <text x="590" y="110" font-size="32">🛠️</text>
-<text x="590" y="150">MCP server se asli</text>
-<text x="590" y="174">tools/call karo.</text>
+<text x="590" y="150">Do the real</text>
+<text x="590" y="174">tools/call on the MCP server.</text>
 <animate attributeName="opacity" dur="15s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.4;0.405;0.595;0.6;1"/>
 </g>
 <g opacity="0">
 <text x="590" y="110" font-size="32">📥</text>
-<text x="590" y="150">Result ko conversation</text>
-<text x="590" y="174">mein jodo.</text>
+<text x="590" y="150">Add the result to</text>
+<text x="590" y="174">the conversation.</text>
 <animate attributeName="opacity" dur="15s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.6;0.605;0.795;0.8;1"/>
 </g>
 <g opacity="0">
 <text x="590" y="110" font-size="32">💬</text>
-<text x="590" y="150">Model ab result dekhke</text>
-<text x="590" y="174">final jawab likhta.</text>
+<text x="590" y="150">Model sees the result</text>
+<text x="590" y="174">and writes the answer.</text>
 <animate attributeName="opacity" dur="15s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.8;0.805;0.995;1.0;1"/>
 </g>
 </g>
-<text x="430" y="306" font-size="13" text-anchor="middle" fill="#9399b2">Har line ka kaam samjho, tab code yaad rehta hai 🧠</text>
+<text x="430" y="306" font-size="13" text-anchor="middle" fill="#9399b2">Understand each line, and the code sticks 🧠</text>
 </svg>

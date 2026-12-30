@@ -1,0 +1,212 @@
+{
+ "🎯 Retrieval ki quality": {
+  "en": "🎯 Retrieval quality",
+  "hi": "🎯 Retrieval की quality",
+  "mr": "🎯 Retrieval ची quality"
+ },
+ "🔑": {
+  "en": "🔑",
+  "hi": "🔑",
+  "mr": "🔑"
+ },
+ "Keyword": {
+  "en": "Keyword",
+  "hi": "Keyword",
+  "mr": "Keyword"
+ },
+ "🧠": {
+  "en": "🧠",
+  "hi": "🧠",
+  "mr": "🧠"
+ },
+ "Semantic": {
+  "en": "Semantic",
+  "hi": "Semantic",
+  "mr": "Semantic"
+ },
+ "🤝": {
+  "en": "🤝",
+  "hi": "🤝",
+  "mr": "🤝"
+ },
+ "Hybrid": {
+  "en": "Hybrid",
+  "hi": "Hybrid",
+  "mr": "Hybrid"
+ },
+ "🥇": {
+  "en": "🥇",
+  "hi": "🥇",
+  "mr": "🥇"
+ },
+ "Rerank": {
+  "en": "Rerank",
+  "hi": "Rerank",
+  "mr": "Rerank"
+ },
+ "📊": {
+  "en": "📊",
+  "hi": "📊",
+  "mr": "📊"
+ },
+ "Measure": {
+  "en": "Measure",
+  "hi": "मापो",
+  "mr": "मोजा"
+ },
+ "📊 hit@k: line by line": {
+  "en": "📊 hit@k: line by line",
+  "hi": "📊 hit@k: लाइन दर लाइन",
+  "mr": "📊 hit@k: ओळ by ओळ"
+ },
+ "def hit_at_k(results, relevant_id, k):": {
+  "en": "def hit_at_k(results, relevant_id, k):",
+  "hi": "def hit_at_k(results, relevant_id, k):",
+  "mr": "def hit_at_k(results, relevant_id, k):"
+ },
+ "    return relevant_id in results[:k]": {
+  "en": "    return relevant_id in results[:k]",
+  "hi": "    return relevant_id in results[:k]",
+  "mr": "    return relevant_id in results[:k]"
+ },
+ "hits = [hit_at_k(r, rel, 3) for r, rel in cases]": {
+  "en": "hits = [hit_at_k(r, rel, 3) for r, rel in cases]",
+  "hi": "hits = [hit_at_k(r, rel, 3) for r, rel in cases]",
+  "mr": "hits = [hit_at_k(r, rel, 3) for r, rel in cases]"
+ },
+ "print(sum(hits) / len(hits))": {
+  "en": "print(sum(hits) / len(hits))",
+  "hi": "print(sum(hits) / len(hits))",
+  "mr": "print(sum(hits) / len(hits))"
+ },
+ "🎯": {
+  "en": "🎯",
+  "hi": "🎯",
+  "mr": "🎯"
+ },
+ "Ek sawaal ke ranked": {
+  "en": "One question's ranked",
+  "hi": "एक सवाल के ranked",
+  "mr": "एका प्रश्नाचे ranked"
+ },
+ "results aur sahi id.": {
+  "en": "results and right id.",
+  "hi": "results और सही id।",
+  "mr": "results आणि बरोबर id."
+ },
+ "✅": {
+  "en": "✅",
+  "hi": "✅",
+  "mr": "✅"
+ },
+ "Sahi doc top-k": {
+  "en": "Right doc in",
+  "hi": "सही doc top-k",
+  "mr": "बरोबर doc top-k"
+ },
+ "mein hai? True/False.": {
+  "en": "top-k? True/False.",
+  "hi": "में है? True/False।",
+  "mr": "मध्ये? True/False."
+ },
+ "🔁": {
+  "en": "🔁",
+  "hi": "🔁",
+  "mr": "🔁"
+ },
+ "Saare test sawaalon": {
+  "en": "Run on all test",
+  "hi": "सभी test सवालों",
+  "mr": "सर्व test प्रश्नांवर"
+ },
+ "par chalao.": {
+  "en": "questions.",
+  "hi": "पर चलाओ।",
+  "mr": "चालवा."
+ },
+ "True ka average": {
+  "en": "Average of True",
+  "hi": "True का average",
+  "mr": "True ची सरासरी"
+ },
+ "= hit rate.": {
+  "en": "= hit rate.",
+  "hi": "= hit rate।",
+  "mr": "= hit rate."
+ },
+ "Har line ka kaam samjho, tab code yaad rehta hai 🧠": {
+  "en": "Understand each line's job and the code sticks 🧠",
+  "hi": "हर line का काम समझो, code याद रहेगा 🧠",
+  "mr": "प्रत्येक ओळीचे काम समजा, code लक्षात राहतो 🧠"
+ },
+ "🔑 vs 🧠": {
+  "en": "🔑 vs 🧠",
+  "hi": "🔑 vs 🧠",
+  "mr": "🔑 vs 🧠"
+ },
+ "🧑": {
+  "en": "🧑",
+  "hi": "🧑",
+  "mr": "🧑"
+ },
+ "'refund?'": {
+  "en": "'refund?'",
+  "hi": "'refund?'",
+  "mr": "'refund?'"
+ },
+ "📚": {
+  "en": "📚",
+  "hi": "📚",
+  "mr": "📚"
+ },
+ "'Return policy'": {
+  "en": "'Return policy'",
+  "hi": "'Return policy'",
+  "mr": "'Return policy'"
+ },
+ "🔎": {
+  "en": "🔎",
+  "hi": "🔎",
+  "mr": "🔎"
+ },
+ "Exact shabd milte hain to bahut tez aur sahi": {
+  "en": "When the exact words match: fast and accurate",
+  "hi": "Exact शब्द मिलें तो बहुत तेज़ और सही",
+  "mr": "Exact शब्द जुळले तर खूप जलद आणि अचूक"
+ },
+ "Matlab milta ho par shabd alag: semantic pakadta hai": {
+  "en": "Same meaning, different words: semantic catches it",
+  "hi": "मतलब मिलता हो पर शब्द अलग: semantic पकड़ता है",
+  "mr": "अर्थ जुळतो पण शब्द वेगळे: semantic पकडतो"
+ },
+ "Dono ke score milao: sabse safe": {
+  "en": "Combine both scores: safest",
+  "hi": "दोनों के score मिलाओ: सबसे safe",
+  "mr": "दोन्हींचे score जोडा: सर्वात safe"
+ },
+ "Top results ko dobara kasoti par parkho": {
+  "en": "Re-check top results with a stricter test",
+  "hi": "Top results को दोबारा कसौटी पर परखो",
+  "mr": "Top results पुन्हा कसोटीवर तपासा"
+ },
+ "hit@k aur MRR se naapo, andaaze se nahi": {
+  "en": "Measure with hit@k and MRR, not guesswork",
+  "hi": "hit@k और MRR से नापो, अंदाज़े से नहीं",
+  "mr": "hit@k आणि MRR ने मोजा, अंदाजाने नाही"
+ },
+ "Keyword: 'refund' ≠ 'return' → miss ❌": {
+  "en": "Keyword: 'refund' ≠ 'return' → miss ❌",
+  "hi": "Keyword: 'refund' ≠ 'return' → miss ❌",
+  "mr": "Keyword: 'refund' ≠ 'return' → miss ❌"
+ },
+ "Semantic: matlab same → hit ✅": {
+  "en": "Semantic: same meaning → hit ✅",
+  "hi": "Semantic: मतलब same → hit ✅",
+  "mr": "Semantic: अर्थ same → hit ✅"
+ },
+ "Hybrid: dono ka sahara = sabse safe": {
+  "en": "Hybrid: both together = safest",
+  "hi": "Hybrid: दोनों का सहारा = सबसे safe",
+  "mr": "Hybrid: दोन्हींचा आधार = सर्वात safe"
+ }
+}

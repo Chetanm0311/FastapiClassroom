@@ -1,0 +1,262 @@
+{
+ "🍽️ HTTP methods = café ke kaam": {
+  "en": "🍽️ HTTP methods = café jobs",
+  "hi": "🍽️ HTTP methods = café के काम",
+  "mr": "🍽️ HTTP methods = café ची कामे"
+ },
+ "GET": {
+  "en": "GET",
+  "hi": "GET",
+  "mr": "GET"
+ },
+ "📖": {
+  "en": "📖",
+  "hi": "📖",
+  "mr": "📖"
+ },
+ "Menu dekho": {
+  "en": "View menu",
+  "hi": "Menu देखो",
+  "mr": "Menu पाहा"
+ },
+ "(Read)": {
+  "en": "(Read)",
+  "hi": "(Read)",
+  "mr": "(Read)"
+ },
+ "POST": {
+  "en": "POST",
+  "hi": "POST",
+  "mr": "POST"
+ },
+ "📝": {
+  "en": "📝",
+  "hi": "📝",
+  "mr": "📝"
+ },
+ "Naya order do": {
+  "en": "Place new order",
+  "hi": "नया order दो",
+  "mr": "नवा order द्या"
+ },
+ "(Create)": {
+  "en": "(Create)",
+  "hi": "(Create)",
+  "mr": "(Create)"
+ },
+ "PUT / PATCH": {
+  "en": "PUT / PATCH",
+  "hi": "PUT / PATCH",
+  "mr": "PUT / PATCH"
+ },
+ "✏️": {
+  "en": "✏️",
+  "hi": "✏️",
+  "mr": "✏️"
+ },
+ "Order badlo": {
+  "en": "Change order",
+  "hi": "Order बदलो",
+  "mr": "Order बदला"
+ },
+ "(Update)": {
+  "en": "(Update)",
+  "hi": "(Update)",
+  "mr": "(Update)"
+ },
+ "DELETE": {
+  "en": "DELETE",
+  "hi": "DELETE",
+  "mr": "DELETE"
+ },
+ "🗑️": {
+  "en": "🗑️",
+  "hi": "🗑️",
+  "mr": "🗑️"
+ },
+ "Order cancel": {
+  "en": "Cancel order",
+  "hi": "Order cancel",
+  "mr": "Order cancel"
+ },
+ "(Delete)": {
+  "en": "(Delete)",
+  "hi": "(Delete)",
+  "mr": "(Delete)"
+ },
+ "📝 POST ka code: line by line": {
+  "en": "📝 POST code: line by line",
+  "hi": "📝 POST का code: लाइन दर लाइन",
+  "mr": "📝 POST चा code: ओळी ओळीने"
+ },
+ "class OrderIn(BaseModel):": {
+  "en": "class OrderIn(BaseModel):",
+  "hi": "class OrderIn(BaseModel):",
+  "mr": "class OrderIn(BaseModel):"
+ },
+ "    item: str": {
+  "en": "    item: str",
+  "hi": "    item: str",
+  "mr": "    item: str"
+ },
+ "    qty: int = 1": {
+  "en": "    qty: int = 1",
+  "hi": "    qty: int = 1",
+  "mr": "    qty: int = 1"
+ },
+ "@app.post(\"/orders\", status_code=201)": {
+  "en": "@app.post(\"/orders\", status_code=201)",
+  "hi": "@app.post(\"/orders\", status_code=201)",
+  "mr": "@app.post(\"/orders\", status_code=201)"
+ },
+ "def create_order(order: OrderIn):": {
+  "en": "def create_order(order: OrderIn):",
+  "hi": "def create_order(order: OrderIn):",
+  "mr": "def create_order(order: OrderIn):"
+ },
+ "    new = {\"id\": 1, **order.model_dump()}": {
+  "en": "    new = {\"id\": 1, **order.model_dump()}",
+  "hi": "    new = {\"id\": 1, **order.model_dump()}",
+  "mr": "    new = {\"id\": 1, **order.model_dump()}"
+ },
+ "    ORDERS[1] = new": {
+  "en": "    ORDERS[1] = new",
+  "hi": "    ORDERS[1] = new",
+  "mr": "    ORDERS[1] = new"
+ },
+ "    return new": {
+  "en": "    return new",
+  "hi": "    return new",
+  "mr": "    return new"
+ },
+ "📋": {
+  "en": "📋",
+  "hi": "📋",
+  "mr": "📋"
+ },
+ "Order ka form banaya:": {
+  "en": "Made the order form:",
+  "hi": "Order का form बनाया:",
+  "mr": "Order चा form बनवला:"
+ },
+ "item aur qty.": {
+  "en": "item and qty.",
+  "hi": "item और qty।",
+  "mr": "item आणि qty."
+ },
+ "🪧": {
+  "en": "🪧",
+  "hi": "🪧",
+  "mr": "🪧"
+ },
+ "POST board lagaya.": {
+  "en": "Put up the POST sign.",
+  "hi": "POST board लगाया।",
+  "mr": "POST board लावला."
+ },
+ "201 = Created!": {
+  "en": "201 = Created!",
+  "hi": "201 = Created!",
+  "mr": "201 = Created!"
+ },
+ "🧾": {
+  "en": "🧾",
+  "hi": "🧾",
+  "mr": "🧾"
+ },
+ "order: OrderIn ka matlab": {
+  "en": "order: OrderIn means",
+  "hi": "order: OrderIn का मतलब",
+  "mr": "order: OrderIn म्हणजे"
+ },
+ "JSON form mein bhar ke": {
+  "en": "it arrives filled in",
+  "hi": "JSON form में भरकर",
+  "mr": "JSON form भरून"
+ },
+ "aayega, check hoga.": {
+  "en": "as JSON, and is checked.",
+  "hi": "आएगा, check होगा।",
+  "mr": "येईल, check होईल."
+ },
+ "📒": {
+  "en": "📒",
+  "hi": "📒",
+  "mr": "📒"
+ },
+ "Register mein entry": {
+  "en": "Wrote an entry",
+  "hi": "Register में entry",
+  "mr": "Register मध्ये entry"
+ },
+ "likhi (ORDERS).": {
+  "en": "in the register (ORDERS).",
+  "hi": "लिखी (ORDERS)।",
+  "mr": "लिहिली (ORDERS)."
+ },
+ "🎁": {
+  "en": "🎁",
+  "hi": "🎁",
+  "mr": "🎁"
+ },
+ "Nayi order slip wapas": {
+  "en": "Handed back the new",
+  "hi": "नई order slip वापस",
+  "mr": "नवी order slip परत"
+ },
+ "de di.": {
+  "en": "order slip.",
+  "hi": "दे दी।",
+  "mr": "दिली."
+ },
+ "Har line ka kaam samjho, tab code yaad rahega 🧠": {
+  "en": "Understand each line's job and the code sticks 🧠",
+  "hi": "हर line का काम समझो, code याद रहेगा 🧠",
+  "mr": "प्रत्येक line चे काम समजा, code लक्षात राहील 🧠"
+ },
+ "📒 Order register: likho, badlo, phaado": {
+  "en": "📒 Order register: write, edit, tear out",
+  "hi": "📒 Order register: लिखो, बदलो, फाड़ो",
+  "mr": "📒 Order register: लिहा, बदला, फाडा"
+ },
+ "🧑": {
+  "en": "🧑",
+  "hi": "🧑",
+  "mr": "🧑"
+ },
+ "Customer": {
+  "en": "Customer",
+  "hi": "Customer",
+  "mr": "Customer"
+ },
+ "ORDERS": {
+  "en": "ORDERS",
+  "hi": "ORDERS",
+  "mr": "ORDERS"
+ },
+ "__title__": {
+  "en": "Module 03 · POST / PUT / PATCH / DELETE",
+  "hi": "मॉड्यूल 03 · POST / PUT / PATCH / DELETE",
+  "mr": "मॉड्यूल 03 · POST / PUT / PATCH / DELETE"
+ },
+ "✉️": {
+  "en": "✉️",
+  "hi": "✉️",
+  "mr": "✉️"
+ },
+ "POST: naya order likha (201)": {
+  "en": "POST: new order written (201)",
+  "hi": "POST: नया order लिखा (201)",
+  "mr": "POST: नवीन order नोंदवली (201)"
+ },
+ "PUT: poora order badal diya": {
+  "en": "PUT: whole order replaced",
+  "hi": "PUT: पूरा order बदल दिया",
+  "mr": "PUT: पूर्ण order बदलली"
+ },
+ "DELETE: order phaad diya (204)": {
+  "en": "DELETE: order torn up (204)",
+  "hi": "DELETE: order फाड़ दिया (204)",
+  "mr": "DELETE: order फाडली (204)"
+ }
+}

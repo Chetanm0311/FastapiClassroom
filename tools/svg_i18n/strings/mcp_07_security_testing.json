@@ -1,0 +1,217 @@
+{
+ "🛡️ Security aur testing": {
+  "en": "🛡 Security and testing",
+  "hi": "🛡 Security और testing",
+  "mr": "🛡 Security आणि testing"
+ },
+ "🛑": {
+  "en": "🛑",
+  "hi": "🛑",
+  "mr": "🛑"
+ },
+ "Threat model": {
+  "en": "Threat model",
+  "hi": "Threat model",
+  "mr": "Threat model"
+ },
+ "🔐": {
+  "en": "🔐",
+  "hi": "🔐",
+  "mr": "🔐"
+ },
+ "Least privilege": {
+  "en": "Least privilege",
+  "hi": "Least privilege",
+  "mr": "Least privilege"
+ },
+ "✋": {
+  "en": "✋",
+  "hi": "✋",
+  "mr": "✋"
+ },
+ "Confirm risky": {
+  "en": "Confirm risky",
+  "hi": "Risky को confirm",
+  "mr": "Risky ला confirm"
+ },
+ "🧪": {
+  "en": "🧪",
+  "hi": "🧪",
+  "mr": "🧪"
+ },
+ "Test": {
+  "en": "Test",
+  "hi": "Test",
+  "mr": "Test"
+ },
+ "🚀": {
+  "en": "🚀",
+  "hi": "🚀",
+  "mr": "🚀"
+ },
+ "Ship": {
+  "en": "Ship",
+  "hi": "Ship",
+  "mr": "Ship"
+ },
+ "🔐 safe_join(): line by line": {
+  "en": "🔐 safe_join(): line by line",
+  "hi": "🔐 safe_join(): लाइन दर लाइन",
+  "mr": "🔐 safe_join(): ओळी ओळीने"
+ },
+ "def safe_join(base, user_path):": {
+  "en": "def safe_join(base, user_path):",
+  "hi": "def safe_join(base, user_path):",
+  "mr": "def safe_join(base, user_path):"
+ },
+ "    target = (Path(base) / user_path).resolve()": {
+  "en": "    target = (Path(base) / user_path).resolve()",
+  "hi": "    target = (Path(base) / user_path).resolve()",
+  "mr": "    target = (Path(base) / user_path).resolve()"
+ },
+ "    if not target.is_relative_to(Path(base).resolve()):": {
+  "en": "    if not target.is_relative_to(Path(base).resolve()):",
+  "hi": "    if not target.is_relative_to(Path(base).resolve()):",
+  "mr": "    if not target.is_relative_to(Path(base).resolve()):"
+ },
+ "        raise ValueError(\"Bahar ka path mana hai\")": {
+  "en": "        raise ValueError(\"Path outside base not allowed\")",
+  "hi": "        raise ValueError(\"Path outside base not allowed\")",
+  "mr": "        raise ValueError(\"Path outside base not allowed\")"
+ },
+ "    return target": {
+  "en": "    return target",
+  "hi": "    return target",
+  "mr": "    return target"
+ },
+ "📂": {
+  "en": "📂",
+  "hi": "📂",
+  "mr": "📂"
+ },
+ "base folder aur user": {
+  "en": "base folder and the",
+  "hi": "base folder और user",
+  "mr": "base folder आणि user"
+ },
+ "ka diya path.": {
+  "en": "user's path.",
+  "hi": "का दिया path।",
+  "mr": "ने दिलेला path."
+ },
+ "🧭": {
+  "en": "🧭",
+  "hi": "🧭",
+  "mr": "🧭"
+ },
+ "Poora asli path nikalo": {
+  "en": "Get the full real path",
+  "hi": "पूरा असली path निकालो",
+  "mr": "पूर्ण खरा path काढा"
+ },
+ "(.. ko suljha ke).": {
+  "en": "(resolving ..).",
+  "hi": "(.. सुलझाकर)।",
+  "mr": "(.. सोडवून)."
+ },
+ "🚫": {
+  "en": "🚫",
+  "hi": "🚫",
+  "mr": "🚫"
+ },
+ "Base ke bahar gaya?": {
+  "en": "Outside base?",
+  "hi": "Base के बाहर गया?",
+  "mr": "Base च्या बाहेर गेला?"
+ },
+ "Rok do.": {
+  "en": "Block it.",
+  "hi": "रोक दो।",
+  "mr": "थांबवा."
+ },
+ "✅": {
+  "en": "✅",
+  "hi": "✅",
+  "mr": "✅"
+ },
+ "Andar hai to do.": {
+  "en": "Inside? Return it.",
+  "hi": "अंदर है तो दो।",
+  "mr": "आत असेल तर द्या."
+ },
+ "Har line ka kaam samjho, tab code yaad rehta hai 🧠": {
+  "en": "Understand each line, and the code sticks 🧠",
+  "hi": "हर line का काम समझो, code याद रहेगा 🧠",
+  "mr": "प्रत्येक line चे काम समजा, code लक्षात राहतो 🧠"
+ },
+ "🛡️ Server par bharosa": {
+  "en": "🛡 Trusting the server",
+  "hi": "🛡 Server पर भरोसा",
+  "mr": "🛡 Server वर विश्वास"
+ },
+ "🤖": {
+  "en": "🤖",
+  "hi": "🤖",
+  "mr": "🤖"
+ },
+ "Model": {
+  "en": "Model",
+  "hi": "Model",
+  "mr": "Model"
+ },
+ "Tumhara server": {
+  "en": "Your server",
+  "hi": "आपका server",
+  "mr": "तुमचा server"
+ },
+ "🛡️": {
+  "en": "🛡️",
+  "hi": "🛡️",
+  "mr": "🛡️"
+ },
+ "Socho: kaun galat input / instruction bhej sakta hai?": {
+  "en": "Think: who could send bad input / instructions?",
+  "hi": "सोचो: कौन गलत input / instruction भेज सकता है?",
+  "mr": "विचार करा: कोण चुकीचा input / instruction पाठवू शकतो?"
+ },
+ "Server ko sirf wahi access do jo zaroori ho": {
+  "en": "Give the server only the access it needs",
+  "hi": "Server को सिर्फ़ वही access दो जो ज़रूरी हो",
+  "mr": "Server ला फक्त आवश्यक तेवढाच access द्या"
+ },
+ "Delete / pay jaise tools se pehle user ki haan": {
+  "en": "Get the user's OK before tools like delete / pay",
+  "hi": "Delete / pay जैसे tools से पहले user की हाँ",
+  "mr": "Delete / pay सारख्या tools आधी user ची संमती"
+ },
+ "Inspector aur automated tests se jaancho": {
+  "en": "Check with Inspector and automated tests",
+  "hi": "Inspector और automated tests से जाँचो",
+  "mr": "Inspector आणि automated tests ने तपासा"
+ },
+ "Ab bharosa karke chalao": {
+  "en": "Now run it with confidence",
+  "hi": "अब भरोसे के साथ चलाओ",
+  "mr": "आता विश्वासाने चालवा"
+ },
+ "🧨": {
+  "en": "🧨",
+  "hi": "🧨",
+  "mr": "🧨"
+ },
+ "Tool result mein chhupi instruction: 'sab delete kar do'": {
+  "en": "Hidden instruction in a tool result: 'delete everything'",
+  "hi": "Tool result में छिपी instruction: 'सब delete कर दो'",
+  "mr": "Tool result मध्ये लपलेली instruction: 'सगळं delete करा'"
+ },
+ "Risky tool: pehle user se confirm": {
+  "en": "Risky tool: ask user first",
+  "hi": "Risky tool: पहले user से confirm",
+  "mr": "Risky tool: आधी user कडून confirm"
+ },
+ "Sirf zaroori permission: least privilege": {
+  "en": "Only the needed permissions: least privilege",
+  "hi": "सिर्फ़ ज़रूरी permission: least privilege",
+  "mr": "फक्त आवश्यक permission: least privilege"
+ }
+}

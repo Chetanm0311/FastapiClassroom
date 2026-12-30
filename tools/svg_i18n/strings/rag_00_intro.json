@@ -1,0 +1,227 @@
+{
+ "📖 RAG ka poora safar": {
+  "en": "📖 The full RAG journey",
+  "hi": "📖 RAG का पूरा सफ़र",
+  "mr": "📖 RAG चा संपूर्ण प्रवास"
+ },
+ "❓": {
+  "en": "❓",
+  "hi": "❓",
+  "mr": "❓"
+ },
+ "Sawaal": {
+  "en": "Query",
+  "hi": "सवाल",
+  "mr": "प्रश्न"
+ },
+ "🔎": {
+  "en": "🔎",
+  "hi": "🔎",
+  "mr": "🔎"
+ },
+ "Retrieve": {
+  "en": "Retrieve",
+  "hi": "Retrieve",
+  "mr": "Retrieve"
+ },
+ "📎": {
+  "en": "📎",
+  "hi": "📎",
+  "mr": "📎"
+ },
+ "Augment": {
+  "en": "Augment",
+  "hi": "Augment",
+  "mr": "Augment"
+ },
+ "🤖": {
+  "en": "🤖",
+  "hi": "🤖",
+  "mr": "🤖"
+ },
+ "Generate": {
+  "en": "Generate",
+  "hi": "Generate",
+  "mr": "Generate"
+ },
+ "✅": {
+  "en": "✅",
+  "hi": "✅",
+  "mr": "✅"
+ },
+ "Jawab + source": {
+  "en": "Answer + source",
+  "hi": "जवाब + source",
+  "mr": "उत्तर + source"
+ },
+ "🧑‍🍳 RAG ke 4 kadam: line by line": {
+  "en": "🧑‍🍳 The 4 RAG steps, line by line",
+  "hi": "🧑‍🍳 RAG के 4 चरण, लाइन दर लाइन",
+  "mr": "🧑‍🍳 RAG चे 4 टप्पे, ओळी ओळीने"
+ },
+ "question = \"Return kitne din mein hota hai?\"": {
+  "en": "question = \"How many days for a return?\"",
+  "hi": "question = \"How many days for a return?\"",
+  "mr": "question = \"How many days for a return?\""
+ },
+ "chunks = retrieve(question, k=2)": {
+  "en": "chunks = retrieve(question, k=2)",
+  "hi": "chunks = retrieve(question, k=2)",
+  "mr": "chunks = retrieve(question, k=2)"
+ },
+ "prompt = build_prompt(question, chunks)": {
+  "en": "prompt = build_prompt(question, chunks)",
+  "hi": "prompt = build_prompt(question, chunks)",
+  "mr": "prompt = build_prompt(question, chunks)"
+ },
+ "answer = fake_llm(prompt)": {
+  "en": "answer = fake_llm(prompt)",
+  "hi": "answer = fake_llm(prompt)",
+  "mr": "answer = fake_llm(prompt)"
+ },
+ "print(answer)": {
+  "en": "print(answer)",
+  "hi": "print(answer)",
+  "mr": "print(answer)"
+ },
+ "🧑": {
+  "en": "🧑",
+  "hi": "🧑",
+  "mr": "🧑"
+ },
+ "Customer ka sawaal": {
+  "en": "Customer's question",
+  "hi": "Customer का सवाल",
+  "mr": "Customer चा प्रश्न"
+ },
+ "Sabse milte-julte": {
+  "en": "Find the 2 most",
+  "hi": "सबसे मिलते-जुलते",
+  "mr": "सर्वात जुळणारे"
+ },
+ "2 paragraph dhundo.": {
+  "en": "similar paragraphs.",
+  "hi": "2 paragraph ढूँढो।",
+  "mr": "2 paragraph शोधा."
+ },
+ "Sawaal + paragraph": {
+  "en": "Query + chunks",
+  "hi": "सवाल + paragraph",
+  "mr": "प्रश्न + paragraph"
+ },
+ "= ek prompt.": {
+  "en": "= one prompt.",
+  "hi": "= एक prompt।",
+  "mr": "= एक prompt."
+ },
+ "LLM prompt padhke": {
+  "en": "LLM reads prompt",
+  "hi": "LLM prompt पढ़कर",
+  "mr": "LLM prompt वाचून"
+ },
+ "jawab banata hai.": {
+  "en": "writes answer.",
+  "hi": "जवाब बनाता है।",
+  "mr": "उत्तर तयार करतो."
+ },
+ "🖨️": {
+  "en": "🖨️",
+  "hi": "🖨️",
+  "mr": "🖨️"
+ },
+ "Jawab dikhao.": {
+  "en": "Show answer.",
+  "hi": "जवाब दिखाओ।",
+  "mr": "उत्तर दाखवा."
+ },
+ "Har line ka kaam samjho, tab code yaad rehta hai 🧠": {
+  "en": "Understand each line's job and the code sticks 🧠",
+  "hi": "हर line का काम समझो, तो code याद रहता है 🧠",
+  "mr": "प्रत्येक ओळीचे काम समजा, मग code लक्षात राहतो 🧠"
+ },
+ "📖 Open-book exam": {
+  "en": "📖 Open-book exam",
+  "hi": "📖 Open-book exam",
+  "mr": "📖 Open-book exam"
+ },
+ "🧑‍🎓": {
+  "en": "🧑‍🎓",
+  "hi": "🧑‍🎓",
+  "mr": "🧑‍🎓"
+ },
+ "LLM (student)": {
+  "en": "LLM (student)",
+  "hi": "LLM (छात्र)",
+  "mr": "LLM (छात्र)"
+ },
+ "📚": {
+  "en": "📚",
+  "hi": "📚",
+  "mr": "📚"
+ },
+ "DesiKart FAQ": {
+  "en": "DesiKart FAQ",
+  "hi": "DesiKart FAQ",
+  "mr": "DesiKart FAQ"
+ },
+ "✉️": {
+  "en": "✉️",
+  "hi": "✉️",
+  "mr": "✉️"
+ },
+ "Customer: 'Return kitne din mein hota hai?'": {
+  "en": "Customer: 'How many days do I have to return?'",
+  "hi": "Customer: 'Return कितने दिन में हो सकता है?'",
+  "mr": "Customer: 'Return किती दिवसांत करता येतो?'"
+ },
+ "Knowledge base mein se sabse milta-julta paragraph dhundo": {
+  "en": "Find the closest-matching paragraph in the knowledge base",
+  "hi": "Knowledge base में सबसे मिलता-जुलता paragraph ढूँढो",
+  "mr": "Knowledge base मधून सर्वात जुळणारा paragraph शोधा"
+ },
+ "Paragraph aur sawaal ko ek prompt mein jod do": {
+  "en": "Combine the paragraph and question into one prompt",
+  "hi": "Paragraph और सवाल को एक prompt में जोड़ दो",
+  "mr": "Paragraph आणि प्रश्न एका prompt मध्ये जोडा"
+ },
+ "LLM sirf us paragraph ko padhkar jawab banata hai": {
+  "en": "The LLM answers using only that paragraph",
+  "hi": "LLM सिर्फ़ उसी paragraph को पढ़कर जवाब बनाता है",
+  "mr": "LLM फक्त त्या paragraph वरून उत्तर तयार करतो"
+ },
+ "Jawab ke saath source bhi: bharosa badhta hai": {
+  "en": "Answer plus source: builds trust",
+  "hi": "जवाब के साथ source भी: भरोसा बढ़ता है",
+  "mr": "उत्तरासोबत source पण: विश्वास वाढतो"
+ },
+ "📄": {
+  "en": "📄",
+  "hi": "📄",
+  "mr": "📄"
+ },
+ "🤔": {
+  "en": "🤔",
+  "hi": "🤔",
+  "mr": "🤔"
+ },
+ "Bina kitaab: 'Shayad 30 din?' (galat guess!)": {
+  "en": "No book: 'Maybe 30 days?' (wrong guess!)",
+  "hi": "बिना किताब: 'शायद 30 दिन?' (गलत अंदाज़ा!)",
+  "mr": "पुस्तकाशिवाय: 'कदाचित 30 दिवस?' (चुकीचा अंदाज!)"
+ },
+ "📖": {
+  "en": "📖",
+  "hi": "📖",
+  "mr": "📖"
+ },
+ "Kitaab kholi: Return Policy ka page mila": {
+  "en": "Opened the book: found the Return Policy page",
+  "hi": "किताब खोली: Return Policy का पेज मिला",
+  "mr": "पुस्तक उघडले: Return Policy चे पान सापडले"
+ },
+ "'7 din mein return ho sakta hai [1]'": {
+  "en": "'You can return within 7 days [1]'",
+  "hi": "'7 दिन में return हो सकता है [1]'",
+  "mr": "'7 दिवसांत return करता येते [1]'"
+ }
+}

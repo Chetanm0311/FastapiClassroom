@@ -1,0 +1,197 @@
+{
+ "🤖 Generation: jawab banana": {
+  "en": "🤖 Generation: the answer",
+  "hi": "🤖 Generation: जवाब बनाना",
+  "mr": "🤖 Generation: उत्तर तयार करणे"
+ },
+ "📦": {
+  "en": "📦",
+  "hi": "📦",
+  "mr": "📦"
+ },
+ "Chunks": {
+  "en": "Chunks",
+  "hi": "Chunks",
+  "mr": "Chunks"
+ },
+ "🧾": {
+  "en": "🧾",
+  "hi": "🧾",
+  "mr": "🧾"
+ },
+ "Prompt template": {
+  "en": "Prompt template",
+  "hi": "Prompt template",
+  "mr": "Prompt template"
+ },
+ "🤖": {
+  "en": "🤖",
+  "hi": "🤖",
+  "mr": "🤖"
+ },
+ "LLM": {
+  "en": "LLM",
+  "hi": "LLM",
+  "mr": "LLM"
+ },
+ "🔗": {
+  "en": "🔗",
+  "hi": "🔗",
+  "mr": "🔗"
+ },
+ "Citations": {
+  "en": "Citations",
+  "hi": "Citations",
+  "mr": "Citations"
+ },
+ "🛡️": {
+  "en": "🛡️",
+  "hi": "🛡️",
+  "mr": "🛡️"
+ },
+ "Na pata ho to mana": {
+  "en": "Refuse if unsure",
+  "hi": "पता न हो तो मना",
+  "mr": "माहीत नसेल तर नकार"
+ },
+ "🧾 build_prompt(): line by line": {
+  "en": "🧾 build_prompt(): line by line",
+  "hi": "🧾 build_prompt(): लाइन दर लाइन",
+  "mr": "🧾 build_prompt(): ओळ by ओळ"
+ },
+ "lines = [f\"[{i}] {c}\" for i, c in enumerate(chunks, 1)]": {
+  "en": "lines = [f\"[{i}] {c}\" for i, c in enumerate(chunks, 1)]",
+  "hi": "lines = [f\"[{i}] {c}\" for i, c in enumerate(chunks, 1)]",
+  "mr": "lines = [f\"[{i}] {c}\" for i, c in enumerate(chunks, 1)]"
+ },
+ "prompt = \"Context:\\n\" + \"\\n\".join(lines)": {
+  "en": "prompt = \"Context:\\n\" + \"\\n\".join(lines)",
+  "hi": "prompt = \"Context:\\n\" + \"\\n\".join(lines)",
+  "mr": "prompt = \"Context:\\n\" + \"\\n\".join(lines)"
+ },
+ "prompt += f\"\\n\\nQuestion: {question}\\nAnswer:\"": {
+  "en": "prompt += f\"\\n\\nQuestion: {question}\\nAnswer:\"",
+  "hi": "prompt += f\"\\n\\nQuestion: {question}\\nAnswer:\"",
+  "mr": "prompt += f\"\\n\\nQuestion: {question}\\nAnswer:\""
+ },
+ "answer = fake_llm(prompt)": {
+  "en": "answer = fake_llm(prompt)",
+  "hi": "answer = fake_llm(prompt)",
+  "mr": "answer = fake_llm(prompt)"
+ },
+ "🔢": {
+  "en": "🔢",
+  "hi": "🔢",
+  "mr": "🔢"
+ },
+ "Har chunk ko number": {
+  "en": "Number each chunk:",
+  "hi": "हर chunk को number",
+  "mr": "प्रत्येक chunk ला no."
+ },
+ "do: [1], [2]...": {
+  "en": "[1], [2]...",
+  "hi": "दो: [1], [2]...",
+  "mr": "द्या: [1], [2]..."
+ },
+ "Context ka block": {
+  "en": "Build the Context",
+  "hi": "Context का block",
+  "mr": "Context चा block"
+ },
+ "banao.": {
+  "en": "block.",
+  "hi": "बनाओ।",
+  "mr": "बनवा."
+ },
+ "❓": {
+  "en": "❓",
+  "hi": "❓",
+  "mr": "❓"
+ },
+ "Neeche sawaal aur": {
+  "en": "Add question and",
+  "hi": "नीचे सवाल और",
+  "mr": "खाली प्रश्न आणि"
+ },
+ "'Answer:' lagao.": {
+  "en": "'Answer:' below.",
+  "hi": "'Answer:' लगाओ।",
+  "mr": "'Answer:' लावा."
+ },
+ "LLM ko bhejo.": {
+  "en": "Send to LLM.",
+  "hi": "LLM को भेजो।",
+  "mr": "LLM ला पाठवा."
+ },
+ "Har line ka kaam samjho, tab code yaad rehta hai 🧠": {
+  "en": "Understand each line's job and the code sticks 🧠",
+  "hi": "हर line का काम समझो, code याद रहेगा 🧠",
+  "mr": "प्रत्येक ओळीचे काम समजा, code लक्षात राहतो 🧠"
+ },
+ "🛡️ Imaandaar bot": {
+  "en": "🛡 The honest bot",
+  "hi": "🛡 ईमानदार bot",
+  "mr": "🛡 प्रामाणिक bot"
+ },
+ "🧑": {
+  "en": "🧑",
+  "hi": "🧑",
+  "mr": "🧑"
+ },
+ "Customer": {
+  "en": "Customer",
+  "hi": "Customer",
+  "mr": "Customer"
+ },
+ "Bot": {
+  "en": "Bot",
+  "hi": "Bot",
+  "mr": "Bot"
+ },
+ "Retrieve kiye hue top chunks": {
+  "en": "The top retrieved chunks",
+  "hi": "Retrieve किए हुए top chunks",
+  "mr": "Retrieve केलेले top chunks"
+ },
+ "Chunks ko numbered context banake prompt mein rakho": {
+  "en": "Number the chunks as context and put them in the prompt",
+  "hi": "Chunks को numbered context बनाकर prompt में रखो",
+  "mr": "Chunks ना numbered context करून prompt मध्ये ठेवा"
+ },
+ "LLM sirf context dekhkar jawab likhta hai": {
+  "en": "The LLM answers using only the context",
+  "hi": "LLM सिर्फ़ context देखकर जवाब लिखता है",
+  "mr": "LLM फक्त context पाहून उत्तर लिहितो"
+ },
+ "Jawab ke aage [1], [2] jaise source": {
+  "en": "Sources like [1], [2] after the answer",
+  "hi": "जवाब के आगे [1], [2] जैसे source",
+  "mr": "उत्तराच्या पुढे [1], [2] सारखे source"
+ },
+ "Context mein jawab nahi? 'Mujhe nahi pata' (guess nahi)": {
+  "en": "No answer in context? 'I don't know' (no guessing)",
+  "hi": "Context में जवाब नहीं? 'मुझे नहीं पता' (guess नहीं)",
+  "mr": "Context मध्ये उत्तर नाही? 'मला माहीत नाही' (guess नाही)"
+ },
+ "In-scope: 'Return kab tak?' → jawab + [1]": {
+  "en": "In-scope: 'Return deadline?' → answer + [1]",
+  "hi": "In-scope: 'Return कब तक?' → जवाब + [1]",
+  "mr": "In-scope: 'Return कधीपर्यंत?' → उत्तर + [1]"
+ },
+ "🌍": {
+  "en": "🌍",
+  "hi": "🌍",
+  "mr": "🌍"
+ },
+ "Out-of-scope: 'France ki capital?'": {
+  "en": "Out-of-scope: 'Capital of France?'",
+  "hi": "Out-of-scope: 'France की capital?'",
+  "mr": "Out-of-scope: 'France ची capital?'"
+ },
+ "Bot: 'Mujhe nahi pata' (guess nahi)": {
+  "en": "Bot: 'I don't know' (no guessing)",
+  "hi": "Bot: 'मुझे नहीं पता' (guess नहीं)",
+  "mr": "Bot: 'मला माहीत नाही' (guess नाही)"
+ }
+}

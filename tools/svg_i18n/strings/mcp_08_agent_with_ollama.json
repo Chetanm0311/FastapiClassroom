@@ -1,0 +1,212 @@
+{
+ "🤖 Model + MCP = Agent": {
+  "en": "🤖 Model + MCP = Agent",
+  "hi": "🤖 Model + MCP = Agent",
+  "mr": "🤖 Model + MCP = Agent"
+ },
+ "👤": {
+  "en": "👤",
+  "hi": "👤",
+  "mr": "👤"
+ },
+ "User sawaal": {
+  "en": "User question",
+  "hi": "User का सवाल",
+  "mr": "User चा प्रश्न"
+ },
+ "🤖": {
+  "en": "🤖",
+  "hi": "🤖",
+  "mr": "🤖"
+ },
+ "Model chunta hai": {
+  "en": "Model picks",
+  "hi": "Model चुनता है",
+  "mr": "Model निवडतो"
+ },
+ "🖥️": {
+  "en": "🖥️",
+  "hi": "🖥️",
+  "mr": "🖥️"
+ },
+ "Host tool chalata": {
+  "en": "Host runs tool",
+  "hi": "Host tool चलाता",
+  "mr": "Host tool चालवतो"
+ },
+ "🛠️": {
+  "en": "🛠️",
+  "hi": "🛠️",
+  "mr": "🛠️"
+ },
+ "MCP server": {
+  "en": "MCP server",
+  "hi": "MCP server",
+  "mr": "MCP server"
+ },
+ "💬": {
+  "en": "💬",
+  "hi": "💬",
+  "mr": "💬"
+ },
+ "Final jawab": {
+  "en": "Final answer",
+  "hi": "अंतिम जवाब",
+  "mr": "अंतिम उत्तर"
+ },
+ "🔁 Agent loop: line by line": {
+  "en": "🔁 Agent loop: line by line",
+  "hi": "🔁 Agent loop: लाइन दर लाइन",
+  "mr": "🔁 Agent loop: ओळी ओळीने"
+ },
+ "message = ollama_chat(messages, tools=tools)": {
+  "en": "message = ollama_chat(messages, tools=tools)",
+  "hi": "message = ollama_chat(messages, tools=tools)",
+  "mr": "message = ollama_chat(messages, tools=tools)"
+ },
+ "for call in message[\"tool_calls\"]:": {
+  "en": "for call in message[\"tool_calls\"]:",
+  "hi": "for call in message[\"tool_calls\"]:",
+  "mr": "for call in message[\"tool_calls\"]:"
+ },
+ "    result = client.call_tool(name, args)": {
+  "en": "    result = client.call_tool(name, args)",
+  "hi": "    result = client.call_tool(name, args)",
+  "mr": "    result = client.call_tool(name, args)"
+ },
+ "    messages.append({\"role\": \"tool\", \"content\": text})": {
+  "en": "    messages.append({\"role\": \"tool\", \"content\": text})",
+  "hi": "    messages.append({\"role\": \"tool\", \"content\": text})",
+  "mr": "    messages.append({\"role\": \"tool\", \"content\": text})"
+ },
+ "final = ollama_chat(messages, tools=tools)": {
+  "en": "final = ollama_chat(messages, tools=tools)",
+  "hi": "final = ollama_chat(messages, tools=tools)",
+  "mr": "final = ollama_chat(messages, tools=tools)"
+ },
+ "Model ko sawaal aur": {
+  "en": "Give the model the",
+  "hi": "Model को सवाल और",
+  "mr": "Model ला प्रश्न आणि"
+ },
+ "tools ki list do.": {
+  "en": "question and tools list.",
+  "hi": "tools की list दो।",
+  "mr": "tools ची list द्या."
+ },
+ "🔧": {
+  "en": "🔧",
+  "hi": "🔧",
+  "mr": "🔧"
+ },
+ "Model ne tool manga?": {
+  "en": "Model asked for a tool?",
+  "hi": "Model ने tool माँगा?",
+  "mr": "Model ने tool मागितला?"
+ },
+ "Har call ke liye...": {
+  "en": "For each call...",
+  "hi": "हर call के लिए...",
+  "mr": "प्रत्येक call साठी..."
+ },
+ "MCP server se asli": {
+  "en": "Do the real",
+  "hi": "MCP server से असली",
+  "mr": "MCP server कडून खरी"
+ },
+ "tools/call karo.": {
+  "en": "tools/call on the MCP server.",
+  "hi": "tools/call करो।",
+  "mr": "tools/call करा."
+ },
+ "📥": {
+  "en": "📥",
+  "hi": "📥",
+  "mr": "📥"
+ },
+ "Result ko conversation": {
+  "en": "Add the result to",
+  "hi": "Result को conversation",
+  "mr": "Result conversation"
+ },
+ "mein jodo.": {
+  "en": "the conversation.",
+  "hi": "में जोड़ो।",
+  "mr": "मध्ये जोडा."
+ },
+ "Model ab result dekhke": {
+  "en": "Model sees the result",
+  "hi": "Model अब result देखकर",
+  "mr": "Model आता result पाहून"
+ },
+ "final jawab likhta.": {
+  "en": "and writes the answer.",
+  "hi": "अंतिम जवाब लिखता।",
+  "mr": "अंतिम उत्तर लिहितो."
+ },
+ "Har line ka kaam samjho, tab code yaad rehta hai 🧠": {
+  "en": "Understand each line, and the code sticks 🧠",
+  "hi": "हर line का काम समझो, code याद रहेगा 🧠",
+  "mr": "प्रत्येक line चे काम समजा, code लक्षात राहतो 🧠"
+ },
+ "🧠 Teen kirdaar": {
+  "en": "🧠 Three roles",
+  "hi": "🧠 तीन किरदार",
+  "mr": "🧠 तीन पात्रे"
+ },
+ "Model": {
+  "en": "Model",
+  "hi": "Model",
+  "mr": "Model"
+ },
+ "MCP Server": {
+  "en": "MCP Server",
+  "hi": "MCP Server",
+  "mr": "MCP Server"
+ },
+ "'Running Shoes stock mein hain?'": {
+  "en": "'Are Running Shoes in stock?'",
+  "hi": "'Running Shoes stock में हैं?'",
+  "mr": "'Running Shoes stock मध्ये आहेत का?'"
+ },
+ "Model tools ki list dekhta hai: 'check_stock chalao'": {
+  "en": "Model sees the tools list: 'run check_stock'",
+  "hi": "Model tools की list देखता है: 'check_stock चलाओ'",
+  "mr": "Model tools ची list पाहतो: 'check_stock चालव'"
+ },
+ "Host MCP ko tools/call bhejta hai": {
+  "en": "The host sends tools/call to MCP",
+  "hi": "Host MCP को tools/call भेजता है",
+  "mr": "Host MCP ला tools/call पाठवतो"
+ },
+ "Server asli kaam karta hai, result deta hai": {
+  "en": "Server does the real work, returns a result",
+  "hi": "Server असली काम करता है, result देता है",
+  "mr": "Server खरं काम करतो, result देतो"
+ },
+ "Result model ko wapas: wo saaf jawab likhta hai": {
+  "en": "Result goes back: model writes a clear answer",
+  "hi": "Result model को वापस: वो साफ़ जवाब लिखता है",
+  "mr": "Result model ला परत: तो स्पष्ट उत्तर लिहितो"
+ },
+ "Model sirf tools ki list dekhta hai aur chunta hai": {
+  "en": "The model only sees the tools list and picks",
+  "hi": "Model सिर्फ़ tools की list देखता है और चुनता है",
+  "mr": "Model फक्त tools ची list पाहतो आणि निवडतो"
+ },
+ "Host tool chalata hai aur result wapas deta hai": {
+  "en": "The host runs the tool and returns the result",
+  "hi": "Host tool चलाता है और result वापस देता है",
+  "mr": "Host tool चालवतो आणि result परत देतो"
+ },
+ "⚠️": {
+  "en": "⚠️",
+  "hi": "⚠️",
+  "mr": "⚠️"
+ },
+ "Chhota model galat argument de sakta hai: isError padho": {
+  "en": "A small model may pass a wrong argument: check isError",
+  "hi": "छोटा model गलत argument दे सकता है: isError पढ़ो",
+  "mr": "लहान model चुकीचा argument देऊ शकतो: isError वाचा"
+ }
+}

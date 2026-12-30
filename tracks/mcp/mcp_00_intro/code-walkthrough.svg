@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 364" width="860" height="364" font-family="Arial, sans-serif">
 <rect width="860" height="364" rx="16" fill="#1e1e2e"/>
-<text x="430" y="34" font-size="20" text-anchor="middle" fill="#f9e2af" font-weight="bold">🛠️ Pehla MCP server: line by line</text>
+<text x="430" y="34" font-size="20" text-anchor="middle" fill="#f9e2af" font-weight="bold">🛠 First MCP server: line by line</text>
 <rect x="20" y="55" width="540" height="254" rx="10" fill="#11111b"/>
 <rect x="26" y="65" width="528" height="26" rx="5" fill="#f9e2af" opacity="0"><animate attributeName="opacity" dur="15s" repeatCount="indefinite" values="0;0;0.35;0.35;0;0" keyTimes="0;0.0;0.005;0.195;0.2;1"/></rect>
 <rect x="26" y="121" width="528" height="26" rx="5" fill="#f9e2af" opacity="0"><animate attributeName="opacity" dur="15s" repeatCount="indefinite" values="0;0;0.35;0.35;0;0" keyTimes="0;0.2;0.205;0.395;0.4;1"/></rect>
@@ -8,44 +8,44 @@
 <rect x="26" y="177" width="528" height="26" rx="5" fill="#f9e2af" opacity="0"><animate attributeName="opacity" dur="15s" repeatCount="indefinite" values="0;0;0.35;0.35;0;0" keyTimes="0;0.6;0.605;0.795;0.8;1"/></rect>
 <rect x="26" y="261" width="528" height="26" rx="5" fill="#f9e2af" opacity="0"><animate attributeName="opacity" dur="15s" repeatCount="indefinite" values="0;0;0.35;0.35;0;0" keyTimes="0;0.8;0.805;0.995;1.0;1"/></rect>
 <g font-family="Menlo, Consolas, monospace" font-size="14" fill="#cdd6f4">
-<text x="38" y="85">mcp = MCPServer(&quot;shop&quot;)</text>
+<text x="38" y="85">mcp = MCPServer("shop")</text>
 <text x="38" y="141">@mcp.tool()</text>
 <text x="38" y="169">def add(a: int, b: int) -&gt; int:</text>
-<text x="38" y="197">    &quot;&quot;&quot;Do numbers ka jod.&quot;&quot;&quot;</text>
+<text x="38" y="197">    """Sum of two numbers."""</text>
 <text x="38" y="225">    return a + b</text>
 <text x="38" y="281">mcp.run()</text>
 </g>
 <g font-size="16" fill="#a6e3a1">
 <g opacity="0">
 <text x="590" y="110" font-size="32">🏪</text>
-<text x="590" y="150">Server ka naam</text>
-<text x="590" y="174">rakho.</text>
+<text x="590" y="150">Name your</text>
+<text x="590" y="174">server.</text>
 <animate attributeName="opacity" dur="15s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.0;0.005;0.195;0.2;1"/>
 </g>
 <g opacity="0">
 <text x="590" y="110" font-size="32">🔧</text>
-<text x="590" y="150">Decorator: ye function</text>
-<text x="590" y="174">AI ke liye tool hai.</text>
+<text x="590" y="150">Decorator: this function</text>
+<text x="590" y="174">is a tool for AI.</text>
 <animate attributeName="opacity" dur="15s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.2;0.205;0.395;0.4;1"/>
 </g>
 <g opacity="0">
 <text x="590" y="110" font-size="32">🧬</text>
-<text x="590" y="150">Type hints se</text>
-<text x="590" y="174">input schema banta hai.</text>
+<text x="590" y="150">Type hints give</text>
+<text x="590" y="174">the input schema.</text>
 <animate attributeName="opacity" dur="15s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.4;0.405;0.595;0.6;1"/>
 </g>
 <g opacity="0">
 <text x="590" y="110" font-size="32">📖</text>
-<text x="590" y="150">Docstring = model ke</text>
-<text x="590" y="174">liye description.</text>
+<text x="590" y="150">Docstring = model's</text>
+<text x="590" y="174">description.</text>
 <animate attributeName="opacity" dur="15s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.6;0.605;0.795;0.8;1"/>
 </g>
 <g opacity="0">
 <text x="590" y="110" font-size="32">▶️</text>
-<text x="590" y="150">run(): stdio par</text>
-<text x="590" y="174">baat karne ko ready.</text>
+<text x="590" y="150">run(): ready to talk</text>
+<text x="590" y="174">over stdio.</text>
 <animate attributeName="opacity" dur="15s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.8;0.805;0.995;1.0;1"/>
 </g>
 </g>
-<text x="430" y="350" font-size="13" text-anchor="middle" fill="#9399b2">Har line ka kaam samjho, tab code yaad rehta hai 🧠</text>
+<text x="430" y="350" font-size="13" text-anchor="middle" fill="#9399b2">Understand each line and the code sticks 🧠</text>
 </svg>

@@ -13,49 +13,49 @@
 <text x="38" y="85">class DrinkIn(BaseModel):</text>
 <text x="38" y="113">    name: str = Field(min_length=2)</text>
 <text x="38" y="141">    price: float = Field(gt=0, le=500)</text>
-<text x="38" y="169">    size: Literal[&quot;S&quot;, &quot;M&quot;, &quot;L&quot;] = &quot;M&quot;</text>
-<text x="38" y="225">@app.post(&quot;/drinks&quot;)</text>
+<text x="38" y="169">    size: Literal["S", "M", "L"] = "M"</text>
+<text x="38" y="225">@app.post("/drinks")</text>
 <text x="38" y="253">def add_drink(drink: DrinkIn):</text>
-<text x="38" y="281">    return {&quot;added&quot;: drink}</text>
+<text x="38" y="281">    return {"added": drink}</text>
 </g>
 <g font-size="16" fill="#a6e3a1">
 <g opacity="0">
 <text x="590" y="110" font-size="32">💂</text>
-<text x="590" y="150">Guard ki rulebook</text>
-<text x="590" y="174">shuru.</text>
+<text x="590" y="150">The guard's rulebook</text>
+<text x="590" y="174">starts.</text>
 <animate attributeName="opacity" dur="18s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.0;0.005;0.1617;0.1667;1"/>
 </g>
 <g opacity="0">
 <text x="590" y="110" font-size="32">🔤</text>
-<text x="590" y="150">Naam kam se kam 2</text>
-<text x="590" y="174">akshar ka ho.</text>
+<text x="590" y="150">Name must be at</text>
+<text x="590" y="174">least 2 letters.</text>
 <animate attributeName="opacity" dur="18s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.1667;0.1717;0.3283;0.3333;1"/>
 </g>
 <g opacity="0">
 <text x="590" y="110" font-size="32">💰</text>
-<text x="590" y="150">Price 0 se zyada,</text>
-<text x="590" y="174">500 se kam. Warna 422!</text>
+<text x="590" y="150">Price above 0,</text>
+<text x="590" y="174">below 500. Else 422!</text>
 <animate attributeName="opacity" dur="18s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.3333;0.3383;0.495;0.5;1"/>
 </g>
 <g opacity="0">
 <text x="590" y="110" font-size="32">📏</text>
-<text x="590" y="150">Size sirf S, M ya L.</text>
+<text x="590" y="150">Size: only S, M or L.</text>
 <text x="590" y="174">Default M.</text>
 <animate attributeName="opacity" dur="18s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.5;0.505;0.6617;0.6667;1"/>
 </g>
 <g opacity="0">
 <text x="590" y="110" font-size="32">🚪</text>
-<text x="590" y="150">Endpoint ne guard ko</text>
-<text x="590" y="174">form pakda diya:</text>
+<text x="590" y="150">The endpoint hands</text>
+<text x="590" y="174">the guard a form:</text>
 <text x="590" y="198">drink: DrinkIn.</text>
 <animate attributeName="opacity" dur="18s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.6667;0.6717;0.8283;0.8333;1"/>
 </g>
 <g opacity="0">
 <text x="590" y="110" font-size="32">✅</text>
-<text x="590" y="150">Pass hua? Tabhi yahan</text>
-<text x="590" y="174">tak pahunchega.</text>
+<text x="590" y="150">Passed? Only then</text>
+<text x="590" y="174">does it get here.</text>
 <animate attributeName="opacity" dur="18s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.8333;0.8383;0.995;1.0;1"/>
 </g>
 </g>
-<text x="430" y="350" font-size="13" text-anchor="middle" fill="#9399b2">Har line ka kaam samjho, tab code yaad rahega 🧠</text>
+<text x="430" y="350" font-size="13" text-anchor="middle" fill="#9399b2">Understand each line and the code sticks 🧠</text>
 </svg>

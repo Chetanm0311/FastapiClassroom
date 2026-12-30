@@ -13,12 +13,12 @@
 <rect x="26" y="289" width="528" height="26" rx="5" fill="#f9e2af" opacity="0"><animate attributeName="opacity" dur="15s" repeatCount="indefinite" values="0;0;0.35;0.35;0;0" keyTimes="0;0.8;0.805;0.995;1.0;1"/></rect>
 <rect x="26" y="317" width="528" height="26" rx="5" fill="#f9e2af" opacity="0"><animate attributeName="opacity" dur="15s" repeatCount="indefinite" values="0;0;0.35;0.35;0;0" keyTimes="0;0.8;0.805;0.995;1.0;1"/></rect>
 <g font-family="Menlo, Consolas, monospace" font-size="14" fill="#cdd6f4">
-<text x="38" y="85">@app.post(&quot;/orders&quot;, status_code=201)</text>
+<text x="38" y="85">@app.post("/orders", status_code=201)</text>
 <text x="38" y="113">def place_order(data: OrderCreate,</text>
 <text x="38" y="141">                db: Session = Depends(get_db)):</text>
 <text x="38" y="169">    drink = db.get(Drink, data.drink_id)</text>
 <text x="38" y="197">    if drink is None:</text>
-<text x="38" y="225">        raise HTTPException(404, &quot;Drink nahi mili&quot;)</text>
+<text x="38" y="225">        raise HTTPException(404, "Drink not found")</text>
 <text x="38" y="253">    order = Order(drink_id=drink.id, qty=data.qty,</text>
 <text x="38" y="281">                  total=drink.price * data.qty)</text>
 <text x="38" y="309">    db.add(order); db.commit()</text>
@@ -33,13 +33,13 @@
 </g>
 <g opacity="0">
 <text x="590" y="110" font-size="32">🔎</text>
-<text x="590" y="150">Drink DB mein dhundo.</text>
+<text x="590" y="150">Find drink in DB.</text>
 <animate attributeName="opacity" dur="15s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.2;0.205;0.395;0.4;1"/>
 </g>
 <g opacity="0">
 <text x="590" y="110" font-size="32">😅</text>
-<text x="590" y="150">Nahi mili? 404,</text>
-<text x="590" y="174">order mat banao.</text>
+<text x="590" y="150">Not found? 404,</text>
+<text x="590" y="174">don't create order.</text>
 <animate attributeName="opacity" dur="15s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.4;0.405;0.595;0.6;1"/>
 </g>
 <g opacity="0">
@@ -50,10 +50,10 @@
 </g>
 <g opacity="0">
 <text x="590" y="110" font-size="32">🧾</text>
-<text x="590" y="150">Save karo aur bill</text>
-<text x="590" y="174">wapas do.</text>
+<text x="590" y="150">Save it and return</text>
+<text x="590" y="174">the bill.</text>
 <animate attributeName="opacity" dur="15s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.8;0.805;0.995;1.0;1"/>
 </g>
 </g>
-<text x="430" y="406" font-size="13" text-anchor="middle" fill="#9399b2">Har line ka kaam samjho, tab code yaad rahega 🧠</text>
+<text x="430" y="406" font-size="13" text-anchor="middle" fill="#9399b2">Understand each line and the code sticks 🧠</text>
 </svg>

@@ -1,0 +1,222 @@
+{
+ "🧮 Embedding: text ko numbers (vector) mein badalna": {
+  "en": "🧮 Embedding: turning text into numbers (vector)",
+  "hi": "🧮 Embedding: text को numbers (vector) में बदलना",
+  "mr": "🧮 Embedding: text चे numbers (vector) मध्ये रूपांतर"
+ },
+ "📝": {
+  "en": "📝",
+  "hi": "📝",
+  "mr": "📝"
+ },
+ "Text": {
+  "en": "Text",
+  "hi": "Text",
+  "mr": "Text"
+ },
+ "🔤": {
+  "en": "🔤",
+  "hi": "🔤",
+  "mr": "🔤"
+ },
+ "Tokens": {
+  "en": "Tokens",
+  "hi": "Tokens",
+  "mr": "Tokens"
+ },
+ "🧮": {
+  "en": "🧮",
+  "hi": "🧮",
+  "mr": "🧮"
+ },
+ "Vector": {
+  "en": "Vector",
+  "hi": "Vector",
+  "mr": "Vector"
+ },
+ "📍": {
+  "en": "📍",
+  "hi": "📍",
+  "mr": "📍"
+ },
+ "Map par point": {
+  "en": "Point on map",
+  "hi": "Map पर point",
+  "mr": "Map वर point"
+ },
+ "🧲": {
+  "en": "🧲",
+  "hi": "🧲",
+  "mr": "🧲"
+ },
+ "Paas = milta-julta": {
+  "en": "Close = similar",
+  "hi": "पास = मिलता-जुलता",
+  "mr": "जवळ = सारखे"
+ },
+ "🧮 Similarity: line by line": {
+  "en": "🧮 Similarity: line by line",
+  "hi": "🧮 Similarity: लाइन दर लाइन",
+  "mr": "🧮 Similarity: ओळी ओळीने"
+ },
+ "va = embed(\"refund policy\")": {
+  "en": "va = embed(\"refund policy\")",
+  "hi": "va = embed(\"refund policy\")",
+  "mr": "va = embed(\"refund policy\")"
+ },
+ "vb = embed(\"return rules\")": {
+  "en": "vb = embed(\"return rules\")",
+  "hi": "vb = embed(\"return rules\")",
+  "mr": "vb = embed(\"return rules\")"
+ },
+ "vc = embed(\"pizza recipe\")": {
+  "en": "vc = embed(\"pizza recipe\")",
+  "hi": "vc = embed(\"pizza recipe\")",
+  "mr": "vc = embed(\"pizza recipe\")"
+ },
+ "print(cosine(va, vb))   # bada": {
+  "en": "print(cosine(va, vb))   # high",
+  "hi": "print(cosine(va, vb))   # high",
+  "mr": "print(cosine(va, vb))   # high"
+ },
+ "print(cosine(va, vc))   # chhota": {
+  "en": "print(cosine(va, vc))   # low",
+  "hi": "print(cosine(va, vc))   # low",
+  "mr": "print(cosine(va, vc))   # low"
+ },
+ "Pehla text vector": {
+  "en": "First text became",
+  "hi": "पहला text vector",
+  "mr": "पहिला text vector"
+ },
+ "mein badla.": {
+  "en": "a vector.",
+  "hi": "में बदला।",
+  "mr": "मध्ये बदलला."
+ },
+ "Milta-julta text": {
+  "en": "Similar text",
+  "hi": "मिलता-जुलता text",
+  "mr": "सारखा text"
+ },
+ "bhi vector bana.": {
+  "en": "is a vector too.",
+  "hi": "भी vector बना।",
+  "mr": "पण vector झाला."
+ },
+ "🍕": {
+  "en": "🍕",
+  "hi": "🍕",
+  "mr": "🍕"
+ },
+ "Bilkul alag text": {
+  "en": "Totally different",
+  "hi": "बिल्कुल अलग text",
+  "mr": "अगदी वेगळा text"
+ },
+ "ka vector.": {
+  "en": "its vector.",
+  "hi": "का vector।",
+  "mr": "चा vector."
+ },
+ "Paas: score bada": {
+  "en": "Close: high score",
+  "hi": "पास: score बड़ा",
+  "mr": "जवळ: score मोठा"
+ },
+ "(1 ke kareeb).": {
+  "en": "(near 1).",
+  "hi": "(1 के करीब)।",
+  "mr": "(1 च्या जवळ)."
+ },
+ "🏝️": {
+  "en": "🏝️",
+  "hi": "🏝️",
+  "mr": "🏝️"
+ },
+ "Door: score chhota": {
+  "en": "Far: low score",
+  "hi": "दूर: score छोटा",
+  "mr": "दूर: score लहान"
+ },
+ "(0 ke kareeb).": {
+  "en": "(near 0).",
+  "hi": "(0 के करीब)।",
+  "mr": "(0 च्या जवळ)."
+ },
+ "Har line ka kaam samjho, tab code yaad rehta hai 🧠": {
+  "en": "Understand each line's job and the code sticks 🧠",
+  "hi": "हर line का काम समझो, तो code याद रहता है 🧠",
+  "mr": "प्रत्येक ओळीचे काम समजा, मग code लक्षात राहतो 🧠"
+ },
+ "🗺️ Shabdon ka naksha": {
+  "en": "🗺 A map of words",
+  "hi": "🗺 शब्दों का नक्शा",
+  "mr": "🗺 शब्दांचा नकाशा"
+ },
+ "🧑": {
+  "en": "🧑",
+  "hi": "🧑",
+  "mr": "🧑"
+ },
+ "Tum": {
+  "en": "You",
+  "hi": "तुम",
+  "mr": "तू"
+ },
+ "🗺️": {
+  "en": "🗺️",
+  "hi": "🗺️",
+  "mr": "🗺️"
+ },
+ "Meaning map": {
+  "en": "Meaning map",
+  "hi": "Meaning map",
+  "mr": "Meaning map"
+ },
+ "'Refund kaise milega?'": {
+  "en": "'How do I get a refund?'",
+  "hi": "'Refund कैसे मिलेगा?'",
+  "mr": "'Refund कसा मिळेल?'"
+ },
+ "Shabd todo, kaam ke shabd rakho": {
+  "en": "Split words, keep the useful ones",
+  "hi": "शब्द तोड़ो, काम के शब्द रखो",
+  "mr": "शब्द तोडा, कामाचे शब्द ठेवा"
+ },
+ "Har text ek list of numbers ban jata hai": {
+  "en": "Each text becomes a list of numbers",
+  "hi": "हर text एक list of numbers बन जाता है",
+  "mr": "प्रत्येक text एक list of numbers बनतो"
+ },
+ "Vector = meaning ke naksha par ek point": {
+  "en": "Vector = a point on a map of meaning",
+  "hi": "Vector = meaning के नक्शे पर एक point",
+  "mr": "Vector = meaning च्या नकाशावरील एक point"
+ },
+ "Jinke point paas hain, unka matlab milta-julta hai": {
+  "en": "Points that are close have similar meanings",
+  "hi": "जिनके point पास हैं, उनका मतलब मिलता-जुलता है",
+  "mr": "ज्यांचे point जवळ आहेत, त्यांचा अर्थ सारखा असतो"
+ },
+ "'refund' aur 'return' map par paas-paas": {
+  "en": "'refund' and 'return' sit close on the map",
+  "hi": "'refund' और 'return' map पर पास-पास",
+  "mr": "'refund' आणि 'return' map वर जवळजवळ"
+ },
+ "📏": {
+  "en": "📏",
+  "hi": "📏",
+  "mr": "📏"
+ },
+ "'refund' aur 'pizza' door-door": {
+  "en": "'refund' and 'pizza' are far apart",
+  "hi": "'refund' और 'pizza' दूर-दूर",
+  "mr": "'refund' आणि 'pizza' दूर दूर"
+ },
+ "Paas wale = milte-julte matlab. Yehi search ka raaz!": {
+  "en": "Close = similar meaning. That's the secret of search!",
+  "hi": "पास वाले = मिलते-जुलते मतलब। यही search का राज़!",
+  "mr": "जवळचे = सारखा अर्थ. हेच search चे रहस्य!"
+ }
+}

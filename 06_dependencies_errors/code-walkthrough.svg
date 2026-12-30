@@ -13,9 +13,9 @@
 <g font-family="Menlo, Consolas, monospace" font-size="14" fill="#cdd6f4">
 <text x="38" y="85">def require_staff(</text>
 <text x="38" y="113">        x_staff_key: str | None = Header(default=None)):</text>
-<text x="38" y="141">    if x_staff_key != &quot;chai123&quot;:</text>
-<text x="38" y="169">        raise HTTPException(401, &quot;Staff only!&quot;)</text>
-<text x="38" y="225">@app.delete(&quot;/drinks/{drink_id}&quot;,</text>
+<text x="38" y="141">    if x_staff_key != "chai123":</text>
+<text x="38" y="169">        raise HTTPException(401, "Staff only!")</text>
+<text x="38" y="225">@app.delete("/drinks/{drink_id}",</text>
 <text x="38" y="253">            dependencies=[Depends(require_staff)])</text>
 <text x="38" y="281">def delete_drink(drink_id: int):</text>
 <text x="38" y="309">    del DRINKS[drink_id]</text>
@@ -23,28 +23,28 @@
 <g font-size="16" fill="#a6e3a1">
 <g opacity="0">
 <text x="590" y="110" font-size="32">📋</text>
-<text x="590" y="150">Manager ki checklist:</text>
-<text x="590" y="174">header mein key chahiye.</text>
+<text x="590" y="150">Manager's checklist:</text>
+<text x="590" y="174">key needed in header.</text>
 <animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.0;0.005;0.245;0.25;1"/>
 </g>
 <g opacity="0">
 <text x="590" y="110" font-size="32">🚫</text>
-<text x="590" y="150">Key galat? seedha</text>
+<text x="590" y="150">Wrong key? Straight</text>
 <text x="590" y="174">401 Staff only!</text>
 <animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.25;0.255;0.495;0.5;1"/>
 </g>
 <g opacity="0">
 <text x="590" y="110" font-size="32">🚪</text>
-<text x="590" y="150">Endpoint ke bahar gate</text>
-<text x="590" y="174">lagaya: Depends(...)</text>
+<text x="590" y="150">Gate placed outside</text>
+<text x="590" y="174">the endpoint: Depends(...)</text>
 <animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.5;0.505;0.745;0.75;1"/>
 </g>
 <g opacity="0">
 <text x="590" y="110" font-size="32">🍳</text>
-<text x="590" y="150">Gate paar kiya, tabhi</text>
-<text x="590" y="174">cook delete karega.</text>
+<text x="590" y="150">Only after the gate</text>
+<text x="590" y="174">will cook delete.</text>
 <animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.75;0.755;0.995;1.0;1"/>
 </g>
 </g>
-<text x="430" y="378" font-size="13" text-anchor="middle" fill="#9399b2">Har line ka kaam samjho, tab code yaad rahega 🧠</text>
+<text x="430" y="378" font-size="13" text-anchor="middle" fill="#9399b2">Understand each line and the code sticks 🧠</text>
 </svg>

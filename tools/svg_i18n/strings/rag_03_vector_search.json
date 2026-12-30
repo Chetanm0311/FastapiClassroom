@@ -1,0 +1,187 @@
+{
+ "🗄️ Vector search: sabse paas wale chunks": {
+  "en": "🗄 Vector search: nearest chunks",
+  "hi": "🗄 Vector search: सबसे पास के chunks",
+  "mr": "🗄 Vector search: सर्वात जवळचे chunks"
+ },
+ "❓": {
+  "en": "❓",
+  "hi": "❓",
+  "mr": "❓"
+ },
+ "Query": {
+  "en": "Query",
+  "hi": "Query",
+  "mr": "Query"
+ },
+ "🧮": {
+  "en": "🧮",
+  "hi": "🧮",
+  "mr": "🧮"
+ },
+ "Query vector": {
+  "en": "Query vector",
+  "hi": "Query vector",
+  "mr": "Query vector"
+ },
+ "🗄️": {
+  "en": "🗄️",
+  "hi": "🗄️",
+  "mr": "🗄️"
+ },
+ "Vector store": {
+  "en": "Vector store",
+  "hi": "Vector store",
+  "mr": "Vector store"
+ },
+ "📏": {
+  "en": "📏",
+  "hi": "📏",
+  "mr": "📏"
+ },
+ "Sab se compare": {
+  "en": "Compare with all",
+  "hi": "सब से compare",
+  "mr": "सर्वांशी compare"
+ },
+ "🏆": {
+  "en": "🏆",
+  "hi": "🏆",
+  "mr": "🏆"
+ },
+ "Top-k chunks": {
+  "en": "Top-k chunks",
+  "hi": "Top-k chunks",
+  "mr": "Top-k chunks"
+ },
+ "🏆 top-k search: line by line": {
+  "en": "🏆 top-k search: line by line",
+  "hi": "🏆 top-k search: लाइन दर लाइन",
+  "mr": "🏆 top-k search: ओळी ओळीने"
+ },
+ "qv = embed(question)": {
+  "en": "qv = embed(question)",
+  "hi": "qv = embed(question)",
+  "mr": "qv = embed(question)"
+ },
+ "scored = [(cosine(qv, v), text)": {
+  "en": "scored = [(cosine(qv, v), text)",
+  "hi": "scored = [(cosine(qv, v), text)",
+  "mr": "scored = [(cosine(qv, v), text)"
+ },
+ "          for text, v in store]": {
+  "en": "          for text, v in store]",
+  "hi": "          for text, v in store]",
+  "mr": "          for text, v in store]"
+ },
+ "scored.sort(reverse=True)": {
+  "en": "scored.sort(reverse=True)",
+  "hi": "scored.sort(reverse=True)",
+  "mr": "scored.sort(reverse=True)"
+ },
+ "top = scored[:3]": {
+  "en": "top = scored[:3]",
+  "hi": "top = scored[:3]",
+  "mr": "top = scored[:3]"
+ },
+ "Sawaal ka vector.": {
+  "en": "Question's vector.",
+  "hi": "सवाल का vector।",
+  "mr": "प्रश्नाचा vector."
+ },
+ "Har chunk ka score": {
+  "en": "Get each chunk's",
+  "hi": "हर chunk का score",
+  "mr": "प्रत्येक chunk score"
+ },
+ "nikalo.": {
+  "en": "score.",
+  "hi": "निकालो।",
+  "mr": "काढा."
+ },
+ "⬇️": {
+  "en": "⬇️",
+  "hi": "⬇️",
+  "mr": "⬇️"
+ },
+ "Bade score se": {
+  "en": "Sort from high",
+  "hi": "बड़े score से",
+  "mr": "मोठ्या score ने"
+ },
+ "chhote ki taraf sort.": {
+  "en": "score to low.",
+  "hi": "छोटे की ओर sort।",
+  "mr": "लहानाकडे sort."
+ },
+ "Sirf top 3 rakho.": {
+  "en": "Keep top 3 only.",
+  "hi": "सिर्फ़ top 3 रखो।",
+  "mr": "फक्त top 3 ठेवा."
+ },
+ "Har line ka kaam samjho, tab code yaad rehta hai 🧠": {
+  "en": "Understand each line's job and the code sticks 🧠",
+  "hi": "हर line का काम समझो, तो code याद रहता है 🧠",
+  "mr": "प्रत्येक ओळीचे काम समजा, मग code लक्षात राहतो 🧠"
+ },
+ "🏫 Class ka topper kaun?": {
+  "en": "🏫 Who tops the class?",
+  "hi": "🏫 Class का topper कौन?",
+  "mr": "🏫 Class मध्ये topper कोण?"
+ },
+ "🧑‍🏫": {
+  "en": "🧑‍🏫",
+  "hi": "🧑‍🏫",
+  "mr": "🧑‍🏫"
+ },
+ "Store": {
+  "en": "Store",
+  "hi": "Store",
+  "mr": "Store"
+ },
+ "Customer ka sawaal": {
+  "en": "Customer's question",
+  "hi": "Customer का सवाल",
+  "mr": "Customer चा प्रश्न"
+ },
+ "Sawaal bhi vector mein badla": {
+  "en": "Question becomes a vector too",
+  "hi": "सवाल भी vector में बदला",
+  "mr": "प्रश्नही vector मध्ये बदलला"
+ },
+ "Saare chunk vectors store mein rakhe hain": {
+  "en": "All chunk vectors are kept in the store",
+  "hi": "सारे chunk vectors store में रखे हैं",
+  "mr": "सर्व chunk vectors store मध्ये ठेवले आहेत"
+ },
+ "Har chunk se cosine similarity naapi": {
+  "en": "Cosine similarity vs every chunk",
+  "hi": "हर chunk से cosine similarity नापी",
+  "mr": "प्रत्येक chunk शी cosine मोजले"
+ },
+ "Sabse zyada score wale k chunks wapas": {
+  "en": "Return the k highest-scoring chunks",
+  "hi": "सबसे ज़्यादा score वाले k chunks वापस",
+  "mr": "सर्वाधिक score चे k chunks परत"
+ },
+ "Har chunk se cosine naapo": {
+  "en": "Cosine against each chunk",
+  "hi": "हर chunk से cosine नापो",
+  "mr": "प्रत्येकाशी cosine मोजा"
+ },
+ "Sabse zyada score = top-1": {
+  "en": "Highest score = top-1",
+  "hi": "सबसे ज़्यादा score = top-1",
+  "mr": "सर्वाधिक score = top-1"
+ },
+ "🚧": {
+  "en": "🚧",
+  "hi": "🚧",
+  "mr": "🚧"
+ },
+ "Top-k se zyada mat uthao: prompt chhota rakho": {
+  "en": "Don't fetch more than top-k: keep the prompt small",
+  "hi": "Top-k से ज़्यादा मत उठाओ: prompt छोटा रखो",
+  "mr": "Top-k पेक्षा जास्त घेऊ नका: prompt लहान ठेवा"
+ }
+}

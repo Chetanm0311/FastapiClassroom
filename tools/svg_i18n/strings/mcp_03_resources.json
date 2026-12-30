@@ -1,0 +1,202 @@
+{
+ "📚 Resources: padhne layak data": {
+  "en": "📚 Resources: data to read",
+  "hi": "📚 Resources: पढ़ने लायक data",
+  "mr": "📚 Resources: वाचण्यासारखा data"
+ },
+ "🔗": {
+  "en": "🔗",
+  "hi": "🔗",
+  "mr": "🔗"
+ },
+ "URI": {
+  "en": "URI",
+  "hi": "URI",
+  "mr": "URI"
+ },
+ "📚": {
+  "en": "📚",
+  "hi": "📚",
+  "mr": "📚"
+ },
+ "resources/list": {
+  "en": "resources/list",
+  "hi": "resources/list",
+  "mr": "resources/list"
+ },
+ "📖": {
+  "en": "📖",
+  "hi": "📖",
+  "mr": "📖"
+ },
+ "resources/read": {
+  "en": "resources/read",
+  "hi": "resources/read",
+  "mr": "resources/read"
+ },
+ "📄": {
+  "en": "📄",
+  "hi": "📄",
+  "mr": "📄"
+ },
+ "contents": {
+  "en": "contents",
+  "hi": "contents",
+  "mr": "contents"
+ },
+ "🧠": {
+  "en": "🧠",
+  "hi": "🧠",
+  "mr": "🧠"
+ },
+ "Model padhta hai": {
+  "en": "Model reads",
+  "hi": "Model पढ़ता है",
+  "mr": "Model वाचतो"
+ },
+ "📖 Resource banana: line by line": {
+  "en": "📖 Making a resource: line by line",
+  "hi": "📖 Resource बनाना: लाइन दर लाइन",
+  "mr": "📖 Resource बनवणे: ओळी ओळीने"
+ },
+ "@mcp.resource(\"shop://policy/returns\")": {
+  "en": "@mcp.resource(\"shop://policy/returns\")",
+  "hi": "@mcp.resource(\"shop://policy/returns\")",
+  "mr": "@mcp.resource(\"shop://policy/returns\")"
+ },
+ "def returns_policy() -> str:": {
+  "en": "def returns_policy() -> str:",
+  "hi": "def returns_policy() -> str:",
+  "mr": "def returns_policy() -> str:"
+ },
+ "    return \"7 din mein return\"": {
+  "en": "    return \"7-day returns\"",
+  "hi": "    return \"7-day returns\"",
+  "mr": "    return \"7-day returns\""
+ },
+ "@mcp.resource(\"shop://product/{product_id}\")": {
+  "en": "@mcp.resource(\"shop://product/{product_id}\")",
+  "hi": "@mcp.resource(\"shop://product/{product_id}\")",
+  "mr": "@mcp.resource(\"shop://product/{product_id}\")"
+ },
+ "def product(product_id: int) -> str:": {
+  "en": "def product(product_id: int) -> str:",
+  "hi": "def product(product_id: int) -> str:",
+  "mr": "def product(product_id: int) -> str:"
+ },
+ "Fixed URI wala": {
+  "en": "Fixed-URI",
+  "hi": "Fixed URI वाला",
+  "mr": "Fixed URI वाला"
+ },
+ "resource.": {
+  "en": "resource.",
+  "hi": "resource।",
+  "mr": "resource."
+ },
+ "Function text deta": {
+  "en": "Function gives text:",
+  "hi": "Function text देता",
+  "mr": "Function text देतो:"
+ },
+ "hai: wahi contents.": {
+  "en": "that's the contents.",
+  "hi": "है: वही contents।",
+  "mr": "तेच contents."
+ },
+ "🧩": {
+  "en": "🧩",
+  "hi": "🧩",
+  "mr": "🧩"
+ },
+ "{product_id} wala": {
+  "en": "{product_id}",
+  "hi": "{product_id} वाला",
+  "mr": "{product_id} वाला"
+ },
+ "template.": {
+  "en": "template.",
+  "hi": "template।",
+  "mr": "template."
+ },
+ "🎯": {
+  "en": "🎯",
+  "hi": "🎯",
+  "mr": "🎯"
+ },
+ "URI ka hissa": {
+  "en": "URI part becomes",
+  "hi": "URI का हिस्सा",
+  "mr": "URI चा भाग"
+ },
+ "argument ban jata hai.": {
+  "en": "an argument.",
+  "hi": "argument बन जाता है।",
+  "mr": "argument बनतो."
+ },
+ "Har line ka kaam samjho, tab code yaad rehta hai 🧠": {
+  "en": "Understand each line and the code sticks 🧠",
+  "hi": "हर line का काम समझो, तब code याद रहता है 🧠",
+  "mr": "प्रत्येक ओळीचे काम समजा, मग code लक्षात राहतो 🧠"
+ },
+ "📚 Library": {
+  "en": "📚 Library",
+  "hi": "📚 Library",
+  "mr": "📚 Library"
+ },
+ "🧑": {
+  "en": "🧑",
+  "hi": "🧑",
+  "mr": "🧑"
+ },
+ "App": {
+  "en": "App",
+  "hi": "App",
+  "mr": "App"
+ },
+ "Resources": {
+  "en": "Resources",
+  "hi": "Resources",
+  "mr": "Resources"
+ },
+ "Har resource ka apna address: shop://policy/returns": {
+  "en": "Every resource has its own address: shop://policy/returns",
+  "hi": "हर resource का अपना address: shop://policy/returns",
+  "mr": "प्रत्येक resource चा आपला address: shop://policy/returns"
+ },
+ "Client poochta hai: kaun-kaun se resources hain?": {
+  "en": "Client asks: which resources exist?",
+  "hi": "Client पूछता है: कौन-कौन से resources हैं?",
+  "mr": "Client विचारतो: कोणते resources आहेत?"
+ },
+ "Client ek URI padhne ko kehta hai": {
+  "en": "The client asks to read one URI",
+  "hi": "Client एक URI पढ़ने को कहता है",
+  "mr": "Client एक URI वाचायला सांगतो"
+ },
+ "Server text (ya blob) wapas deta hai": {
+  "en": "The server returns text (or a blob)",
+  "hi": "Server text (या blob) वापस देता है",
+  "mr": "Server text (किंवा blob) परत देतो"
+ },
+ "Host ye data model ke context mein daalta hai": {
+  "en": "The host puts this data into the model's context",
+  "hi": "Host ये data model के context में डालता है",
+  "mr": "Host हा data model च्या context मध्ये टाकतो"
+ },
+ "Har resource ka apna address (URI): shop://policy/returns": {
+  "en": "Every resource has its own address (URI): shop://policy/returns",
+  "hi": "हर resource का अपना address (URI): shop://policy/returns",
+  "mr": "प्रत्येक resource चा address (URI): shop://policy/returns"
+ },
+ "Template: shop://product/{id} (kai products, ek rule)": {
+  "en": "Template: shop://product/{id} (many products, one rule)",
+  "hi": "Template: shop://product/{id} (कई products, एक rule)",
+  "mr": "Template: shop://product/{id} (अनेक products, एक rule)"
+ },
+ "App chunta hai kya padhna hai: ye action nahi, data hai": {
+  "en": "The app picks what to read: it's data, not an action",
+  "hi": "App चुनता है क्या पढ़ना है: ये action नहीं, data है",
+  "mr": "App ठरवतो काय वाचायचं: हा action नाही, data आहे"
+ }
+}

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 320" width="860" height="320" font-family="Arial, sans-serif">
 <rect width="860" height="320" rx="16" fill="#1e1e2e"/>
-<text x="430" y="34" font-size="20" text-anchor="middle" fill="#f9e2af" font-weight="bold">🧑‍🍳 RAG ke 4 kadam: line by line</text>
+<text x="430" y="34" font-size="20" text-anchor="middle" fill="#f9e2af" font-weight="bold">🧑‍🍳 The 4 RAG steps, line by line</text>
 <rect x="20" y="55" width="540" height="170" rx="10" fill="#11111b"/>
 <rect x="26" y="65" width="528" height="26" rx="5" fill="#f9e2af" opacity="0"><animate attributeName="opacity" dur="15s" repeatCount="indefinite" values="0;0;0.35;0.35;0;0" keyTimes="0;0.0;0.005;0.195;0.2;1"/></rect>
 <rect x="26" y="93" width="528" height="26" rx="5" fill="#f9e2af" opacity="0"><animate attributeName="opacity" dur="15s" repeatCount="indefinite" values="0;0;0.35;0.35;0;0" keyTimes="0;0.2;0.205;0.395;0.4;1"/></rect>
@@ -8,7 +8,7 @@
 <rect x="26" y="149" width="528" height="26" rx="5" fill="#f9e2af" opacity="0"><animate attributeName="opacity" dur="15s" repeatCount="indefinite" values="0;0;0.35;0.35;0;0" keyTimes="0;0.6;0.605;0.795;0.8;1"/></rect>
 <rect x="26" y="177" width="528" height="26" rx="5" fill="#f9e2af" opacity="0"><animate attributeName="opacity" dur="15s" repeatCount="indefinite" values="0;0;0.35;0.35;0;0" keyTimes="0;0.8;0.805;0.995;1.0;1"/></rect>
 <g font-family="Menlo, Consolas, monospace" font-size="14" fill="#cdd6f4">
-<text x="38" y="85">question = &quot;Return kitne din mein hota hai?&quot;</text>
+<text x="38" y="85">question = "How many days for a return?"</text>
 <text x="38" y="113">chunks = retrieve(question, k=2)</text>
 <text x="38" y="141">prompt = build_prompt(question, chunks)</text>
 <text x="38" y="169">answer = fake_llm(prompt)</text>
@@ -17,32 +17,32 @@
 <g font-size="16" fill="#a6e3a1">
 <g opacity="0">
 <text x="590" y="110" font-size="32">🧑</text>
-<text x="590" y="150">Customer ka sawaal</text>
+<text x="590" y="150">Customer's question</text>
 <animate attributeName="opacity" dur="15s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.0;0.005;0.195;0.2;1"/>
 </g>
 <g opacity="0">
 <text x="590" y="110" font-size="32">🔎</text>
-<text x="590" y="150">Sabse milte-julte</text>
-<text x="590" y="174">2 paragraph dhundo.</text>
+<text x="590" y="150">Find the 2 most</text>
+<text x="590" y="174">similar paragraphs.</text>
 <animate attributeName="opacity" dur="15s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.2;0.205;0.395;0.4;1"/>
 </g>
 <g opacity="0">
 <text x="590" y="110" font-size="32">📎</text>
-<text x="590" y="150">Sawaal + paragraph</text>
-<text x="590" y="174">= ek prompt.</text>
+<text x="590" y="150">Query + chunks</text>
+<text x="590" y="174">= one prompt.</text>
 <animate attributeName="opacity" dur="15s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.4;0.405;0.595;0.6;1"/>
 </g>
 <g opacity="0">
 <text x="590" y="110" font-size="32">🤖</text>
-<text x="590" y="150">LLM prompt padhke</text>
-<text x="590" y="174">jawab banata hai.</text>
+<text x="590" y="150">LLM reads prompt</text>
+<text x="590" y="174">writes answer.</text>
 <animate attributeName="opacity" dur="15s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.6;0.605;0.795;0.8;1"/>
 </g>
 <g opacity="0">
 <text x="590" y="110" font-size="32">🖨️</text>
-<text x="590" y="150">Jawab dikhao.</text>
+<text x="590" y="150">Show answer.</text>
 <animate attributeName="opacity" dur="15s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.8;0.805;0.995;1.0;1"/>
 </g>
 </g>
-<text x="430" y="306" font-size="13" text-anchor="middle" fill="#9399b2">Har line ka kaam samjho, tab code yaad rehta hai 🧠</text>
+<text x="430" y="306" font-size="13" text-anchor="middle" fill="#9399b2">Understand each line's job and the code sticks 🧠</text>
 </svg>

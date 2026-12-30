@@ -1,0 +1,267 @@
+{
+ "✂️ Chunking: bade document ko tukdon mein": {
+  "en": "✂ Chunking: big document into pieces",
+  "hi": "✂ Chunking: बड़े document के टुकड़े",
+  "mr": "✂ Chunking: मोठ्या document चे तुकडे"
+ },
+ "📄": {
+  "en": "📄",
+  "hi": "📄",
+  "mr": "📄"
+ },
+ "Lamba doc": {
+  "en": "Long doc",
+  "hi": "लंबा doc",
+  "mr": "लांब doc"
+ },
+ "✂️": {
+  "en": "✂️",
+  "hi": "✂️",
+  "mr": "✂️"
+ },
+ "Kaato": {
+  "en": "Cut",
+  "hi": "काटो",
+  "mr": "कापा"
+ },
+ "🔁": {
+  "en": "🔁",
+  "hi": "🔁",
+  "mr": "🔁"
+ },
+ "Overlap": {
+  "en": "Overlap",
+  "hi": "Overlap",
+  "mr": "Overlap"
+ },
+ "🧩": {
+  "en": "🧩",
+  "hi": "🧩",
+  "mr": "🧩"
+ },
+ "Chunks": {
+  "en": "Chunks",
+  "hi": "Chunks",
+  "mr": "Chunks"
+ },
+ "💾": {
+  "en": "💾",
+  "hi": "💾",
+  "mr": "💾"
+ },
+ "Index mein": {
+  "en": "To index",
+  "hi": "Index में",
+  "mr": "Index मध्ये"
+ },
+ "✂️ chunk_words(): line by line": {
+  "en": "✂️ chunk_words(): line by line",
+  "hi": "✂️ chunk_words(): लाइन दर लाइन",
+  "mr": "✂️ chunk_words(): ओळी ओळीने"
+ },
+ "def chunk_words(text, size, overlap=0):": {
+  "en": "def chunk_words(text, size, overlap=0):",
+  "hi": "def chunk_words(text, size, overlap=0):",
+  "mr": "def chunk_words(text, size, overlap=0):"
+ },
+ "    words = text.split()": {
+  "en": "    words = text.split()",
+  "hi": "    words = text.split()",
+  "mr": "    words = text.split()"
+ },
+ "    step = size - overlap": {
+  "en": "    step = size - overlap",
+  "hi": "    step = size - overlap",
+  "mr": "    step = size - overlap"
+ },
+ "    chunks, start = [], 0": {
+  "en": "    chunks, start = [], 0",
+  "hi": "    chunks, start = [], 0",
+  "mr": "    chunks, start = [], 0"
+ },
+ "    while start < len(words):": {
+  "en": "    while start < len(words):",
+  "hi": "    while start < len(words):",
+  "mr": "    while start < len(words):"
+ },
+ "        chunks.append(\" \".join(words[start:start + size]))": {
+  "en": "        chunks.append(\" \".join(words[start:start + size]))",
+  "hi": "        chunks.append(\" \".join(words[start:start + size]))",
+  "mr": "        chunks.append(\" \".join(words[start:start + size]))"
+ },
+ "        if start + size >= len(words):": {
+  "en": "        if start + size >= len(words):",
+  "hi": "        if start + size >= len(words):",
+  "mr": "        if start + size >= len(words):"
+ },
+ "            break": {
+  "en": "            break",
+  "hi": "            break",
+  "mr": "            break"
+ },
+ "        start += step": {
+  "en": "        start += step",
+  "hi": "        start += step",
+  "mr": "        start += step"
+ },
+ "    return chunks": {
+  "en": "    return chunks",
+  "hi": "    return chunks",
+  "mr": "    return chunks"
+ },
+ "📏": {
+  "en": "📏",
+  "hi": "📏",
+  "mr": "📏"
+ },
+ "function: text, size,": {
+  "en": "takes text, size,",
+  "hi": "function: text, size,",
+  "mr": "function: text, size,"
+ },
+ "overlap lete hain.": {
+  "en": "and overlap.",
+  "hi": "overlap लेता है।",
+  "mr": "overlap घेतो."
+ },
+ "🔤": {
+  "en": "🔤",
+  "hi": "🔤",
+  "mr": "🔤"
+ },
+ "Text ko shabdon": {
+  "en": "Split the text",
+  "hi": "Text को शब्दों",
+  "mr": "Text चे शब्दांत"
+ },
+ "mein todo.": {
+  "en": "into words.",
+  "hi": "में तोड़ो।",
+  "mr": "तुकडे करा."
+ },
+ "👣": {
+  "en": "👣",
+  "hi": "👣",
+  "mr": "👣"
+ },
+ "Har baar itna aage": {
+  "en": "Each time move",
+  "hi": "हर बार इतना आगे",
+  "mr": "दर वेळी इतके पुढे"
+ },
+ "badho: size - overlap.": {
+  "en": "ahead: size - overlap.",
+  "hi": "बढ़ो: size - overlap।",
+  "mr": "जा: size - overlap."
+ },
+ "start se size shabd": {
+  "en": "Take size words",
+  "hi": "start से size शब्द",
+  "mr": "start पासून size शब्द"
+ },
+ "kaato, chunk banao.": {
+  "en": "from start: a chunk.",
+  "hi": "काटो, chunk बनाओ।",
+  "mr": "कापा, chunk बनवा."
+ },
+ "🛑": {
+  "en": "🛑",
+  "hi": "🛑",
+  "mr": "🛑"
+ },
+ "Aakhir tak pahunch": {
+  "en": "Reached the end?",
+  "hi": "अंत तक पहुँच",
+  "mr": "शेवटी पोहोचलात"
+ },
+ "gaye? ruk jao.": {
+  "en": "Then stop.",
+  "hi": "गए? रुक जाओ।",
+  "mr": "का? थांबा."
+ },
+ "Aage badho, aakhir": {
+  "en": "Move on; at the end",
+  "hi": "आगे बढ़ो, अंत",
+  "mr": "पुढे जा, शेवटी"
+ },
+ "mein chunks do.": {
+  "en": "return chunks.",
+  "hi": "में chunks दो।",
+  "mr": "chunks द्या."
+ },
+ "Har line ka kaam samjho, tab code yaad rehta hai 🧠": {
+  "en": "Understand each line's job and the code sticks 🧠",
+  "hi": "हर line का काम समझो, तो code याद रहता है 🧠",
+  "mr": "प्रत्येक ओळीचे काम समजा, मग code लक्षात राहतो 🧠"
+ },
+ "🥟 Samosa kaise kaatein?": {
+  "en": "🥟 How to cut a samosa?",
+  "hi": "🥟 Samosa कैसे काटें?",
+  "mr": "🥟 Samosa कसा कापायचा?"
+ },
+ "🥟": {
+  "en": "🥟",
+  "hi": "🥟",
+  "mr": "🥟"
+ },
+ "Bada samosa (doc)": {
+  "en": "Big samosa (doc)",
+  "hi": "बड़ा samosa (doc)",
+  "mr": "मोठा samosa (doc)"
+ },
+ "🍽️": {
+  "en": "🍽️",
+  "hi": "🍽️",
+  "mr": "🍽️"
+ },
+ "Plate (index)": {
+  "en": "Plate (index)",
+  "hi": "Plate (index)",
+  "mr": "Plate (index)"
+ },
+ "FAQ ka poora document: hazaaron shabd": {
+  "en": "Full FAQ document: thousands of words",
+  "hi": "FAQ का पूरा document: हज़ारों शब्द",
+  "mr": "FAQ चा संपूर्ण document: हजारो शब्द"
+ },
+ "Fixed size ke tukde: jaise har chunk mein 50 shabd": {
+  "en": "Fixed-size pieces: e.g. 50 words per chunk",
+  "hi": "Fixed size के टुकड़े: जैसे हर chunk में 50 शब्द",
+  "mr": "Fixed size चे तुकडे: जसे प्रत्येक chunk मध्ये 50 शब्द"
+ },
+ "Agla chunk pichle ke kuch shabd dohraata hai, taaki baat adhoori na kate": {
+  "en": "The next chunk repeats a few words of the previous one, so no idea gets cut off",
+  "hi": "अगला chunk पिछले के कुछ शब्द दोहराता है, ताकि बात अधूरी न कटे",
+  "mr": "पुढचा chunk मागच्याचे काही शब्द पुन्हा घेतो, म्हणजे मजकूर अर्धवट तुटत नाही"
+ },
+ "Har chunk chhota, focused aur search ke layak": {
+  "en": "Every chunk is small, focused and search-ready",
+  "hi": "हर chunk छोटा, focused और search के लायक",
+  "mr": "प्रत्येक chunk लहान, focused आणि search साठी योग्य"
+ },
+ "Ye chunks vector store mein jaate hain (module 3)": {
+  "en": "These chunks go into the vector store (module 3)",
+  "hi": "ये chunks vector store में जाते हैं (module 3)",
+  "mr": "हे chunks vector store मध्ये जातात (module 3)"
+ },
+ "🔪": {
+  "en": "🔪",
+  "hi": "🔪",
+  "mr": "🔪"
+ },
+ "Bahut bada tukda: sab kuch ek saath, kuch bhi nahi milta": {
+  "en": "Too big: everything mixed together, nothing stands out",
+  "hi": "बहुत बड़ा टुकड़ा: सब कुछ एक साथ, कुछ नहीं मिलता",
+  "mr": "खूप मोठा तुकडा: सगळे एकत्र, काहीच सापडत नाही"
+ },
+ "Bahut chhota: baat adhoori, context khatam": {
+  "en": "Too small: half an idea, context lost",
+  "hi": "बहुत छोटा: बात अधूरी, context खत्म",
+  "mr": "खूप लहान: मजकूर अपूर्ण, context संपला"
+ },
+ "Sahi size + thoda overlap = swaadisht search ✅": {
+  "en": "Right size + a little overlap = tasty search ✅",
+  "hi": "सही size + थोड़ा overlap = स्वादिष्ट search ✅",
+  "mr": "योग्य size + थोडा overlap = चविष्ट search ✅"
+ }
+}

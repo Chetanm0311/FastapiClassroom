@@ -1,0 +1,267 @@
+{
+ "🗄️ Data database mein kaise save hota hai": {
+  "en": "🗄 How data is saved in the database",
+  "hi": "🗄 Data database में कैसे save होता है",
+  "mr": "🗄 Data database मध्ये कसा save होतो"
+ },
+ "🧑": {
+  "en": "🧑",
+  "hi": "🧑",
+  "mr": "🧑"
+ },
+ "Client": {
+  "en": "Client",
+  "hi": "क्लाइंट",
+  "mr": "क्लायंट"
+ },
+ "💂": {
+  "en": "💂",
+  "hi": "💂",
+  "mr": "💂"
+ },
+ "Pydantic": {
+  "en": "Pydantic",
+  "hi": "Pydantic",
+  "mr": "Pydantic"
+ },
+ "🔌": {
+  "en": "🔌",
+  "hi": "🔌",
+  "mr": "🔌"
+ },
+ "Session": {
+  "en": "Session",
+  "hi": "Session",
+  "mr": "Session"
+ },
+ "cafe.db · drinks": {
+  "en": "cafe.db · drinks",
+  "hi": "cafe.db · drinks",
+  "mr": "cafe.db · drinks"
+ },
+ "1 | Masala Chai | 20": {
+  "en": "1 | Masala Chai | 20",
+  "hi": "1 | Masala Chai | 20",
+  "mr": "1 | Masala Chai | 20"
+ },
+ "2 | Cold Coffee | 60": {
+  "en": "2 | Cold Coffee | 60",
+  "hi": "2 | Cold Coffee | 60",
+  "mr": "2 | Cold Coffee | 60"
+ },
+ "🗄️ Database code: line by line": {
+  "en": "🗄 Database code: line by line",
+  "hi": "🗄 Database code: लाइन दर लाइन",
+  "mr": "🗄 Database code: ओळ by ओळ"
+ },
+ "engine = create_engine(\"sqlite:///./cafe.db\")": {
+  "en": "engine = create_engine(\"sqlite:///./cafe.db\")",
+  "hi": "engine = create_engine(\"sqlite:///./cafe.db\")",
+  "mr": "engine = create_engine(\"sqlite:///./cafe.db\")"
+ },
+ "class DrinkDB(Base):": {
+  "en": "class DrinkDB(Base):",
+  "hi": "class DrinkDB(Base):",
+  "mr": "class DrinkDB(Base):"
+ },
+ "    __tablename__ = \"drinks\"": {
+  "en": "    __tablename__ = \"drinks\"",
+  "hi": "    __tablename__ = \"drinks\"",
+  "mr": "    __tablename__ = \"drinks\""
+ },
+ "    id: Mapped[int] = mapped_column(primary_key=True)": {
+  "en": "    id: Mapped[int] = mapped_column(primary_key=True)",
+  "hi": "    id: Mapped[int] = mapped_column(primary_key=True)",
+  "mr": "    id: Mapped[int] = mapped_column(primary_key=True)"
+ },
+ "    name: Mapped[str]": {
+  "en": "    name: Mapped[str]",
+  "hi": "    name: Mapped[str]",
+  "mr": "    name: Mapped[str]"
+ },
+ "Base.metadata.create_all(engine)": {
+  "en": "Base.metadata.create_all(engine)",
+  "hi": "Base.metadata.create_all(engine)",
+  "mr": "Base.metadata.create_all(engine)"
+ },
+ "@app.get(\"/drinks\")": {
+  "en": "@app.get(\"/drinks\")",
+  "hi": "@app.get(\"/drinks\")",
+  "mr": "@app.get(\"/drinks\")"
+ },
+ "def list_drinks(db: Session = Depends(get_db)):": {
+  "en": "def list_drinks(db: Session = Depends(get_db)):",
+  "hi": "def list_drinks(db: Session = Depends(get_db)):",
+  "mr": "def list_drinks(db: Session = Depends(get_db)):"
+ },
+ "    return db.scalars(select(DrinkDB)).all()": {
+  "en": "    return db.scalars(select(DrinkDB)).all()",
+  "hi": "    return db.scalars(select(DrinkDB)).all()",
+  "mr": "    return db.scalars(select(DrinkDB)).all()"
+ },
+ "📞": {
+  "en": "📞",
+  "hi": "📞",
+  "mr": "📞"
+ },
+ "Database se phone line": {
+  "en": "Phone line to the",
+  "hi": "Database से phone line",
+  "mr": "Database ची phone line"
+ },
+ "joda (engine).": {
+  "en": "database (engine).",
+  "hi": "जोड़ी (engine)।",
+  "mr": "जोडली (engine)."
+ },
+ "📒": {
+  "en": "📒",
+  "hi": "📒",
+  "mr": "📒"
+ },
+ "Table ka design:": {
+  "en": "Table design:",
+  "hi": "Table का design:",
+  "mr": "Table चे design:"
+ },
+ "drinks, id aur name.": {
+  "en": "drinks, id and name.",
+  "hi": "drinks, id और name।",
+  "mr": "drinks, id आणि name."
+ },
+ "🏗️": {
+  "en": "🏗️",
+  "hi": "🏗️",
+  "mr": "🏗️"
+ },
+ "Table nahi hai?": {
+  "en": "No table yet?",
+  "hi": "Table नहीं है?",
+  "mr": "Table नाही?"
+ },
+ "Abhi bana do.": {
+  "en": "Create it now.",
+  "hi": "अभी बना दो।",
+  "mr": "आत्ता बनवा."
+ },
+ "🪧": {
+  "en": "🪧",
+  "hi": "🪧",
+  "mr": "🪧"
+ },
+ "GET /drinks board,": {
+  "en": "GET /drinks board,",
+  "hi": "GET /drinks board,",
+  "mr": "GET /drinks board,"
+ },
+ "db session saath mein.": {
+  "en": "with a db session.",
+  "hi": "साथ में db session।",
+  "mr": "सोबत db session."
+ },
+ "📖": {
+  "en": "📖",
+  "hi": "📖",
+  "mr": "📖"
+ },
+ "Notebook se saari": {
+  "en": "Read all drinks",
+  "hi": "Notebook से सारी",
+  "mr": "Notebook मधून सर्व"
+ },
+ "drinks padh ke do.": {
+  "en": "from the notebook.",
+  "hi": "drinks पढ़कर दो।",
+  "mr": "drinks वाचून द्या."
+ },
+ "Har line ka kaam samjho, tab code yaad rahega 🧠": {
+  "en": "Understand each line and the code sticks 🧠",
+  "hi": "हर लाइन का काम समझो, कोड याद रहेगा 🧠",
+  "mr": "प्रत्येक ओळीचे काम समजा, कोड लक्षात राहील 🧠"
+ },
+ "😱 Server restart: data gaya?": {
+  "en": "😱 Server restart: data gone?",
+  "hi": "😱 Server restart: data गया?",
+  "mr": "😱 Server restart: data गेला?"
+ },
+ "🗄️": {
+  "en": "🗄️",
+  "hi": "🗄️",
+  "mr": "🗄️"
+ },
+ "cafe.db": {
+  "en": "cafe.db",
+  "hi": "cafe.db",
+  "mr": "cafe.db"
+ },
+ "__title__": {
+  "en": "Module 05 · Database",
+  "hi": "मॉड्यूल 05 · Database",
+  "mr": "मॉड्यूल 05 · Database"
+ },
+ "3 | Lemon Soda | 30\n    ": {
+  "en": "3 | Lemon Soda | 30",
+  "hi": "3 | Lemon Soda | 30",
+  "mr": "3 | Lemon Soda | 30"
+ },
+ "✉️\n    ": {
+  "en": "✉️",
+  "hi": "✉️",
+  "mr": "✉️"
+ },
+ "🔄 Server restart!\n    ": {
+  "en": "🔄 Server restart!",
+  "hi": "🔄 Server restart!",
+  "mr": "🔄 Server restart!"
+ },
+ "1️⃣ POST aaya, Pydantic ne JSON check kiya\n      ": {
+  "en": "1️⃣ POST arrives, Pydantic checks the JSON",
+  "hi": "1️⃣ POST आया, Pydantic ने JSON जाँचा",
+  "mr": "1️⃣ POST आला, Pydantic ने JSON तपासला"
+ },
+ "2️⃣ Session ne data database tak pahunchaya\n      ": {
+  "en": "2️⃣ Session delivers the data to the database",
+  "hi": "2️⃣ Session ने data database तक पहुँचाया",
+  "mr": "2️⃣ Session ने data database पर पोहोचवला"
+ },
+ "3️⃣ db.commit() → nayi row save ✅\n      ": {
+  "en": "3️⃣ db.commit() → new row saved ✅",
+  "hi": "3️⃣ db.commit() → नई row सेव ✅",
+  "mr": "3️⃣ db.commit() → नवीन row सेव्ह ✅"
+ },
+ "4️⃣ Restart ke baad bhi data safe! 🎉 (list nahi, notebook hai)\n      ": {
+  "en": "4️⃣ Data survives a restart! 🎉 (a notebook, not a list)",
+  "hi": "4️⃣ Restart के बाद भी data सुरक्षित! 🎉 (list नहीं, notebook)",
+  "mr": "4️⃣ Restart नंतरही data सुरक्षित! 🎉 (list नाही, notebook)"
+ },
+ "💾": {
+  "en": "💾",
+  "hi": "💾",
+  "mr": "💾"
+ },
+ "POST: row cafe.db mein likhi": {
+  "en": "POST: row written to cafe.db",
+  "hi": "POST: row cafe.db में लिखी",
+  "mr": "POST: row cafe.db मध्ये लिहिली"
+ },
+ "🔄": {
+  "en": "🔄",
+  "hi": "🔄",
+  "mr": "🔄"
+ },
+ "Server restart! 😱": {
+  "en": "Server restart! 😱",
+  "hi": "Server restart! 😱",
+  "mr": "Server restart! 😱"
+ },
+ "🎉": {
+  "en": "🎉",
+  "hi": "🎉",
+  "mr": "🎉"
+ },
+ "Data safe! Notebook hai, list nahi": {
+  "en": "Data safe! A notebook, not a list",
+  "hi": "Data safe! Notebook है, list नहीं",
+  "mr": "Data safe! Notebook आहे, list नाही"
+ }
+}

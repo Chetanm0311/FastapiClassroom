@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 280" width="800" height="280" font-family="Arial, sans-serif">
+  <rect width="800" height="280" rx="16" fill="#fff4e8"/>
+  <text x="400" y="34" font-size="20" text-anchor="middle" fill="#7a3e00" font-weight="bold">🔍 URL ke hisse: Path vs Query</text>
+
+  <!-- URL pieces -->
+  <rect x="60" y="80" width="80" height="50" rx="8" fill="#c8f3d6" stroke="#1e9e5a" stroke-width="2"/>
+  <text x="100" y="112" font-size="20" text-anchor="middle" font-weight="bold" fill="#13673a">GET</text>
+
+  <rect x="150" y="80" width="140" height="50" rx="8" fill="#fff" stroke="#999" stroke-width="2"/>
+  <text x="220" y="112" font-size="20" text-anchor="middle" font-family="monospace">/drinks</text>
+
+  <rect x="300" y="80" width="60" height="50" rx="8" fill="#fff" stroke="#999" stroke-width="2"/>
+  <text x="330" y="112" font-size="20" text-anchor="middle" font-family="monospace">/2</text>
+
+  <rect x="370" y="80" width="370" height="50" rx="8" fill="#fff" stroke="#999" stroke-width="2"/>
+  <text x="555" y="112" font-size="20" text-anchor="middle" font-family="monospace">?cold=true&amp;max_price=50</text>
+
+  <!-- highlights -->
+  <rect x="150" y="80" width="140" height="50" rx="8" fill="#ffe08a" stroke="#d9a21b" stroke-width="4" opacity="0">
+    <animate attributeName="opacity" dur="9s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;0.02;0.3;0.32;1"/></rect>
+  <rect x="300" y="80" width="60" height="50" rx="8" fill="#bfe3ff" stroke="#3b82c4" stroke-width="4" opacity="0">
+    <animate attributeName="opacity" dur="9s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.33;0.35;0.63;0.65;1"/></rect>
+  <rect x="370" y="80" width="370" height="50" rx="8" fill="#ffd0e6" stroke="#d6428a" stroke-width="4" opacity="0">
+    <animate attributeName="opacity" dur="9s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.66;0.68;0.97;0.99;1"/></rect>
+
+  <!-- pointers -->
+  <text x="220" y="112" font-size="20" text-anchor="middle" font-family="monospace" fill="#7a3e00" opacity="0">/drinks
+    <animate attributeName="opacity" dur="9s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;0.02;0.3;0.32;1"/></text>
+
+  <!-- captions -->
+  <g font-size="18" text-anchor="middle">
+    <text x="400" y="190" fill="#7a3e00" opacity="0">📋 /drinks → "menu ka kaunsa hissa?" (resource)
+      <animate attributeName="opacity" dur="9s" repeatCount="indefinite" calcMode="discrete" values="1;0;0" keyTimes="0;0.33;0.66"/></text>
+    <text x="400" y="190" fill="#1d4f80" opacity="0">🎯 /2 = PATH param → ek khaas cheez (drink number 2)
+      <animate attributeName="opacity" dur="9s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.33;0.66"/></text>
+    <text x="400" y="190" fill="#a3205f" opacity="0">🧹 ?cold=true... = QUERY param → filter lagao
+      <animate attributeName="opacity" dur="9s" repeatCount="indefinite" calcMode="discrete" values="0;0;1" keyTimes="0;0.33;0.66"/></text>
+  </g>
+  <text x="400" y="245" font-size="15" text-anchor="middle" fill="#555">Yaad rakho: Path = KAUN, Query = KAISA 😄</text>
+</svg>

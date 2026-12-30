@@ -1,0 +1,222 @@
+{
+ "💂 Pydantic guard order check karta hai": {
+  "en": "💂 Pydantic guard checks the order",
+  "hi": "💂 Pydantic guard order जाँचता है",
+  "mr": "💂 Pydantic guard ऑर्डर तपासतो"
+ },
+ "Client": {
+  "en": "Client",
+  "hi": "क्लाइंट",
+  "mr": "क्लायंट"
+ },
+ "Pydantic guard": {
+  "en": "Pydantic guard",
+  "hi": "Pydantic गार्ड",
+  "mr": "Pydantic गार्ड"
+ },
+ "Tumhara code": {
+  "en": "Your code",
+  "hi": "तुम्हारा कोड",
+  "mr": "तुमचा कोड"
+ },
+ "🧑": {
+  "en": "🧑",
+  "hi": "🧑",
+  "mr": "🧑"
+ },
+ "💂": {
+  "en": "💂",
+  "hi": "💂",
+  "mr": "💂"
+ },
+ "🍳": {
+  "en": "🍳",
+  "hi": "🍳",
+  "mr": "🍳"
+ },
+ "💂 Pydantic model: line by line": {
+  "en": "💂 Pydantic model: line by line",
+  "hi": "💂 Pydantic model: लाइन दर लाइन",
+  "mr": "💂 Pydantic model: ओळ by ओळ"
+ },
+ "class DrinkIn(BaseModel):": {
+  "en": "class DrinkIn(BaseModel):",
+  "hi": "class DrinkIn(BaseModel):",
+  "mr": "class DrinkIn(BaseModel):"
+ },
+ "    name: str = Field(min_length=2)": {
+  "en": "    name: str = Field(min_length=2)",
+  "hi": "    name: str = Field(min_length=2)",
+  "mr": "    name: str = Field(min_length=2)"
+ },
+ "    price: float = Field(gt=0, le=500)": {
+  "en": "    price: float = Field(gt=0, le=500)",
+  "hi": "    price: float = Field(gt=0, le=500)",
+  "mr": "    price: float = Field(gt=0, le=500)"
+ },
+ "    size: Literal[\"S\", \"M\", \"L\"] = \"M\"": {
+  "en": "    size: Literal[\"S\", \"M\", \"L\"] = \"M\"",
+  "hi": "    size: Literal[\"S\", \"M\", \"L\"] = \"M\"",
+  "mr": "    size: Literal[\"S\", \"M\", \"L\"] = \"M\""
+ },
+ "@app.post(\"/drinks\")": {
+  "en": "@app.post(\"/drinks\")",
+  "hi": "@app.post(\"/drinks\")",
+  "mr": "@app.post(\"/drinks\")"
+ },
+ "def add_drink(drink: DrinkIn):": {
+  "en": "def add_drink(drink: DrinkIn):",
+  "hi": "def add_drink(drink: DrinkIn):",
+  "mr": "def add_drink(drink: DrinkIn):"
+ },
+ "    return {\"added\": drink}": {
+  "en": "    return {\"added\": drink}",
+  "hi": "    return {\"added\": drink}",
+  "mr": "    return {\"added\": drink}"
+ },
+ "Guard ki rulebook": {
+  "en": "The guard's rulebook",
+  "hi": "गार्ड की रूलबुक",
+  "mr": "गार्डचे नियमपुस्तक"
+ },
+ "shuru.": {
+  "en": "starts.",
+  "hi": "शुरू।",
+  "mr": "सुरू."
+ },
+ "🔤": {
+  "en": "🔤",
+  "hi": "🔤",
+  "mr": "🔤"
+ },
+ "Naam kam se kam 2": {
+  "en": "Name must be at",
+  "hi": "नाम कम से कम 2",
+  "mr": "नाव किमान 2"
+ },
+ "akshar ka ho.": {
+  "en": "least 2 letters.",
+  "hi": "अक्षर का हो।",
+  "mr": "अक्षरांचे हवे."
+ },
+ "💰": {
+  "en": "💰",
+  "hi": "💰",
+  "mr": "💰"
+ },
+ "Price 0 se zyada,": {
+  "en": "Price above 0,",
+  "hi": "Price 0 से ज़्यादा,",
+  "mr": "Price 0 पेक्षा जास्त,"
+ },
+ "500 se kam. Warna 422!": {
+  "en": "below 500. Else 422!",
+  "hi": "500 से कम। वरना 422!",
+  "mr": "500 पेक्षा कमी. नाहीतर 422!"
+ },
+ "📏": {
+  "en": "📏",
+  "hi": "📏",
+  "mr": "📏"
+ },
+ "Size sirf S, M ya L.": {
+  "en": "Size: only S, M or L.",
+  "hi": "Size सिर्फ़ S, M या L।",
+  "mr": "Size फक्त S, M किंवा L."
+ },
+ "Default M.": {
+  "en": "Default M.",
+  "hi": "Default M।",
+  "mr": "Default M."
+ },
+ "🚪": {
+  "en": "🚪",
+  "hi": "🚪",
+  "mr": "🚪"
+ },
+ "Endpoint ne guard ko": {
+  "en": "The endpoint hands",
+  "hi": "Endpoint ने guard को",
+  "mr": "Endpoint ने guard ला"
+ },
+ "form pakda diya:": {
+  "en": "the guard a form:",
+  "hi": "form थमा दिया:",
+  "mr": "form दिला:"
+ },
+ "drink: DrinkIn.": {
+  "en": "drink: DrinkIn.",
+  "hi": "drink: DrinkIn.",
+  "mr": "drink: DrinkIn."
+ },
+ "✅": {
+  "en": "✅",
+  "hi": "✅",
+  "mr": "✅"
+ },
+ "Pass hua? Tabhi yahan": {
+  "en": "Passed? Only then",
+  "hi": "Pass हुआ? तभी यहाँ",
+  "mr": "Pass झाला? तरच इथे"
+ },
+ "tak pahunchega.": {
+  "en": "does it get here.",
+  "hi": "तक पहुँचेगा।",
+  "mr": "पोहोचेल."
+ },
+ "Har line ka kaam samjho, tab code yaad rahega 🧠": {
+  "en": "Understand each line and the code sticks 🧠",
+  "hi": "हर लाइन का काम समझो, कोड याद रहेगा 🧠",
+  "mr": "प्रत्येक ओळीचे काम समजा, कोड लक्षात राहील 🧠"
+ },
+ "💂 Guard bole: form sahi bharo!": {
+  "en": "💂 Guard says: fill the form right!",
+  "hi": "💂 Guard बोले: form सही भरो!",
+  "mr": "💂 Guard म्हणे: form नीट भरा!"
+ },
+ "__title__": {
+  "en": "Module 04 · Pydantic",
+  "hi": "मॉड्यूल 04 · Pydantic",
+  "mr": "मॉड्यूल 04 · Pydantic"
+ },
+ "\n    📄\n    ": {
+  "en": "📄",
+  "hi": "📄",
+  "mr": "📄"
+ },
+ "\n    ✅ price = 20 → andar aao!\n    ": {
+  "en": "✅ price = 20 → come in!",
+  "hi": "✅ price = 20 → अंदर आओ!",
+  "mr": "✅ price = 20 → आत या!"
+ },
+ "\n    ❌ price = -5 → 422 wapas jao!\n    ": {
+  "en": "❌ price = -5 → 422 go back!",
+  "hi": "❌ price = -5 → 422 वापस जाओ!",
+  "mr": "❌ price = -5 → 422 परत जा!"
+ },
+ "📄": {
+  "en": "📄",
+  "hi": "📄",
+  "mr": "📄"
+ },
+ "Slip aayi: price = -5": {
+  "en": "Slip in: price = -5",
+  "hi": "Slip आई: price = -5",
+  "mr": "Slip आली: price = -5"
+ },
+ "🚫": {
+  "en": "🚫",
+  "hi": "🚫",
+  "mr": "🚫"
+ },
+ "Guard: 422! price > 0 chahiye": {
+  "en": "Guard: 422! price must be > 0",
+  "hi": "Guard: 422! price > 0 चाहिए",
+  "mr": "Guard: 422! price > 0 हवी"
+ },
+ "Sahi slip (price=20): andar jao!": {
+  "en": "Valid slip (price=20): go in!",
+  "hi": "सही slip (price=20): अंदर जाओ!",
+  "mr": "बरोबर slip (price=20): आत जा!"
+ }
+}

@@ -1,0 +1,72 @@
+{
+ "🏪 Café kholne ka safar (Setup)": {
+  "en": "🏪 The journey to open a café (Setup)",
+  "hi": "🏪 Café खोलने का सफ़र (Setup)",
+  "mr": "🏪 Café उघडण्याचा प्रवास (Setup)"
+ },
+ "1. Python": {
+  "en": "1. Python",
+  "hi": "1. Python",
+  "mr": "1. Python"
+ },
+ "2. venv": {
+  "en": "2. venv",
+  "hi": "2. venv",
+  "mr": "2. venv"
+ },
+ "3. pip install": {
+  "en": "3. pip install",
+  "hi": "3. pip install",
+  "mr": "3. pip install"
+ },
+ "4. uvicorn": {
+  "en": "4. uvicorn",
+  "hi": "4. uvicorn",
+  "mr": "4. uvicorn"
+ },
+ "5. /docs 🎉": {
+  "en": "5. /docs 🎉",
+  "hi": "5. /docs 🎉",
+  "mr": "5. /docs 🎉"
+ },
+ "python3 --version": {
+  "en": "python3 --version",
+  "hi": "python3 --version",
+  "mr": "python3 --version"
+ },
+ "python3 -m venv .venv": {
+  "en": "python3 -m venv .venv",
+  "hi": "python3 -m venv .venv",
+  "mr": "python3 -m venv .venv"
+ },
+ "pip install -r ...": {
+  "en": "pip install -r ...",
+  "hi": "pip install -r ...",
+  "mr": "pip install -r ..."
+ },
+ "uvicorn main:app": {
+  "en": "uvicorn main:app",
+  "hi": "uvicorn main:app",
+  "mr": "uvicorn main:app"
+ },
+ "browser kholo": {
+  "en": "open browser",
+  "hi": "browser खोलो",
+  "mr": "browser उघडा"
+ },
+ "Ek ek step hara hota jaye, tab dukaan ready! ✅": {
+  "en": "Every step turns green, and the shop is ready! ✅",
+  "hi": "हर step हरा होता जाए, तो दुकान तैयार! ✅",
+  "mr": "प्रत्येक step हिरवा झाला, की दुकान तयार! ✅"
+ },
+ "__title__": {
+  "en": "Module 00 · Setup",
+  "hi": "मॉड्यूल 00 · सेटअप",
+  "mr": "मॉड्यूल 00 · सेटअप"
+ },
+ "🚶\n    ": {
+  "en": "🚶",
+  "hi": "🚶",
+  "mr": "🚶"
+ }
+}

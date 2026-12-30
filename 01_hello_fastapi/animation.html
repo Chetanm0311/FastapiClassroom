@@ -1,21 +1,37 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Module 01 · Hello FastAPI</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Animation</title>
   <style>
-    body { font-family: Arial, sans-serif; max-width: 880px; margin: 30px auto; background: #fafafa; }
-    img { width: 100%; border-radius: 16px; box-shadow: 0 2px 8px #0002; margin-bottom: 30px; }
+    body { font-family: system-ui, sans-serif; max-width: 860px; margin: 30px auto; background: #fafafa; padding: 0 12px; }
+    img { width: 100%; border-radius: 16px; box-shadow: 0 2px 8px #0002; margin-bottom: 16px; }
+    p { color: #666; }
+    select { float: right; padding: 4px 8px; }
   </style>
 </head>
 <body>
-  <h1>Module 01 · Hello FastAPI</h1>
-  <h2>1. Funny scene</h2>
-  <img src="story-scene.svg" alt="1. Funny scene">
-  <h2>2. Flow animation</h2>
-  <img src="animation.svg" alt="2. Flow animation">
-  <h2>3. Code line by line</h2>
-  <img src="code-walkthrough.svg" alt="3. Code line by line">
-  
+  <select id="lang"><option value="en">English</option><option value="hi">हिन्दी</option><option value="mr">मराठी</option></select>
+  <h1 id="h"></h1>
+  <div id="imgs"></div>
+  <p id="note"></p>
+  <script>
+    const D = {"title": {"en": "Module 01 · Hello FastAPI", "hi": "मॉड्यूल 01 · Hello FastAPI", "mr": "मॉड्यूल 01 · Hello FastAPI"}, "page": {"en": ["Animation", "The animation loops. Refresh the page to restart it."], "hi": ["ऐनिमेशन", "ऐनिमेशन लगातार चलता रहता है। दोबारा शुरू करने के लिए पेज रीफ़्रेश करें।"], "mr": ["ॲनिमेशन", "ॲनिमेशन सतत चालू राहते. पुन्हा सुरू करण्यासाठी पेज रिफ्रेश करा."]}, "alt": {"en": ["1. Story scene", "2. Flow animation", "3. Code line by line"], "hi": ["1. कहानी का दृश्य", "2. प्रवाह का ऐनिमेशन", "3. कोड, लाइन दर लाइन"], "mr": ["1. गोष्टीतील दृश्य", "2. प्रवाहाचे ॲनिमेशन", "3. कोड, ओळी ओळीने"]}, "names": ["story-scene", "animation", "code-walkthrough"]};
+    const box = document.getElementById("imgs");
+    D.names.forEach(() => box.appendChild(document.createElement("img")));
+    const sel = document.getElementById("lang");
+    function show(lang) {
+      const sfx = lang === "en" ? "" : "." + lang;
+      document.documentElement.lang = lang;
+      document.title = document.getElementById("h").textContent = D.title[lang];
+      D.names.forEach((n, i) => { const img = box.children[i]; img.src = n + sfx + ".svg"; img.alt = D.alt[lang][i]; });
+      document.getElementById("note").textContent = D.page[lang][1];
+      localStorage.setItem("lang", lang);
+    }
+    sel.value = new URLSearchParams(location.search).get("lang") || localStorage.getItem("lang") || "en";
+    sel.onchange = () => show(sel.value);
+    show(sel.value);
+  </script>
 </body>
 </html>

@@ -1,0 +1,212 @@
+{
+ "🏪 Asli data ke saath MCP": {
+  "en": "🏪 MCP with real data",
+  "hi": "🏪 असली data के साथ MCP",
+  "mr": "🏪 खऱ्या data सह MCP"
+ },
+ "❓": {
+  "en": "❓",
+  "hi": "❓",
+  "mr": "❓"
+ },
+ "Model ka sawaal": {
+  "en": "Model's question",
+  "hi": "Model का सवाल",
+  "mr": "Model चा प्रश्न"
+ },
+ "🧰": {
+  "en": "🧰",
+  "hi": "🧰",
+  "mr": "🧰"
+ },
+ "Tool call": {
+  "en": "Tool call",
+  "hi": "Tool call",
+  "mr": "Tool call"
+ },
+ "🗄️": {
+  "en": "🗄️",
+  "hi": "🗄️",
+  "mr": "🗄️"
+ },
+ "DB / API": {
+  "en": "DB / API",
+  "hi": "DB / API",
+  "mr": "DB / API"
+ },
+ "🧯": {
+  "en": "🧯",
+  "hi": "🧯",
+  "mr": "🧯"
+ },
+ "Error handling": {
+  "en": "Error handling",
+  "hi": "Error handling",
+  "mr": "Error handling"
+ },
+ "📦": {
+  "en": "📦",
+  "hi": "📦",
+  "mr": "📦"
+ },
+ "Paginated result": {
+  "en": "Paginated result",
+  "hi": "Paginated result",
+  "mr": "Paginated result"
+ },
+ "📦 paginate(): line by line": {
+  "en": "📦 paginate(): line by line",
+  "hi": "📦 paginate(): लाइन दर लाइन",
+  "mr": "📦 paginate(): ओळी ओळीने"
+ },
+ "def paginate(items, cursor, page_size=3):": {
+  "en": "def paginate(items, cursor, page_size=3):",
+  "hi": "def paginate(items, cursor, page_size=3):",
+  "mr": "def paginate(items, cursor, page_size=3):"
+ },
+ "    start = int(cursor or 0)": {
+  "en": "    start = int(cursor or 0)",
+  "hi": "    start = int(cursor or 0)",
+  "mr": "    start = int(cursor or 0)"
+ },
+ "    page = items[start:start + page_size]": {
+  "en": "    page = items[start:start + page_size]",
+  "hi": "    page = items[start:start + page_size]",
+  "mr": "    page = items[start:start + page_size]"
+ },
+ "    nxt = start + page_size": {
+  "en": "    nxt = start + page_size",
+  "hi": "    nxt = start + page_size",
+  "mr": "    nxt = start + page_size"
+ },
+ "    return page, (str(nxt) if nxt < len(items) else None)": {
+  "en": "    return page, (str(nxt) if nxt < len(items) else None)",
+  "hi": "    return page, (str(nxt) if nxt < len(items) else None)",
+  "mr": "    return page, (str(nxt) if nxt < len(items) else None)"
+ },
+ "📏": {
+  "en": "📏",
+  "hi": "📏",
+  "mr": "📏"
+ },
+ "items, cursor aur": {
+  "en": "items, cursor and",
+  "hi": "items, cursor और",
+  "mr": "items, cursor आणि"
+ },
+ "page ka size.": {
+  "en": "page size.",
+  "hi": "page का size।",
+  "mr": "page चा size."
+ },
+ "📍": {
+  "en": "📍",
+  "hi": "📍",
+  "mr": "📍"
+ },
+ "Cursor se shuruaat": {
+  "en": "Start from cursor",
+  "hi": "Cursor से शुरुआत",
+  "mr": "Cursor पासून सुरुवात"
+ },
+ "(pehli baar: 0).": {
+  "en": "(first time: 0).",
+  "hi": "(पहली बार: 0)।",
+  "mr": "(पहिल्यांदा: 0)."
+ },
+ "✂️": {
+  "en": "✂️",
+  "hi": "✂️",
+  "mr": "✂️"
+ },
+ "Sirf ek page kaato.": {
+  "en": "Slice just one page.",
+  "hi": "सिर्फ़ एक page काटो।",
+  "mr": "फक्त एक page कापा."
+ },
+ "➡️": {
+  "en": "➡️",
+  "hi": "➡️",
+  "mr": "➡️"
+ },
+ "Agla cursor do, ya": {
+  "en": "Return next cursor, or",
+  "hi": "अगला cursor दो, या",
+  "mr": "पुढचा cursor द्या, किंवा"
+ },
+ "None agar khatam.": {
+  "en": "None if done.",
+  "hi": "None अगर खत्म।",
+  "mr": "None जर संपले."
+ },
+ "Har line ka kaam samjho, tab code yaad rehta hai 🧠": {
+  "en": "Understand each line, and the code sticks 🧠",
+  "hi": "हर line का काम समझो, code याद रहेगा 🧠",
+  "mr": "प्रत्येक line चे काम समजा, code लक्षात राहतो 🧠"
+ },
+ "🏪 Dukaan ka asli data": {
+  "en": "🏪 The shop's real data",
+  "hi": "🏪 दुकान का असली data",
+  "mr": "🏪 दुकानाचा खरा data"
+ },
+ "🤖": {
+  "en": "🤖",
+  "hi": "🤖",
+  "mr": "🤖"
+ },
+ "Model": {
+  "en": "Model",
+  "hi": "Model",
+  "mr": "Model"
+ },
+ "Orders DB": {
+  "en": "Orders DB",
+  "hi": "Orders DB",
+  "mr": "Orders DB"
+ },
+ "🔧": {
+  "en": "🔧",
+  "hi": "🔧",
+  "mr": "🔧"
+ },
+ "Model: 'Meri pichli 5 orders dikhao'": {
+  "en": "Model: 'Show my last 5 orders'",
+  "hi": "Model: 'मेरी पिछली 5 orders दिखाओ'",
+  "mr": "Model: 'माझ्या मागच्या 5 orders दाखव'"
+ },
+ "Tool database ko query karta hai": {
+  "en": "The tool queries the database",
+  "hi": "Tool database को query करता है",
+  "mr": "Tool database ला query करतो"
+ },
+ "Asli data ya API se aata hai": {
+  "en": "Comes from real data or an API",
+  "hi": "असली data या API से आता है",
+  "mr": "खऱ्या data किंवा API मधून येतो"
+ },
+ "Nahi mila ya fail hua? Saaf error do": {
+  "en": "Not found or failed? Clear error",
+  "hi": "नहीं मिला या fail हुआ? साफ़ error दो",
+  "mr": "सापडलं नाही/fail? स्पष्ट error द्या"
+ },
+ "Bahut data? Page-by-page (cursor) do": {
+  "en": "Lots of data? Page by page (cursor)",
+  "hi": "बहुत data? Page-by-page (cursor) दो",
+  "mr": "खूप data? Page-by-page (cursor) द्या"
+ },
+ "Tool database se order padhta hai": {
+  "en": "Tool reads the order from the database",
+  "hi": "Tool database से order पढ़ता है",
+  "mr": "Tool database मधून order वाचतो"
+ },
+ "Nahi mila? Saaf error: model khud sudhaar karega": {
+  "en": "Not found? Clear error: the model self-corrects",
+  "hi": "नहीं मिला? साफ़ error: model खुद सुधार करेगा",
+  "mr": "सापडलं नाही? स्पष्ट error: model स्वतः सुधारेल"
+ },
+ "Bahut data? Page-by-page (cursor)": {
+  "en": "Lots of data? Page by page (cursor)",
+  "hi": "बहुत data? Page-by-page (cursor)",
+  "mr": "खूप data? Page-by-page (cursor)"
+ }
+}

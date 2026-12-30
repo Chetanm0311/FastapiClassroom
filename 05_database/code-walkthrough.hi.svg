@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 420" width="860" height="420" font-family="Arial, sans-serif">
+<rect width="860" height="420" rx="16" fill="#1e1e2e"/>
+<text x="430" y="34" font-size="20" text-anchor="middle" fill="#f9e2af" font-weight="bold">🗄 Database code: लाइन दर लाइन</text>
+<rect x="20" y="55" width="540" height="310" rx="10" fill="#11111b"/>
+<rect x="26" y="65" width="528" height="26" rx="5" fill="#f9e2af" opacity="0"><animate attributeName="opacity" dur="15s" repeatCount="indefinite" values="0;0;0.35;0.35;0;0" keyTimes="0;0.0;0.005;0.195;0.2;1"/></rect>
+<rect x="26" y="93" width="528" height="26" rx="5" fill="#f9e2af" opacity="0"><animate attributeName="opacity" dur="15s" repeatCount="indefinite" values="0;0;0.35;0.35;0;0" keyTimes="0;0.2;0.205;0.395;0.4;1"/></rect>
+<rect x="26" y="121" width="528" height="26" rx="5" fill="#f9e2af" opacity="0"><animate attributeName="opacity" dur="15s" repeatCount="indefinite" values="0;0;0.35;0.35;0;0" keyTimes="0;0.2;0.205;0.395;0.4;1"/></rect>
+<rect x="26" y="149" width="528" height="26" rx="5" fill="#f9e2af" opacity="0"><animate attributeName="opacity" dur="15s" repeatCount="indefinite" values="0;0;0.35;0.35;0;0" keyTimes="0;0.2;0.205;0.395;0.4;1"/></rect>
+<rect x="26" y="177" width="528" height="26" rx="5" fill="#f9e2af" opacity="0"><animate attributeName="opacity" dur="15s" repeatCount="indefinite" values="0;0;0.35;0.35;0;0" keyTimes="0;0.2;0.205;0.395;0.4;1"/></rect>
+<rect x="26" y="205" width="528" height="26" rx="5" fill="#f9e2af" opacity="0"><animate attributeName="opacity" dur="15s" repeatCount="indefinite" values="0;0;0.35;0.35;0;0" keyTimes="0;0.4;0.405;0.595;0.6;1"/></rect>
+<rect x="26" y="261" width="528" height="26" rx="5" fill="#f9e2af" opacity="0"><animate attributeName="opacity" dur="15s" repeatCount="indefinite" values="0;0;0.35;0.35;0;0" keyTimes="0;0.6;0.605;0.795;0.8;1"/></rect>
+<rect x="26" y="289" width="528" height="26" rx="5" fill="#f9e2af" opacity="0"><animate attributeName="opacity" dur="15s" repeatCount="indefinite" values="0;0;0.35;0.35;0;0" keyTimes="0;0.6;0.605;0.795;0.8;1"/></rect>
+<rect x="26" y="317" width="528" height="26" rx="5" fill="#f9e2af" opacity="0"><animate attributeName="opacity" dur="15s" repeatCount="indefinite" values="0;0;0.35;0.35;0;0" keyTimes="0;0.8;0.805;0.995;1.0;1"/></rect>
+<g font-family="Menlo, Consolas, monospace" font-size="14" fill="#cdd6f4">
+<text x="38" y="85">engine = create_engine("sqlite:///./cafe.db")</text>
+<text x="38" y="113">class DrinkDB(Base):</text>
+<text x="38" y="141">    __tablename__ = "drinks"</text>
+<text x="38" y="169">    id: Mapped[int] = mapped_column(primary_key=True)</text>
+<text x="38" y="197">    name: Mapped[str]</text>
+<text x="38" y="225">Base.metadata.create_all(engine)</text>
+<text x="38" y="281">@app.get("/drinks")</text>
+<text x="38" y="309">def list_drinks(db: Session = Depends(get_db)):</text>
+<text x="38" y="337">    return db.scalars(select(DrinkDB)).all()</text>
+</g>
+<g font-size="16" fill="#a6e3a1">
+<g opacity="0">
+<text x="590" y="110" font-size="32">📞</text>
+<text x="590" y="150">Database से phone line</text>
+<text x="590" y="174">जोड़ी (engine)।</text>
+<animate attributeName="opacity" dur="15s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.0;0.005;0.195;0.2;1"/>
+</g>
+<g opacity="0">
+<text x="590" y="110" font-size="32">📒</text>
+<text x="590" y="150">Table का design:</text>
+<text x="590" y="174">drinks, id और name।</text>
+<animate attributeName="opacity" dur="15s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.2;0.205;0.395;0.4;1"/>
+</g>
+<g opacity="0">
+<text x="590" y="110" font-size="32">🏗️</text>
+<text x="590" y="150">Table नहीं है?</text>
+<text x="590" y="174">अभी बना दो।</text>
+<animate attributeName="opacity" dur="15s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.4;0.405;0.595;0.6;1"/>
+</g>
+<g opacity="0">
+<text x="590" y="110" font-size="32">🪧</text>
+<text x="590" y="150">GET /drinks board,</text>
+<text x="590" y="174">साथ में db session।</text>
+<animate attributeName="opacity" dur="15s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.6;0.605;0.795;0.8;1"/>
+</g>
+<g opacity="0">
+<text x="590" y="110" font-size="32">📖</text>
+<text x="590" y="150">Notebook से सारी</text>
+<text x="590" y="174">drinks पढ़कर दो।</text>
+<animate attributeName="opacity" dur="15s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.8;0.805;0.995;1.0;1"/>
+</g>
+</g>
+<text x="430" y="406" font-size="13" text-anchor="middle" fill="#9399b2">हर लाइन का काम समझो, कोड याद रहेगा 🧠</text>
+</svg>

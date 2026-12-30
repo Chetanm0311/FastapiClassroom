@@ -17,7 +17,7 @@
 <text x="38" y="141">    step = size - overlap</text>
 <text x="38" y="169">    chunks, start = [], 0</text>
 <text x="38" y="197">    while start &lt; len(words):</text>
-<text x="38" y="225">        chunks.append(&quot; &quot;.join(words[start:start + size]))</text>
+<text x="38" y="225">        chunks.append(" ".join(words[start:start + size]))</text>
 <text x="38" y="253">        if start + size &gt;= len(words):</text>
 <text x="38" y="281">            break</text>
 <text x="38" y="309">        start += step</text>
@@ -26,40 +26,40 @@
 <g font-size="16" fill="#a6e3a1">
 <g opacity="0">
 <text x="590" y="110" font-size="32">📏</text>
-<text x="590" y="150">function: text, size,</text>
-<text x="590" y="174">overlap lete hain.</text>
+<text x="590" y="150">takes text, size,</text>
+<text x="590" y="174">and overlap.</text>
 <animate attributeName="opacity" dur="18s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.0;0.005;0.1617;0.1667;1"/>
 </g>
 <g opacity="0">
 <text x="590" y="110" font-size="32">🔤</text>
-<text x="590" y="150">Text ko shabdon</text>
-<text x="590" y="174">mein todo.</text>
+<text x="590" y="150">Split the text</text>
+<text x="590" y="174">into words.</text>
 <animate attributeName="opacity" dur="18s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.1667;0.1717;0.3283;0.3333;1"/>
 </g>
 <g opacity="0">
 <text x="590" y="110" font-size="32">👣</text>
-<text x="590" y="150">Har baar itna aage</text>
-<text x="590" y="174">badho: size - overlap.</text>
+<text x="590" y="150">Each time move</text>
+<text x="590" y="174">ahead: size - overlap.</text>
 <animate attributeName="opacity" dur="18s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.3333;0.3383;0.495;0.5;1"/>
 </g>
 <g opacity="0">
 <text x="590" y="110" font-size="32">✂️</text>
-<text x="590" y="150">start se size shabd</text>
-<text x="590" y="174">kaato, chunk banao.</text>
+<text x="590" y="150">Take size words</text>
+<text x="590" y="174">from start: a chunk.</text>
 <animate attributeName="opacity" dur="18s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.5;0.505;0.6617;0.6667;1"/>
 </g>
 <g opacity="0">
 <text x="590" y="110" font-size="32">🛑</text>
-<text x="590" y="150">Aakhir tak pahunch</text>
-<text x="590" y="174">gaye? ruk jao.</text>
+<text x="590" y="150">Reached the end?</text>
+<text x="590" y="174">Then stop.</text>
 <animate attributeName="opacity" dur="18s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.6667;0.6717;0.8283;0.8333;1"/>
 </g>
 <g opacity="0">
 <text x="590" y="110" font-size="32">🔁</text>
-<text x="590" y="150">Aage badho, aakhir</text>
-<text x="590" y="174">mein chunks do.</text>
+<text x="590" y="150">Move on; at the end</text>
+<text x="590" y="174">return chunks.</text>
 <animate attributeName="opacity" dur="18s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.8333;0.8383;0.995;1.0;1"/>
 </g>
 </g>
-<text x="430" y="406" font-size="13" text-anchor="middle" fill="#9399b2">Har line ka kaam samjho, tab code yaad rehta hai 🧠</text>
+<text x="430" y="406" font-size="13" text-anchor="middle" fill="#9399b2">Understand each line's job and the code sticks 🧠</text>
 </svg>

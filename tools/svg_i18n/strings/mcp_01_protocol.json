@@ -1,0 +1,232 @@
+{
+ "🤝 MCP ka handshake": {
+  "en": "🤝 The MCP handshake",
+  "hi": "🤝 MCP का handshake",
+  "mr": "🤝 MCP चा handshake"
+ },
+ "🤝": {
+  "en": "🤝",
+  "hi": "🤝",
+  "mr": "🤝"
+ },
+ "initialize": {
+  "en": "initialize",
+  "hi": "initialize",
+  "mr": "initialize"
+ },
+ "✅": {
+  "en": "✅",
+  "hi": "✅",
+  "mr": "✅"
+ },
+ "result": {
+  "en": "result",
+  "hi": "result",
+  "mr": "result"
+ },
+ "📣": {
+  "en": "📣",
+  "hi": "📣",
+  "mr": "📣"
+ },
+ "initialized": {
+  "en": "initialized",
+  "hi": "initialized",
+  "mr": "initialized"
+ },
+ "📋": {
+  "en": "📋",
+  "hi": "📋",
+  "mr": "📋"
+ },
+ "tools/list": {
+  "en": "tools/list",
+  "hi": "tools/list",
+  "mr": "tools/list"
+ },
+ "🔧": {
+  "en": "🔧",
+  "hi": "🔧",
+  "mr": "🔧"
+ },
+ "tools/call": {
+  "en": "tools/call",
+  "hi": "tools/call",
+  "mr": "tools/call"
+ },
+ "✉️ Ek JSON-RPC request: line by line": {
+  "en": "✉ A JSON-RPC request: line by line",
+  "hi": "✉ एक JSON-RPC request: लाइन दर लाइन",
+  "mr": "✉ एक JSON-RPC request: ओळी ओळीने"
+ },
+ "msg = {\"jsonrpc\": \"2.0\", \"id\": 1,": {
+  "en": "msg = {\"jsonrpc\": \"2.0\", \"id\": 1,",
+  "hi": "msg = {\"jsonrpc\": \"2.0\", \"id\": 1,",
+  "mr": "msg = {\"jsonrpc\": \"2.0\", \"id\": 1,"
+ },
+ "       \"method\": \"tools/call\",": {
+  "en": "       \"method\": \"tools/call\",",
+  "hi": "       \"method\": \"tools/call\",",
+  "mr": "       \"method\": \"tools/call\","
+ },
+ "       \"params\": {\"name\": \"add\", \"arguments\": {\"a\": 2, \"b\": 3}}}": {
+  "en": "       \"params\": {\"name\": \"add\", \"arguments\": {\"a\": 2, \"b\": 3}}}",
+  "hi": "       \"params\": {\"name\": \"add\", \"arguments\": {\"a\": 2, \"b\": 3}}}",
+  "mr": "       \"params\": {\"name\": \"add\", \"arguments\": {\"a\": 2, \"b\": 3}}}"
+ },
+ "proc.stdin.write(json.dumps(msg) + \"\\n\")": {
+  "en": "proc.stdin.write(json.dumps(msg) + \"\\n\")",
+  "hi": "proc.stdin.write(json.dumps(msg) + \"\\n\")",
+  "mr": "proc.stdin.write(json.dumps(msg) + \"\\n\")"
+ },
+ "reply = json.loads(proc.stdout.readline())": {
+  "en": "reply = json.loads(proc.stdout.readline())",
+  "hi": "reply = json.loads(proc.stdout.readline())",
+  "mr": "reply = json.loads(proc.stdout.readline())"
+ },
+ "🆔": {
+  "en": "🆔",
+  "hi": "🆔",
+  "mr": "🆔"
+ },
+ "jsonrpc + id: jawab": {
+  "en": "jsonrpc + id: reply",
+  "hi": "jsonrpc + id: जवाब",
+  "mr": "jsonrpc + id: उत्तर"
+ },
+ "isi id se milega.": {
+  "en": "has the same id.",
+  "hi": "इसी id से मिलेगा।",
+  "mr": "याच id ने मिळेल."
+ },
+ "📮": {
+  "en": "📮",
+  "hi": "📮",
+  "mr": "📮"
+ },
+ "method: kaunsa kaam?": {
+  "en": "method: which job?",
+  "hi": "method: कौन सा काम?",
+  "mr": "method: कोणते काम?"
+ },
+ "📦": {
+  "en": "📦",
+  "hi": "📦",
+  "mr": "📦"
+ },
+ "params: kis tool ko,": {
+  "en": "params: which tool,",
+  "hi": "params: किस tool को,",
+  "mr": "params: कोणत्या tool ला,"
+ },
+ "kaunse arguments.": {
+  "en": "which arguments.",
+  "hi": "कौन से arguments।",
+  "mr": "कोणते arguments."
+ },
+ "📤": {
+  "en": "📤",
+  "hi": "📤",
+  "mr": "📤"
+ },
+ "Ek line mein JSON": {
+  "en": "Send one line of",
+  "hi": "एक line में JSON",
+  "mr": "एका ओळीत JSON"
+ },
+ "server ko bhejo.": {
+  "en": "JSON to server.",
+  "hi": "server को भेजो।",
+  "mr": "server ला पाठवा."
+ },
+ "📥": {
+  "en": "📥",
+  "hi": "📥",
+  "mr": "📥"
+ },
+ "Server ki ek line": {
+  "en": "Read the server's",
+  "hi": "Server की एक line",
+  "mr": "Server ची एक ओळ"
+ },
+ "wapas padho.": {
+  "en": "one-line reply.",
+  "hi": "वापस पढ़ो।",
+  "mr": "परत वाचा."
+ },
+ "Har line ka kaam samjho, tab code yaad rehta hai 🧠": {
+  "en": "Understand each line and the code sticks 🧠",
+  "hi": "हर line का काम समझो, तब code याद रहता है 🧠",
+  "mr": "प्रत्येक ओळीचे काम समजा, मग code लक्षात राहतो 🧠"
+ },
+ "🤝 Pehli mulaqat": {
+  "en": "🤝 First meeting",
+  "hi": "🤝 पहली मुलाक़ात",
+  "mr": "🤝 पहिली भेट"
+ },
+ "🖥️": {
+  "en": "🖥️",
+  "hi": "🖥️",
+  "mr": "🖥️"
+ },
+ "Client": {
+  "en": "Client",
+  "hi": "Client",
+  "mr": "Client"
+ },
+ "🛠️": {
+  "en": "🛠️",
+  "hi": "🛠️",
+  "mr": "🛠️"
+ },
+ "Server": {
+  "en": "Server",
+  "hi": "Server",
+  "mr": "Server"
+ },
+ "✉️": {
+  "en": "✉️",
+  "hi": "✉️",
+  "mr": "✉️"
+ },
+ "Client: 'Namaste, main ye protocol version jaanta hu'": {
+  "en": "Client: 'Hi, I know this protocol version'",
+  "hi": "Client: 'नमस्ते, मैं ये protocol version जानता हूँ'",
+  "mr": "Client: 'नमस्कार, मला हा protocol version माहीत आहे'"
+ },
+ "Server: 'Main ye ye de sakta hu' (capabilities)": {
+  "en": "Server: 'Here is what I can offer' (capabilities)",
+  "hi": "Server: 'मैं ये सब दे सकता हूँ' (capabilities)",
+  "mr": "Server: 'मी हे सर्व देऊ शकतो' (capabilities)"
+ },
+ "Client: 'Theek hai, ab kaam ki baat' (notification)": {
+  "en": "Client: 'Great, let's get to work' (notification)",
+  "hi": "Client: 'ठीक है, अब काम की बात' (notification)",
+  "mr": "Client: 'ठीक आहे, आता कामाचं बोलू' (notification)"
+ },
+ "Client: 'Tumhare paas kaun se tools hain?'": {
+  "en": "Client: 'Which tools do you have?'",
+  "hi": "Client: 'तुम्हारे पास कौन से tools हैं?'",
+  "mr": "Client: 'तुमच्याकडे कोणते tools आहेत?'"
+ },
+ "Client: 'add tool chalao a=2, b=3'": {
+  "en": "Client: 'Run the add tool, a=2, b=3'",
+  "hi": "Client: 'add tool चलाओ a=2, b=3'",
+  "mr": "Client: 'add tool चालव a=2, b=3'"
+ },
+ "👋": {
+  "en": "👋",
+  "hi": "👋",
+  "mr": "👋"
+ },
+ "initialize: 'Hello, main ye ye jaanta hu'": {
+  "en": "initialize: 'Hello, here is what I know'",
+  "hi": "initialize: 'Hello, मैं ये सब जानता हूँ'",
+  "mr": "initialize: 'Hello, मला हे सर्व माहीत आहे'"
+ },
+ "initialized: ab kaam ki baat!": {
+  "en": "initialized: now to business!",
+  "hi": "initialized: अब काम की बात!",
+  "mr": "initialized: आता कामाचं बोलू!"
+ }
+}

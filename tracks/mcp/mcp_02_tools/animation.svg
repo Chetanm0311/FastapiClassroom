@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" width="800" height="300" font-family="Arial, sans-serif">
 <rect width="800" height="300" rx="16" fill="#f3f0ff"/>
-<text x="400" y="34" font-size="20" text-anchor="middle" fill="#1e3a8a" font-weight="bold">🛠️ Tool ka safar</text>
+<text x="400" y="34" font-size="20" text-anchor="middle" fill="#1e3a8a" font-weight="bold">🛠 A tool's journey</text>
 <line x1="80.0" y1="140" x2="720.0" y2="140" stroke="#9ec5ee" stroke-width="6" stroke-dasharray="12 10"/>
 <rect x="24.0" y="94" width="112" height="92" rx="14" fill="#e5e7eb" stroke="#1e40af" stroke-width="3"><animate attributeName="fill" dur="15s" repeatCount="indefinite" calcMode="discrete" values="#e5e7eb;#bfdbfe" keyTimes="0;0.02"/></rect>
 <text x="80.0" y="136" font-size="34" text-anchor="middle">📝</text>
@@ -10,7 +10,7 @@
 <text x="240.0" y="168" font-size="13" text-anchor="middle" fill="#1e3a8a" font-weight="bold">inputSchema</text>
 <rect x="344.0" y="94" width="112" height="92" rx="14" fill="#e5e7eb" stroke="#1e40af" stroke-width="3"><animate attributeName="fill" dur="15s" repeatCount="indefinite" calcMode="discrete" values="#e5e7eb;#bfdbfe" keyTimes="0;0.4"/></rect>
 <text x="400.0" y="136" font-size="34" text-anchor="middle">🤖</text>
-<text x="400.0" y="168" font-size="13" text-anchor="middle" fill="#1e3a8a" font-weight="bold">Model chunta hai</text>
+<text x="400.0" y="168" font-size="13" text-anchor="middle" fill="#1e3a8a" font-weight="bold">Model picks</text>
 <rect x="504.0" y="94" width="112" height="92" rx="14" fill="#e5e7eb" stroke="#1e40af" stroke-width="3"><animate attributeName="fill" dur="15s" repeatCount="indefinite" calcMode="discrete" values="#e5e7eb;#bfdbfe" keyTimes="0;0.6"/></rect>
 <text x="560.0" y="136" font-size="34" text-anchor="middle">▶️</text>
 <text x="560.0" y="168" font-size="13" text-anchor="middle" fill="#1e3a8a" font-weight="bold">tools/call</text>
@@ -18,9 +18,9 @@
 <text x="720.0" y="136" font-size="34" text-anchor="middle">📤</text>
 <text x="720.0" y="168" font-size="13" text-anchor="middle" fill="#1e3a8a" font-weight="bold">result / isError</text>
 <text y="82" font-size="30" text-anchor="middle">🔧<animate attributeName="x" dur="15s" repeatCount="indefinite" values="80.0;240.0;400.0;560.0;720.0;720.0" keyTimes="0.0;0.2;0.4;0.6;0.8;1"/></text>
-<text x="400" y="250" font-size="17" text-anchor="middle" fill="#1e3a8a" opacity="0">Python function likho, docstring mein batao kya karta hai<animate attributeName="opacity" dur="15s" repeatCount="indefinite" calcMode="discrete" values="1;0;0;0;0" keyTimes="0.0;0.2;0.4;0.6;0.8"/></text>
-<text x="400" y="250" font-size="17" text-anchor="middle" fill="#1e3a8a" opacity="0">Type hints se JSON schema apne aap banta hai<animate attributeName="opacity" dur="15s" repeatCount="indefinite" calcMode="discrete" values="0;1;0;0;0" keyTimes="0.0;0.2;0.4;0.6;0.8"/></text>
-<text x="400" y="250" font-size="17" text-anchor="middle" fill="#1e3a8a" opacity="0">Model docstring padhkar sahi tool chunta hai<animate attributeName="opacity" dur="15s" repeatCount="indefinite" calcMode="discrete" values="0;0;1;0;0" keyTimes="0.0;0.2;0.4;0.6;0.8"/></text>
-<text x="400" y="250" font-size="17" text-anchor="middle" fill="#1e3a8a" opacity="0">Client tools/call bhejta hai<animate attributeName="opacity" dur="15s" repeatCount="indefinite" calcMode="discrete" values="0;0;0;1;0" keyTimes="0.0;0.2;0.4;0.6;0.8"/></text>
-<text x="400" y="250" font-size="17" text-anchor="middle" fill="#1e3a8a" opacity="0">Success par result, galti par isError: true<animate attributeName="opacity" dur="15s" repeatCount="indefinite" calcMode="discrete" values="0;0;0;0;1" keyTimes="0.0;0.2;0.4;0.6;0.8"/></text>
+<text x="400" y="250" font-size="17" text-anchor="middle" fill="#1e3a8a" opacity="0">Write a Python function, describe it in the docstring<animate attributeName="opacity" dur="15s" repeatCount="indefinite" calcMode="discrete" values="1;0;0;0;0" keyTimes="0.0;0.2;0.4;0.6;0.8"/></text>
+<text x="400" y="250" font-size="17" text-anchor="middle" fill="#1e3a8a" opacity="0">Type hints generate the JSON schema automatically<animate attributeName="opacity" dur="15s" repeatCount="indefinite" calcMode="discrete" values="0;1;0;0;0" keyTimes="0.0;0.2;0.4;0.6;0.8"/></text>
+<text x="400" y="250" font-size="17" text-anchor="middle" fill="#1e3a8a" opacity="0">Model reads the docstring, picks the right tool<animate attributeName="opacity" dur="15s" repeatCount="indefinite" calcMode="discrete" values="0;0;1;0;0" keyTimes="0.0;0.2;0.4;0.6;0.8"/></text>
+<text x="400" y="250" font-size="17" text-anchor="middle" fill="#1e3a8a" opacity="0">The client sends tools/call<animate attributeName="opacity" dur="15s" repeatCount="indefinite" calcMode="discrete" values="0;0;0;1;0" keyTimes="0.0;0.2;0.4;0.6;0.8"/></text>
+<text x="400" y="250" font-size="17" text-anchor="middle" fill="#1e3a8a" opacity="0">Success: result. Failure: isError: true<animate attributeName="opacity" dur="15s" repeatCount="indefinite" calcMode="discrete" values="0;0;0;0;1" keyTimes="0.0;0.2;0.4;0.6;0.8"/></text>
 </svg>

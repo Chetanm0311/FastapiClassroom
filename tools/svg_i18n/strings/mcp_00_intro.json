@@ -1,0 +1,242 @@
+{
+ "🔌 MCP: AI ke liye USB-C": {
+  "en": "🔌 MCP: USB-C for AI",
+  "hi": "🔌 MCP: AI के लिए USB-C",
+  "mr": "🔌 MCP: AI साठी USB-C"
+ },
+ "🧑": {
+  "en": "🧑",
+  "hi": "🧑",
+  "mr": "🧑"
+ },
+ "User": {
+  "en": "User",
+  "hi": "User",
+  "mr": "User"
+ },
+ "🖥️": {
+  "en": "🖥️",
+  "hi": "🖥️",
+  "mr": "🖥️"
+ },
+ "Host (Kiro)": {
+  "en": "Host (Kiro)",
+  "hi": "Host (Kiro)",
+  "mr": "Host (Kiro)"
+ },
+ "🔌": {
+  "en": "🔌",
+  "hi": "🔌",
+  "mr": "🔌"
+ },
+ "MCP Client": {
+  "en": "MCP Client",
+  "hi": "MCP Client",
+  "mr": "MCP Client"
+ },
+ "🛠️": {
+  "en": "🛠️",
+  "hi": "🛠️",
+  "mr": "🛠️"
+ },
+ "MCP Server": {
+  "en": "MCP Server",
+  "hi": "MCP Server",
+  "mr": "MCP Server"
+ },
+ "🗄️": {
+  "en": "🗄️",
+  "hi": "🗄️",
+  "mr": "🗄️"
+ },
+ "Asli data / API": {
+  "en": "Real data / API",
+  "hi": "असली डेटा / API",
+  "mr": "खरा डेटा / API"
+ },
+ "🛠️ Pehla MCP server: line by line": {
+  "en": "🛠 First MCP server: line by line",
+  "hi": "🛠 पहला MCP server: लाइन दर लाइन",
+  "mr": "🛠 पहिला MCP server: ओळी ओळीने"
+ },
+ "mcp = MCPServer(\"shop\")": {
+  "en": "mcp = MCPServer(\"shop\")",
+  "hi": "mcp = MCPServer(\"shop\")",
+  "mr": "mcp = MCPServer(\"shop\")"
+ },
+ "@mcp.tool()": {
+  "en": "@mcp.tool()",
+  "hi": "@mcp.tool()",
+  "mr": "@mcp.tool()"
+ },
+ "def add(a: int, b: int) -> int:": {
+  "en": "def add(a: int, b: int) -> int:",
+  "hi": "def add(a: int, b: int) -> int:",
+  "mr": "def add(a: int, b: int) -> int:"
+ },
+ "    \"\"\"Do numbers ka jod.\"\"\"": {
+  "en": "    \"\"\"Sum of two numbers.\"\"\"",
+  "hi": "    \"\"\"Sum of two numbers.\"\"\"",
+  "mr": "    \"\"\"Sum of two numbers.\"\"\""
+ },
+ "    return a + b": {
+  "en": "    return a + b",
+  "hi": "    return a + b",
+  "mr": "    return a + b"
+ },
+ "mcp.run()": {
+  "en": "mcp.run()",
+  "hi": "mcp.run()",
+  "mr": "mcp.run()"
+ },
+ "🏪": {
+  "en": "🏪",
+  "hi": "🏪",
+  "mr": "🏪"
+ },
+ "Server ka naam": {
+  "en": "Name your",
+  "hi": "Server का नाम",
+  "mr": "Server चे नाव"
+ },
+ "rakho.": {
+  "en": "server.",
+  "hi": "रखो।",
+  "mr": "ठेवा."
+ },
+ "🔧": {
+  "en": "🔧",
+  "hi": "🔧",
+  "mr": "🔧"
+ },
+ "Decorator: ye function": {
+  "en": "Decorator: this function",
+  "hi": "Decorator: यह function",
+  "mr": "Decorator: हे function"
+ },
+ "AI ke liye tool hai.": {
+  "en": "is a tool for AI.",
+  "hi": "AI के लिए tool है।",
+  "mr": "AI साठी tool आहे."
+ },
+ "🧬": {
+  "en": "🧬",
+  "hi": "🧬",
+  "mr": "🧬"
+ },
+ "Type hints se": {
+  "en": "Type hints give",
+  "hi": "Type hints से",
+  "mr": "Type hints वरून"
+ },
+ "input schema banta hai.": {
+  "en": "the input schema.",
+  "hi": "input schema बनता है।",
+  "mr": "input schema बनतो."
+ },
+ "📖": {
+  "en": "📖",
+  "hi": "📖",
+  "mr": "📖"
+ },
+ "Docstring = model ke": {
+  "en": "Docstring = model's",
+  "hi": "Docstring = model का",
+  "mr": "Docstring = model साठी"
+ },
+ "liye description.": {
+  "en": "description.",
+  "hi": "description।",
+  "mr": "description."
+ },
+ "▶️": {
+  "en": "▶️",
+  "hi": "▶️",
+  "mr": "▶️"
+ },
+ "run(): stdio par": {
+  "en": "run(): ready to talk",
+  "hi": "run(): stdio पर",
+  "mr": "run(): stdio वर"
+ },
+ "baat karne ko ready.": {
+  "en": "over stdio.",
+  "hi": "बात करने को तैयार।",
+  "mr": "बोलायला तयार."
+ },
+ "Har line ka kaam samjho, tab code yaad rehta hai 🧠": {
+  "en": "Understand each line and the code sticks 🧠",
+  "hi": "हर line का काम समझो, तब code याद रहता है 🧠",
+  "mr": "प्रत्येक ओळीचे काम समजा, मग code लक्षात राहतो 🧠"
+ },
+ "🔌 AI ka USB-C": {
+  "en": "🔌 USB-C for AI",
+  "hi": "🔌 AI का USB-C",
+  "mr": "🔌 AI चा USB-C"
+ },
+ "💻": {
+  "en": "💻",
+  "hi": "💻",
+  "mr": "💻"
+ },
+ "AI app": {
+  "en": "AI app",
+  "hi": "AI app",
+  "mr": "AI app"
+ },
+ "🧰": {
+  "en": "🧰",
+  "hi": "🧰",
+  "mr": "🧰"
+ },
+ "Tools & Data": {
+  "en": "Tools & Data",
+  "hi": "Tools & Data",
+  "mr": "Tools & Data"
+ },
+ "User AI app mein sawaal poochta hai": {
+  "en": "User asks a question in the AI app",
+  "hi": "User AI app में सवाल पूछता है",
+  "mr": "User AI app मध्ये प्रश्न विचारतो"
+ },
+ "Host app (Kiro, Claude Desktop) model chalata hai": {
+  "en": "The host app (Kiro, Claude Desktop) runs the model",
+  "hi": "Host app (Kiro, Claude Desktop) model चलाता है",
+  "mr": "Host app (Kiro, Claude Desktop) model चालवतो"
+ },
+ "Har server ke liye ek MCP client andar rehta hai": {
+  "en": "Inside, one MCP client per server",
+  "hi": "हर server के लिए एक MCP client अंदर रहता है",
+  "mr": "प्रत्येक server साठी एक MCP client आत असतो"
+ },
+ "Server tools, resources, prompts offer karta hai": {
+  "en": "The server offers tools, resources, prompts",
+  "hi": "Server tools, resources, prompts देता है",
+  "mr": "Server tools, resources, prompts देतो"
+ },
+ "Server asli database / API se kaam karwata hai": {
+  "en": "The server uses the real database / API",
+  "hi": "Server असली database / API से काम करवाता है",
+  "mr": "Server खरा database / API वापरून काम करतो"
+ },
+ "Pehle: har tool ka alag connector (N × M jhanjhat)": {
+  "en": "Before: a separate connector per tool (N × M mess)",
+  "hi": "पहले: हर tool का अलग connector (N × M झंझट)",
+  "mr": "आधी: प्रत्येक tool साठी वेगळा connector (N × M कटकट)"
+ },
+ "Ab: ek standard port: MCP": {
+  "en": "Now: one standard port: MCP",
+  "hi": "अब: एक standard port: MCP",
+  "mr": "आता: एकच standard port: MCP"
+ },
+ "😎": {
+  "en": "😎",
+  "hi": "😎",
+  "mr": "😎"
+ },
+ "Ek server banao, har AI app mein chalao": {
+  "en": "Build one server, run it in every AI app",
+  "hi": "एक server बनाओ, हर AI app में चलाओ",
+  "mr": "एक server बनवा, प्रत्येक AI app मध्ये चालवा"
+ }
+}

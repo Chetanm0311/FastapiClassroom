@@ -137,7 +137,7 @@ def module_dir(mid: str) -> Path:
     for track in TRACKS.values():
         if track["pattern"].match(mid) and (track["root"] / mid).is_dir():
             return track["root"] / mid
-    raise HTTPException(404, "Module nahi mila")
+    raise HTTPException(404, "Module not found")
 
 
 def port_in_use(port: int) -> bool:
@@ -216,7 +216,7 @@ async def public_mode_guard(request: Request, call_next):
     """In public mode every endpoint that runs code is a POST, so allow only read requests."""
     if PUBLIC_MODE and (request.method not in PUBLIC_SAFE_METHODS or request.url.path in PUBLIC_BLOCKED_GET):
         return JSONResponse(
-            {"detail": f"Online version mein code nahi chalta. Apne laptop par Classroom chalao: {REPO_URL}"},
+            {"detail": f"Code cannot be run in the online version. Run Classroom on your own laptop: {REPO_URL}"},
             status_code=403,
         )
     return await call_next(request)
@@ -280,7 +280,8 @@ def lesson(mid: str, lang: str = "en"):
         raise HTTPException(404, "README not found")
     md = markdown.Markdown(extensions=["fenced_code", "tables", "nl2br"])
     body = md.convert(fix_markdown(readme.read_text(encoding="utf-8")))
-    body = re.sub(r'src="(?!https?://|/)([^"]+)"', lambda m: f'src="/files/{mid}/{m.group(1)}"', body)
+    suffix = f"?lang={lang}" if lang in LANGS else ""
+    body = re.sub(r'src="(?!https?://|/)([^"]+)"', lambda m: f'src="/files/{mid}/{m.group(1)}{suffix}"', body)
     return {"html": body}
 
 
@@ -295,13 +296,13 @@ def run_demo(mid: str):
     """Run the module's own demo.py (our code, not student code) and return what it prints."""
     d = module_dir(mid)
     if not (d / "demo.py").exists():
-        raise HTTPException(400, "Is module mein demo nahi hai")
+        raise HTTPException(400, "This module has no demo")
     started = time.time()
     try:
         r = subprocess.run([sys.executable, "demo.py"], cwd=d, capture_output=True, text=True, timeout=40,
                            env={**os.environ, "PYTHONUNBUFFERED": "1", "PYTHONIOENCODING": "utf-8"})
     except subprocess.TimeoutExpired:
-        return {"output": "⏱️ Demo 40 second mein khatam nahi hua.", "exit_code": -1, "seconds": 40}
+        return {"output": "⏱️ Demo did not finish within 40 seconds.", "exit_code": -1, "seconds": 40}
     output = r.stdout
     if r.returncode != 0 and r.stderr.strip():
         output += "\n--- error ---\n" + r.stderr[-1500:]
@@ -309,11 +310,15 @@ def run_demo(mid: str):
 
 
 @app.get("/files/{mid}/{name}")
-def files(mid: str, name: str):
+def files(mid: str, name: str, lang: str = "en"):
     d = module_dir(mid).resolve()
     p = (d / name).resolve()
+    if lang in LANGS and lang != "en":
+        localized = (d / f"{p.stem}.{lang}{p.suffix}").resolve()   # e.g. animation.hi.svg
+        if localized.parent == d and localized.is_file():
+            p = localized
     if p.parent != d or p.suffix.lower() not in IMAGE_EXT or not p.is_file():
-        raise HTTPException(404, "File nahi mili")
+        raise HTTPException(404, "File not found")
     return FileResponse(p)
 
 
@@ -326,7 +331,7 @@ def status():
 def run(mid: str):
     d = module_dir(mid)
     if not (d / "main.py").exists():
-        raise HTTPException(400, "Is module mein chalane layak app nahi hai")
+        raise HTTPException(400, "This module has no runnable app")
     stop_proc()
     port = next((p for p in PORT_RANGE if not port_in_use(p)), None)
     if port is None:
@@ -349,7 +354,7 @@ def run(mid: str):
             pass
     tail = LOG_FILE.read_text(errors="replace")[-1500:]
     stop_proc()
-    raise HTTPException(500, f"Server start nahi hua:\n{tail}")
+    raise HTTPException(500, f"Server failed to start:\n{tail}")
 
 
 @app.post("/api/stop")
@@ -376,7 +381,7 @@ def proxy(req: ProxyIn):
     if not req.path.startswith("/") or req.path.startswith("//"):
         raise HTTPException(400, "Path '/' se shuru hona chahiye")
     if not is_running():
-        raise HTTPException(502, "Server chal nahi raha. Pehle '▶ Start server' dabao.")
+        raise HTTPException(502, "The server is not running. Press '▶ Start server' first.")
     headers = {k: v for k, v in req.headers.items() if k.lower() not in {"host", "content-length"}}
     if req.body and not any(k.lower() == "content-type" for k in headers):
         headers["Content-Type"] = "application/json"
@@ -385,7 +390,7 @@ def proxy(req: ProxyIn):
         r = httpx.request(req.method, f"http://127.0.0.1:{state['port']}{req.path}",
                           headers=headers, content=req.body, timeout=10)
     except httpx.HTTPError as exc:
-        raise HTTPException(502, f"Server tak pahunch nahi paye: {exc}")
+        raise HTTPException(502, f"Could not reach the server: {exc}")
     return {
         "status": r.status_code,
         "ms": round((time.perf_counter() - started) * 1000),
@@ -420,7 +425,7 @@ def _find(mid: str, eid: str) -> dict:
     for ex in (group or {}).get("exercises", []):
         if ex["id"] == eid:
             return ex
-    raise HTTPException(404, "Exercise nahi mila")
+    raise HTTPException(404, "Exercise not found")
 
 
 def run_func_exercise(group: dict, ex: dict, student_code: str) -> dict:
@@ -443,7 +448,7 @@ def exercises(mid: str):
     module_dir(mid)
     group = GROUPS.get(mid)
     if not group:
-        raise HTTPException(404, "Is module mein exercise nahi hai")
+        raise HTTPException(404, "This module has no exercises")
     items = [{k: ex[k] for k in ("id", "title", "story", "task", "hints", "starter", "try_default")}
              | {"test_count": len(ex["tests"])} for ex in group["exercises"]]
     return {"kind": group.get("kind", "http"), "exercises": items, "data": group.get("data")}
@@ -505,7 +510,7 @@ def exercise_try_func(body: TryFuncIn):
     """The Try box of function exercises: run Python lines one after another in one namespace."""
     group = GROUPS.get(body.module)
     if not group or group.get("kind") != "func":
-        raise HTTPException(404, "Is module mein function exercises nahi hain")
+        raise HTTPException(404, "This module has no function exercises")
     ran = run_func_code(body.code, None, group.get("files"), body.lines)
     return {"error": ran["error"], "lines": [{"line": ln, **entry} for ln, entry in zip(body.lines, ran["lines"])]}
 

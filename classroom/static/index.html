@@ -15,12 +15,12 @@
     <div class="brand">☕ Chai Café Classroom</div>
     <nav id="track-tabs"></nav>
     <div class="spacer"></div>
-    <select id="lang-select" title="Language" aria-label="Language"></select>
+    <select id="lang-select" title="Language" aria-label="Language" data-i18n-title="lang.title"></select>
     <span id="ollama-pill" class="pill off" style="display:none">🦙 …</span>
-    <span id="srv-pill" class="pill off">server band</span>
+    <span id="srv-pill" class="pill off" data-i18n="server.stopped">server stopped</span>
     <div class="fs">
-      <button id="fs-minus" title="Chhota text">A−</button>
-      <button id="fs-plus" title="Bada text">A+</button>
+      <button id="fs-minus" title="Smaller text" data-i18n-title="font.smaller">A−</button>
+      <button id="fs-plus" title="Larger text" data-i18n-title="font.larger">A+</button>
     </div>
   </header>
   <div id="public-banner" style="display:none"></div>
@@ -29,12 +29,12 @@
     <nav id="sidebar"></nav>
     <main>
       <div id="tabs">
-        <button data-tab="lesson">📖 Lesson</button>
-        <button data-tab="code">💻 Code</button>
-        <button data-tab="play">🧪 Playground</button>
-        <button data-tab="exercise" style="display:none">✍️ Exercise</button>
+        <button data-tab="lesson" data-i18n="tab.lesson">📖 Lesson</button>
+        <button data-tab="code" data-i18n="tab.code">💻 Code</button>
+        <button data-tab="play" data-i18n="tab.playground">🧪 Playground</button>
+        <button data-tab="exercise" style="display:none" data-i18n="tab.exercise">✍️ Exercise</button>
         <div class="spacer"></div>
-        <span class="hint">← → se module badlo</span>
+        <span class="hint" data-i18n="tab.hint">← → to switch module</span>
       </div>
       <section id="lesson" class="panel"></section>
       <section id="code" class="panel"></section>
@@ -48,7 +48,7 @@
     <div class="foot-grid">
       <div class="foot-brand">
         <div class="foot-logo">☕ Chai Café Classroom</div>
-        <p>FastAPI, RAG aur MCP ke free, hands-on lessons. English, हिन्दी aur मराठी mein.</p>
+        <p data-i18n="footer.tagline">Free, hands-on lessons on FastAPI, RAG and MCP. In English, हिन्दी and मराठी.</p>
         <div class="foot-social">
           <a href="https://www.instagram.com/divyastras.ai/" target="_blank" rel="noopener" aria-label="Instagram: divyastras.ai" title="Instagram" class="ig">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.6" cy="6.4" r="1.2" fill="currentColor" stroke="none"/></svg>
@@ -59,28 +59,29 @@
         </div>
       </div>
       <div class="foot-col">
-        <h4>Courses</h4>
+        <h4 data-i18n="footer.courses">Courses</h4>
         <a href="#00_setup/lesson">FastAPI</a>
         <a href="#rag_00_intro/lesson">RAG</a>
         <a href="#mcp_00_intro/lesson">MCP</a>
       </div>
       <div class="foot-col">
-        <h4>Resources</h4>
-        <a href="https://github.com/Chetanm0311/FastapiClassroom" target="_blank" rel="noopener">Source code</a>
-        <a href="https://github.com/Chetanm0311/FastapiClassroom#readme" target="_blank" rel="noopener">Laptop par chalao</a>
+        <h4 data-i18n="footer.resources">Resources</h4>
+        <a href="https://github.com/Chetanm0311/FastapiClassroom" target="_blank" rel="noopener" data-i18n="footer.source">Source code</a>
+        <a href="https://github.com/Chetanm0311/FastapiClassroom#readme" target="_blank" rel="noopener" data-i18n="footer.run_local">Run on your laptop</a>
       </div>
       <div class="foot-col">
-        <h4>Connect</h4>
+        <h4 data-i18n="footer.connect">Connect</h4>
         <a href="https://divyastras.in" target="_blank" rel="noopener">divyastras.in</a>
         <a href="https://www.instagram.com/divyastras.ai/" target="_blank" rel="noopener">Instagram @divyastras.ai</a>
       </div>
     </div>
     <div class="foot-bottom">
-      <span>© <span id="year">2026</span> Divyastras. All rights reserved.</span>
-      <span>Powered by <a href="https://divyastras.in" target="_blank" rel="noopener">divyastras.in</a></span>
+      <span>© <span id="year">2026</span> Divyastras. <span data-i18n="footer.rights">All rights reserved.</span></span>
+      <span><span data-i18n="footer.powered">Powered by</span> <a href="https://divyastras.in" target="_blank" rel="noopener">divyastras.in</a></span>
     </div>
   </footer>
 
+  <script src="i18n.js"></script>
   <script src="labs.js"></script>
   <script src="app.js"></script>
 </body>

@@ -1,0 +1,227 @@
+{
+ "⚙️ Host server ko kaise chalata hai": {
+  "en": "⚙ How the host runs a server",
+  "hi": "⚙ Host server कैसे चलाता है",
+  "mr": "⚙ Host server कसा चालवतो"
+ },
+ "📄": {
+  "en": "📄",
+  "hi": "📄",
+  "mr": "📄"
+ },
+ "mcp.json": {
+  "en": "mcp.json",
+  "hi": "mcp.json",
+  "mr": "mcp.json"
+ },
+ "🚀": {
+  "en": "🚀",
+  "hi": "🚀",
+  "mr": "🚀"
+ },
+ "Host launch karta": {
+  "en": "Host launches",
+  "hi": "Host चलाता है",
+  "mr": "Host सुरू करतो"
+ },
+ "🔌": {
+  "en": "🔌",
+  "hi": "🔌",
+  "mr": "🔌"
+ },
+ "stdio pipe": {
+  "en": "stdio pipe",
+  "hi": "stdio pipe",
+  "mr": "stdio pipe"
+ },
+ "🤝": {
+  "en": "🤝",
+  "hi": "🤝",
+  "mr": "🤝"
+ },
+ "Handshake": {
+  "en": "Handshake",
+  "hi": "Handshake",
+  "mr": "Handshake"
+ },
+ "🟢": {
+  "en": "🟢",
+  "hi": "🟢",
+  "mr": "🟢"
+ },
+ "Tools dikhte hain": {
+  "en": "Tools appear",
+  "hi": "Tools दिखते हैं",
+  "mr": "Tools दिसतात"
+ },
+ "📄 mcp.json: line by line": {
+  "en": "📄 mcp.json: line by line",
+  "hi": "📄 mcp.json: लाइन दर लाइन",
+  "mr": "📄 mcp.json: ओळी ओळीने"
+ },
+ "{": {
+  "en": "{",
+  "hi": "{",
+  "mr": "{"
+ },
+ "  \"mcpServers\": {": {
+  "en": "  \"mcpServers\": {",
+  "hi": "  \"mcpServers\": {",
+  "mr": "  \"mcpServers\": {"
+ },
+ "    \"desikart\": {": {
+  "en": "    \"desikart\": {",
+  "hi": "    \"desikart\": {",
+  "mr": "    \"desikart\": {"
+ },
+ "      \"command\": \"python\",": {
+  "en": "      \"command\": \"python\",",
+  "hi": "      \"command\": \"python\",",
+  "mr": "      \"command\": \"python\","
+ },
+ "      \"args\": [\"/abs/path/server.py\"]": {
+  "en": "      \"args\": [\"/abs/path/server.py\"]",
+  "hi": "      \"args\": [\"/abs/path/server.py\"]",
+  "mr": "      \"args\": [\"/abs/path/server.py\"]"
+ },
+ "    }": {
+  "en": "    }",
+  "hi": "    }",
+  "mr": "    }"
+ },
+ "  }": {
+  "en": "  }",
+  "hi": "  }",
+  "mr": "  }"
+ },
+ "}": {
+  "en": "}",
+  "hi": "}",
+  "mr": "}"
+ },
+ "🗂️": {
+  "en": "🗂️",
+  "hi": "🗂️",
+  "mr": "🗂️"
+ },
+ "Saare servers ka": {
+  "en": "All servers'",
+  "hi": "सारे servers का",
+  "mr": "सर्व servers चे"
+ },
+ "naam yahan.": {
+  "en": "names go here.",
+  "hi": "नाम यहाँ।",
+  "mr": "नावे इथे."
+ },
+ "🏷️": {
+  "en": "🏷️",
+  "hi": "🏷️",
+  "mr": "🏷️"
+ },
+ "Is server ka naam": {
+  "en": "Name of this server",
+  "hi": "इस server का नाम",
+  "mr": "या server चे नाव"
+ },
+ "(tum chunte ho).": {
+  "en": "(you choose).",
+  "hi": "(आप चुनते हैं)।",
+  "mr": "(तुम्ही ठरवता)."
+ },
+ "🐍": {
+  "en": "🐍",
+  "hi": "🐍",
+  "mr": "🐍"
+ },
+ "Chalane ka command.": {
+  "en": "Command to run it.",
+  "hi": "चलाने का command।",
+  "mr": "चालवण्याची command."
+ },
+ "📍": {
+  "en": "📍",
+  "hi": "📍",
+  "mr": "📍"
+ },
+ "Poora (absolute)": {
+  "en": "Give the full",
+  "hi": "पूरा (absolute)",
+  "mr": "पूर्ण (absolute)"
+ },
+ "path do.": {
+  "en": "(absolute) path.",
+  "hi": "path दें।",
+  "mr": "path द्या."
+ },
+ "Har line ka kaam samjho, tab code yaad rehta hai 🧠": {
+  "en": "Understand each line, and the code sticks 🧠",
+  "hi": "हर line का काम समझो, code याद रहेगा 🧠",
+  "mr": "प्रत्येक line चे काम समजा, code लक्षात राहतो 🧠"
+ },
+ "⚙️ Config ki galtiyan": {
+  "en": "⚙ Config mistakes",
+  "hi": "⚙ Config की गलतियाँ",
+  "mr": "⚙ Config च्या चुका"
+ },
+ "🖥️": {
+  "en": "🖥️",
+  "hi": "🖥️",
+  "mr": "🖥️"
+ },
+ "Kiro / Claude": {
+  "en": "Kiro / Claude",
+  "hi": "Kiro / Claude",
+  "mr": "Kiro / Claude"
+ },
+ "🛠️": {
+  "en": "🛠️",
+  "hi": "🛠️",
+  "mr": "🛠️"
+ },
+ "Tumhara server": {
+  "en": "Your server",
+  "hi": "आपका server",
+  "mr": "तुमचा server"
+ },
+ "⚙️": {
+  "en": "⚙️",
+  "hi": "⚙️",
+  "mr": "⚙️"
+ },
+ "Config mein command aur args likhte hain": {
+  "en": "Write the command and args in the config",
+  "hi": "Config में command और args लिखते हैं",
+  "mr": "Config मध्ये command आणि args लिहितात"
+ },
+ "Host tumhara server subprocess ki tarah chalata hai": {
+  "en": "The host runs your server as a subprocess",
+  "hi": "Host तुम्हारा server subprocess की तरह चलाता है",
+  "mr": "Host तुमचा server subprocess म्हणून चालवतो"
+ },
+ "stdin/stdout par JSON-RPC ki baat-cheet": {
+  "en": "JSON-RPC conversation over stdin/stdout",
+  "hi": "stdin/stdout पर JSON-RPC की बातचीत",
+  "mr": "stdin/stdout वर JSON-RPC संवाद"
+ },
+ "initialize + initialized ho gaya": {
+  "en": "initialize + initialized done",
+  "hi": "initialize + initialized हो गया",
+  "mr": "initialize + initialized झालं"
+ },
+ "Tools list mein dikhe = connection pakka": {
+  "en": "Tools show up in the list = connection works",
+  "hi": "Tools list में दिखे = connection पक्का",
+  "mr": "Tools list मध्ये दिसले = connection पक्कं"
+ },
+ "mcp.json mein command + args likhte hain": {
+  "en": "Write command + args in mcp.json",
+  "hi": "mcp.json में command + args लिखते हैं",
+  "mr": "mcp.json मध्ये command + args लिहितात"
+ },
+ "Hamesha ABSOLUTE path: host apne folder se chalata hai": {
+  "en": "Always an ABSOLUTE path: host runs from its own folder",
+  "hi": "हमेशा ABSOLUTE path: host अपने folder से चलाता है",
+  "mr": "नेहमी ABSOLUTE path: host स्वतःच्या folder मधून चालवतो"
+ }
+}

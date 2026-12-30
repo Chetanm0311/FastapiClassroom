@@ -9,37 +9,37 @@
 <rect x="26" y="177" width="528" height="26" rx="5" fill="#f9e2af" opacity="0"><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;0.35;0.35;0;0" keyTimes="0;0.75;0.755;0.995;1.0;1"/></rect>
 <rect x="26" y="205" width="528" height="26" rx="5" fill="#f9e2af" opacity="0"><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;0.35;0.35;0;0" keyTimes="0;0.75;0.755;0.995;1.0;1"/></rect>
 <g font-family="Menlo, Consolas, monospace" font-size="14" fill="#cdd6f4">
-<text x="38" y="85">@app.post(&quot;/ask&quot;)</text>
+<text x="38" y="85">@app.post("/ask")</text>
 <text x="38" y="113">def ask(body: Ask):</text>
 <text x="38" y="141">    chunks = retrieve(body.question)</text>
 <text x="38" y="169">    prompt = build_prompt(body.question, chunks)</text>
-<text x="38" y="197">    return {&quot;answer&quot;: fake_llm(prompt),</text>
-<text x="38" y="225">            &quot;sources&quot;: [c[&quot;id&quot;] for c in chunks]}</text>
+<text x="38" y="197">    return {"answer": fake_llm(prompt),</text>
+<text x="38" y="225">            "sources": [c["id"] for c in chunks]}</text>
 </g>
 <g font-size="16" fill="#a6e3a1">
 <g opacity="0">
 <text x="590" y="110" font-size="32">📥</text>
-<text x="590" y="150">POST /ask: body mein</text>
-<text x="590" y="174">sawaal aata hai.</text>
+<text x="590" y="150">POST /ask: the question</text>
+<text x="590" y="174">comes in the body.</text>
 <animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.0;0.005;0.245;0.25;1"/>
 </g>
 <g opacity="0">
 <text x="590" y="110" font-size="32">🔎</text>
-<text x="590" y="150">Retrieve: milte-julte</text>
+<text x="590" y="150">Retrieve similar</text>
 <text x="590" y="174">chunks.</text>
 <animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.25;0.255;0.495;0.5;1"/>
 </g>
 <g opacity="0">
 <text x="590" y="110" font-size="32">🧾</text>
-<text x="590" y="150">Prompt banao.</text>
+<text x="590" y="150">Make prompt.</text>
 <animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.5;0.505;0.745;0.75;1"/>
 </g>
 <g opacity="0">
 <text x="590" y="110" font-size="32">✅</text>
-<text x="590" y="150">Jawab + sources</text>
-<text x="590" y="174">wapas bhejo.</text>
+<text x="590" y="150">Send back answer</text>
+<text x="590" y="174">+ sources.</text>
 <animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.75;0.755;0.995;1.0;1"/>
 </g>
 </g>
-<text x="430" y="306" font-size="13" text-anchor="middle" fill="#9399b2">Har line ka kaam samjho, tab code yaad rehta hai 🧠</text>
+<text x="430" y="306" font-size="13" text-anchor="middle" fill="#9399b2">Understand each line's job and the code sticks 🧠</text>
 </svg>

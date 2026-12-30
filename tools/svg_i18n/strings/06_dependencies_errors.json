@@ -1,0 +1,212 @@
+{
+ "🚪 Depends = pehle gate, phir kitchen": {
+  "en": "🚪 Depends = gate first, then kitchen",
+  "hi": "🚪 Depends = पहले gate, फिर kitchen",
+  "mr": "🚪 Depends = आधी gate, मग kitchen"
+ },
+ "🧑": {
+  "en": "🧑",
+  "hi": "🧑",
+  "mr": "🧑"
+ },
+ "📏": {
+  "en": "📏",
+  "hi": "📏",
+  "mr": "📏"
+ },
+ "pagination": {
+  "en": "pagination",
+  "hi": "pagination",
+  "mr": "pagination"
+ },
+ "🧑‍💼": {
+  "en": "🧑‍💼",
+  "hi": "🧑‍💼",
+  "mr": "🧑‍💼"
+ },
+ "require_staff (Manager)": {
+  "en": "require_staff (Manager)",
+  "hi": "require_staff (Manager)",
+  "mr": "require_staff (Manager)"
+ },
+ "🍳": {
+  "en": "🍳",
+  "hi": "🍳",
+  "mr": "🍳"
+ },
+ "endpoint": {
+  "en": "endpoint",
+  "hi": "endpoint",
+  "mr": "endpoint"
+ },
+ "Gate ek baar likho, har endpoint par lagao. Code dobara nahi likhna! 😎": {
+  "en": "Write the gate once, use it on every endpoint. No rewrites! 😎",
+  "hi": "Gate एक बार लिखो, हर endpoint पर लगाओ। कोड दोबारा नहीं! 😎",
+  "mr": "Gate एकदा लिहा, प्रत्येक endpoint ला लावा. कोड पुन्हा नको! 😎"
+ },
+ "🚪 Dependency: line by line": {
+  "en": "🚪 Dependency: line by line",
+  "hi": "🚪 Dependency: लाइन दर लाइन",
+  "mr": "🚪 Dependency: ओळ by ओळ"
+ },
+ "def require_staff(": {
+  "en": "def require_staff(",
+  "hi": "def require_staff(",
+  "mr": "def require_staff("
+ },
+ "        x_staff_key: str | None = Header(default=None)):": {
+  "en": "        x_staff_key: str | None = Header(default=None)):",
+  "hi": "        x_staff_key: str | None = Header(default=None)):",
+  "mr": "        x_staff_key: str | None = Header(default=None)):"
+ },
+ "    if x_staff_key != \"chai123\":": {
+  "en": "    if x_staff_key != \"chai123\":",
+  "hi": "    if x_staff_key != \"chai123\":",
+  "mr": "    if x_staff_key != \"chai123\":"
+ },
+ "        raise HTTPException(401, \"Staff only!\")": {
+  "en": "        raise HTTPException(401, \"Staff only!\")",
+  "hi": "        raise HTTPException(401, \"Staff only!\")",
+  "mr": "        raise HTTPException(401, \"Staff only!\")"
+ },
+ "@app.delete(\"/drinks/{drink_id}\",": {
+  "en": "@app.delete(\"/drinks/{drink_id}\",",
+  "hi": "@app.delete(\"/drinks/{drink_id}\",",
+  "mr": "@app.delete(\"/drinks/{drink_id}\","
+ },
+ "            dependencies=[Depends(require_staff)])": {
+  "en": "            dependencies=[Depends(require_staff)])",
+  "hi": "            dependencies=[Depends(require_staff)])",
+  "mr": "            dependencies=[Depends(require_staff)])"
+ },
+ "def delete_drink(drink_id: int):": {
+  "en": "def delete_drink(drink_id: int):",
+  "hi": "def delete_drink(drink_id: int):",
+  "mr": "def delete_drink(drink_id: int):"
+ },
+ "    del DRINKS[drink_id]": {
+  "en": "    del DRINKS[drink_id]",
+  "hi": "    del DRINKS[drink_id]",
+  "mr": "    del DRINKS[drink_id]"
+ },
+ "📋": {
+  "en": "📋",
+  "hi": "📋",
+  "mr": "📋"
+ },
+ "Manager ki checklist:": {
+  "en": "Manager's checklist:",
+  "hi": "Manager की checklist:",
+  "mr": "Manager ची checklist:"
+ },
+ "header mein key chahiye.": {
+  "en": "key needed in header.",
+  "hi": "header में key चाहिए।",
+  "mr": "header मध्ये key हवी."
+ },
+ "🚫": {
+  "en": "🚫",
+  "hi": "🚫",
+  "mr": "🚫"
+ },
+ "Key galat? seedha": {
+  "en": "Wrong key? Straight",
+  "hi": "Key गलत? सीधा",
+  "mr": "Key चुकीची? थेट"
+ },
+ "401 Staff only!": {
+  "en": "401 Staff only!",
+  "hi": "401 Staff only!",
+  "mr": "401 Staff only!"
+ },
+ "🚪": {
+  "en": "🚪",
+  "hi": "🚪",
+  "mr": "🚪"
+ },
+ "Endpoint ke bahar gate": {
+  "en": "Gate placed outside",
+  "hi": "Endpoint के बाहर gate",
+  "mr": "Endpoint बाहेर gate"
+ },
+ "lagaya: Depends(...)": {
+  "en": "the endpoint: Depends(...)",
+  "hi": "लगाया: Depends(...)",
+  "mr": "लावले: Depends(...)"
+ },
+ "Gate paar kiya, tabhi": {
+  "en": "Only after the gate",
+  "hi": "Gate पार किया, तभी",
+  "mr": "Gate पार केले, तरच"
+ },
+ "cook delete karega.": {
+  "en": "will cook delete.",
+  "hi": "cook delete करेगा।",
+  "mr": "cook delete करेल."
+ },
+ "Har line ka kaam samjho, tab code yaad rahega 🧠": {
+  "en": "Understand each line and the code sticks 🧠",
+  "hi": "हर लाइन का काम समझो, कोड याद रहेगा 🧠",
+  "mr": "प्रत्येक ओळीचे काम समजा, कोड लक्षात राहील 🧠"
+ },
+ "🧑‍💼 Grumpy Manager ka gate": {
+  "en": "🧑‍💼 Grumpy Manager's gate",
+  "hi": "🧑‍💼 Grumpy Manager का gate",
+  "mr": "🧑‍💼 Grumpy Manager चा gate"
+ },
+ "Staff?": {
+  "en": "Staff?",
+  "hi": "Staff?",
+  "mr": "Staff?"
+ },
+ "Kitchen": {
+  "en": "Kitchen",
+  "hi": "किचन",
+  "mr": "किचन"
+ },
+ "__title__": {
+  "en": "Module 06 · Dependencies & Errors",
+  "hi": "मॉड्यूल 06 · Dependencies & Errors",
+  "mr": "मॉड्यूल 06 · Dependencies & Errors"
+ },
+ "📄\n    ": {
+  "en": "📄",
+  "hi": "📄",
+  "mr": "📄"
+ },
+ "🔑 key: \"galat\" → ❌ 401 Staff only!\n    ": {
+  "en": "🔑 key: \"wrong\" → ❌ 401 Staff only!",
+  "hi": "🔑 key: \"wrong\" → ❌ 401 Staff only!",
+  "mr": "🔑 key: \"wrong\" → ❌ 401 Staff only!"
+ },
+ "🔑 key: \"chai123\" → ✅ 204 Deleted\n    ": {
+  "en": "🔑 key: \"chai123\" → ✅ 204 Deleted",
+  "hi": "🔑 key: \"chai123\" → ✅ 204 Deleted",
+  "mr": "🔑 key: \"chai123\" → ✅ 204 Deleted"
+ },
+ "🔑": {
+  "en": "🔑",
+  "hi": "🔑",
+  "mr": "🔑"
+ },
+ "DELETE bina key ke bheja": {
+  "en": "DELETE sent without a key",
+  "hi": "DELETE बिना key के भेजा",
+  "mr": "DELETE key शिवाय पाठवले"
+ },
+ "Manager: 401 Staff only!": {
+  "en": "Manager: 401 Staff only!",
+  "hi": "Manager: 401 Staff only!",
+  "mr": "Manager: 401 Staff only!"
+ },
+ "✅": {
+  "en": "✅",
+  "hi": "✅",
+  "mr": "✅"
+ },
+ "key = chai123 → 204 Deleted": {
+  "en": "key = chai123 → 204 Deleted",
+  "hi": "key = chai123 → 204 Deleted",
+  "mr": "key = chai123 → 204 Deleted"
+ }
+}

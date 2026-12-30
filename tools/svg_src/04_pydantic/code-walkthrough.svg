@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 364" width="860" height="364" font-family="Arial, sans-serif">
+<rect width="860" height="364" rx="16" fill="#1e1e2e"/>
+<text x="430" y="34" font-size="20" text-anchor="middle" fill="#f9e2af" font-weight="bold">💂 Pydantic model: line by line</text>
+<rect x="20" y="55" width="540" height="254" rx="10" fill="#11111b"/>
+<rect x="26" y="65" width="528" height="26" rx="5" fill="#f9e2af" opacity="0"><animate attributeName="opacity" dur="18s" repeatCount="indefinite" values="0;0;0.35;0.35;0;0" keyTimes="0;0.0;0.005;0.1617;0.1667;1"/></rect>
+<rect x="26" y="93" width="528" height="26" rx="5" fill="#f9e2af" opacity="0"><animate attributeName="opacity" dur="18s" repeatCount="indefinite" values="0;0;0.35;0.35;0;0" keyTimes="0;0.1667;0.1717;0.3283;0.3333;1"/></rect>
+<rect x="26" y="121" width="528" height="26" rx="5" fill="#f9e2af" opacity="0"><animate attributeName="opacity" dur="18s" repeatCount="indefinite" values="0;0;0.35;0.35;0;0" keyTimes="0;0.3333;0.3383;0.495;0.5;1"/></rect>
+<rect x="26" y="149" width="528" height="26" rx="5" fill="#f9e2af" opacity="0"><animate attributeName="opacity" dur="18s" repeatCount="indefinite" values="0;0;0.35;0.35;0;0" keyTimes="0;0.5;0.505;0.6617;0.6667;1"/></rect>
+<rect x="26" y="205" width="528" height="26" rx="5" fill="#f9e2af" opacity="0"><animate attributeName="opacity" dur="18s" repeatCount="indefinite" values="0;0;0.35;0.35;0;0" keyTimes="0;0.6667;0.6717;0.8283;0.8333;1"/></rect>
+<rect x="26" y="233" width="528" height="26" rx="5" fill="#f9e2af" opacity="0"><animate attributeName="opacity" dur="18s" repeatCount="indefinite" values="0;0;0.35;0.35;0;0" keyTimes="0;0.6667;0.6717;0.8283;0.8333;1"/></rect>
+<rect x="26" y="261" width="528" height="26" rx="5" fill="#f9e2af" opacity="0"><animate attributeName="opacity" dur="18s" repeatCount="indefinite" values="0;0;0.35;0.35;0;0" keyTimes="0;0.8333;0.8383;0.995;1.0;1"/></rect>
+<g font-family="Menlo, Consolas, monospace" font-size="14" fill="#cdd6f4">
+<text x="38" y="85">class DrinkIn(BaseModel):</text>
+<text x="38" y="113">    name: str = Field(min_length=2)</text>
+<text x="38" y="141">    price: float = Field(gt=0, le=500)</text>
+<text x="38" y="169">    size: Literal[&quot;S&quot;, &quot;M&quot;, &quot;L&quot;] = &quot;M&quot;</text>
+<text x="38" y="225">@app.post(&quot;/drinks&quot;)</text>
+<text x="38" y="253">def add_drink(drink: DrinkIn):</text>
+<text x="38" y="281">    return {&quot;added&quot;: drink}</text>
+</g>
+<g font-size="16" fill="#a6e3a1">
+<g opacity="0">
+<text x="590" y="110" font-size="32">💂</text>
+<text x="590" y="150">Guard ki rulebook</text>
+<text x="590" y="174">shuru.</text>
+<animate attributeName="opacity" dur="18s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.0;0.005;0.1617;0.1667;1"/>
+</g>
+<g opacity="0">
+<text x="590" y="110" font-size="32">🔤</text>
+<text x="590" y="150">Naam kam se kam 2</text>
+<text x="590" y="174">akshar ka ho.</text>
+<animate attributeName="opacity" dur="18s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.1667;0.1717;0.3283;0.3333;1"/>
+</g>
+<g opacity="0">
+<text x="590" y="110" font-size="32">💰</text>
+<text x="590" y="150">Price 0 se zyada,</text>
+<text x="590" y="174">500 se kam. Warna 422!</text>
+<animate attributeName="opacity" dur="18s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.3333;0.3383;0.495;0.5;1"/>
+</g>
+<g opacity="0">
+<text x="590" y="110" font-size="32">📏</text>
+<text x="590" y="150">Size sirf S, M ya L.</text>
+<text x="590" y="174">Default M.</text>
+<animate attributeName="opacity" dur="18s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.5;0.505;0.6617;0.6667;1"/>
+</g>
+<g opacity="0">
+<text x="590" y="110" font-size="32">🚪</text>
+<text x="590" y="150">Endpoint ne guard ko</text>
+<text x="590" y="174">form pakda diya:</text>
+<text x="590" y="198">drink: DrinkIn.</text>
+<animate attributeName="opacity" dur="18s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.6667;0.6717;0.8283;0.8333;1"/>
+</g>
+<g opacity="0">
+<text x="590" y="110" font-size="32">✅</text>
+<text x="590" y="150">Pass hua? Tabhi yahan</text>
+<text x="590" y="174">tak pahunchega.</text>
+<animate attributeName="opacity" dur="18s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.8333;0.8383;0.995;1.0;1"/>
+</g>
+</g>
+<text x="430" y="350" font-size="13" text-anchor="middle" fill="#9399b2">Har line ka kaam samjho, tab code yaad rahega 🧠</text>
+</svg>

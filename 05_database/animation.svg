@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 330" width="800" height="330" font-family="Arial, sans-serif">
   <rect width="800" height="330" rx="16" fill="#fff4ea"/>
-  <text x="400" y="34" font-size="20" text-anchor="middle" fill="#8a4311" font-weight="bold">🗄️ Data database mein kaise save hota hai</text>
+  <text x="400" y="34" font-size="20" text-anchor="middle" fill="#8a4311" font-weight="bold">🗄 How data is saved in the database</text>
 
   <line x1="70" y1="140" x2="560" y2="140" stroke="#e8c4a0" stroke-width="6" stroke-dasharray="12 10"/>
 
@@ -21,28 +21,21 @@
   </g>
   <rect x="586" y="160" width="178" height="26" rx="5" fill="#bbf7d0" opacity="0">
     <animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.5;0.52;1"/></rect>
-  <text x="592" y="178" font-size="13" font-family="monospace" fill="#14532d" font-weight="bold" opacity="0">3 | Lemon Soda | 30
-    <animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.5;0.52;1"/></text>
+  <text x="592" y="178" font-size="13" font-family="monospace" fill="#14532d" font-weight="bold" opacity="0">3 | Lemon Soda | 30<animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.5;0.52;1"/></text>
 
   <!-- envelope -->
-  <text y="130" font-size="28" text-anchor="middle">✉️
-    <animate attributeName="x" dur="12s" repeatCount="indefinite" values="70;230;400;600;600" keyTimes="0;0.15;0.3;0.5;1"/>
+  <text y="130" font-size="28" text-anchor="middle">✉️<animate attributeName="x" dur="12s" repeatCount="indefinite" values="70;230;400;600;600" keyTimes="0;0.15;0.3;0.5;1"/>
     <animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="1;1;0;0" keyTimes="0;0.5;0.52;1"/>
   </text>
 
   <!-- restart -->
-  <text x="675" y="255" font-size="16" text-anchor="middle" fill="#b91c1c" font-weight="bold" opacity="0">🔄 Server restart!
-    <animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.7;0.72;0.97;0.99;1"/></text>
+  <text x="675" y="255" font-size="16" text-anchor="middle" fill="#b91c1c" font-weight="bold" opacity="0">🔄 Server restart!<animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.7;0.72;0.97;0.99;1"/></text>
 
   <!-- captions -->
   <g font-size="17" text-anchor="middle" fill="#5a3b1c">
-    <text x="300" y="285" opacity="0">1️⃣ POST aaya, Pydantic ne JSON check kiya
-      <animate attributeName="opacity" dur="12s" repeatCount="indefinite" calcMode="discrete" values="1;0;0;0" keyTimes="0;0.15;0.5;0.7"/></text>
-    <text x="300" y="285" opacity="0">2️⃣ Session ne data database tak pahunchaya
-      <animate attributeName="opacity" dur="12s" repeatCount="indefinite" calcMode="discrete" values="0;1;0;0" keyTimes="0;0.15;0.5;0.7"/></text>
-    <text x="300" y="285" opacity="0">3️⃣ db.commit() → nayi row save ✅
-      <animate attributeName="opacity" dur="12s" repeatCount="indefinite" calcMode="discrete" values="0;0;1;0" keyTimes="0;0.15;0.5;0.7"/></text>
-    <text x="300" y="285" opacity="0">4️⃣ Restart ke baad bhi data safe! 🎉 (list nahi, notebook hai)
-      <animate attributeName="opacity" dur="12s" repeatCount="indefinite" calcMode="discrete" values="0;0;0;1" keyTimes="0;0.15;0.5;0.7"/></text>
+    <text x="300" y="285" opacity="0">1️⃣ POST arrives, Pydantic checks the JSON<animate attributeName="opacity" dur="12s" repeatCount="indefinite" calcMode="discrete" values="1;0;0;0" keyTimes="0;0.15;0.5;0.7"/></text>
+    <text x="300" y="285" opacity="0">2️⃣ Session delivers the data to the database<animate attributeName="opacity" dur="12s" repeatCount="indefinite" calcMode="discrete" values="0;1;0;0" keyTimes="0;0.15;0.5;0.7"/></text>
+    <text x="300" y="285" opacity="0">3️⃣ db.commit() → new row saved ✅<animate attributeName="opacity" dur="12s" repeatCount="indefinite" calcMode="discrete" values="0;0;1;0" keyTimes="0;0.15;0.5;0.7"/></text>
+    <text x="300" y="285" opacity="0">4️⃣ Data survives a restart! 🎉 (a notebook, not a list)<animate attributeName="opacity" dur="12s" repeatCount="indefinite" calcMode="discrete" values="0;0;0;1" keyTimes="0;0.15;0.5;0.7"/></text>
   </g>
 </svg>

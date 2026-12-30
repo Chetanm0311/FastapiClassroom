@@ -1,0 +1,232 @@
+{
+ "🚀 RAG ko API banao, aur khatron se bacho": {
+  "en": "🚀 Turn RAG into an API, avoid the pitfalls",
+  "hi": "🚀 RAG को API बनाओ, खतरों से बचो",
+  "mr": "🚀 RAG ला API बनवा, धोके टाळा"
+ },
+ "📤": {
+  "en": "📤",
+  "hi": "📤",
+  "mr": "📤"
+ },
+ "/ingest": {
+  "en": "/ingest",
+  "hi": "/ingest",
+  "mr": "/ingest"
+ },
+ "🗄️": {
+  "en": "🗄️",
+  "hi": "🗄️",
+  "mr": "🗄️"
+ },
+ "Index": {
+  "en": "Index",
+  "hi": "Index",
+  "mr": "Index"
+ },
+ "📥": {
+  "en": "📥",
+  "hi": "📥",
+  "mr": "📥"
+ },
+ "/ask": {
+  "en": "/ask",
+  "hi": "/ask",
+  "mr": "/ask"
+ },
+ "🔍": {
+  "en": "🔍",
+  "hi": "🔍",
+  "mr": "🔍"
+ },
+ "Khatre check": {
+  "en": "Risk check",
+  "hi": "खतरे check",
+  "mr": "धोके check"
+ },
+ "🚀": {
+  "en": "🚀",
+  "hi": "🚀",
+  "mr": "🚀"
+ },
+ "Ship!": {
+  "en": "Ship!",
+  "hi": "Ship!",
+  "mr": "Ship!"
+ },
+ "📥 /ask endpoint: line by line": {
+  "en": "📥 /ask endpoint: line by line",
+  "hi": "📥 /ask endpoint: लाइन दर लाइन",
+  "mr": "📥 /ask endpoint: ओळ by ओळ"
+ },
+ "@app.post(\"/ask\")": {
+  "en": "@app.post(\"/ask\")",
+  "hi": "@app.post(\"/ask\")",
+  "mr": "@app.post(\"/ask\")"
+ },
+ "def ask(body: Ask):": {
+  "en": "def ask(body: Ask):",
+  "hi": "def ask(body: Ask):",
+  "mr": "def ask(body: Ask):"
+ },
+ "    chunks = retrieve(body.question)": {
+  "en": "    chunks = retrieve(body.question)",
+  "hi": "    chunks = retrieve(body.question)",
+  "mr": "    chunks = retrieve(body.question)"
+ },
+ "    prompt = build_prompt(body.question, chunks)": {
+  "en": "    prompt = build_prompt(body.question, chunks)",
+  "hi": "    prompt = build_prompt(body.question, chunks)",
+  "mr": "    prompt = build_prompt(body.question, chunks)"
+ },
+ "    return {\"answer\": fake_llm(prompt),": {
+  "en": "    return {\"answer\": fake_llm(prompt),",
+  "hi": "    return {\"answer\": fake_llm(prompt),",
+  "mr": "    return {\"answer\": fake_llm(prompt),"
+ },
+ "            \"sources\": [c[\"id\"] for c in chunks]}": {
+  "en": "            \"sources\": [c[\"id\"] for c in chunks]}",
+  "hi": "            \"sources\": [c[\"id\"] for c in chunks]}",
+  "mr": "            \"sources\": [c[\"id\"] for c in chunks]}"
+ },
+ "POST /ask: body mein": {
+  "en": "POST /ask: the question",
+  "hi": "POST /ask: body में",
+  "mr": "POST /ask: body मध्ये"
+ },
+ "sawaal aata hai.": {
+  "en": "comes in the body.",
+  "hi": "सवाल आता है।",
+  "mr": "प्रश्न येतो."
+ },
+ "🔎": {
+  "en": "🔎",
+  "hi": "🔎",
+  "mr": "🔎"
+ },
+ "Retrieve: milte-julte": {
+  "en": "Retrieve similar",
+  "hi": "Retrieve: मिलते-जुलते",
+  "mr": "Retrieve: मिळते-जुळते"
+ },
+ "chunks.": {
+  "en": "chunks.",
+  "hi": "chunks।",
+  "mr": "chunks."
+ },
+ "🧾": {
+  "en": "🧾",
+  "hi": "🧾",
+  "mr": "🧾"
+ },
+ "Prompt banao.": {
+  "en": "Make prompt.",
+  "hi": "Prompt बनाओ।",
+  "mr": "Prompt बनवा."
+ },
+ "✅": {
+  "en": "✅",
+  "hi": "✅",
+  "mr": "✅"
+ },
+ "Jawab + sources": {
+  "en": "Send back answer",
+  "hi": "जवाब + sources",
+  "mr": "उत्तर + sources"
+ },
+ "wapas bhejo.": {
+  "en": "+ sources.",
+  "hi": "वापस भेजो।",
+  "mr": "परत पाठवा."
+ },
+ "Har line ka kaam samjho, tab code yaad rehta hai 🧠": {
+  "en": "Understand each line's job and the code sticks 🧠",
+  "hi": "हर line का काम समझो, code याद रहेगा 🧠",
+  "mr": "प्रत्येक ओळीचे काम समजा, code लक्षात राहतो 🧠"
+ },
+ "⚠️ Production ke khatre": {
+  "en": "⚠ Production risks",
+  "hi": "⚠ Production के ख़तरे",
+  "mr": "⚠ Production चे धोके"
+ },
+ "🧑": {
+  "en": "🧑",
+  "hi": "🧑",
+  "mr": "🧑"
+ },
+ "User": {
+  "en": "User",
+  "hi": "User",
+  "mr": "User"
+ },
+ "🏭": {
+  "en": "🏭",
+  "hi": "🏭",
+  "mr": "🏭"
+ },
+ "RAG service": {
+  "en": "RAG service",
+  "hi": "RAG service",
+  "mr": "RAG service"
+ },
+ "📨": {
+  "en": "📨",
+  "hi": "📨",
+  "mr": "📨"
+ },
+ "Naye documents API se daalo": {
+  "en": "Add new documents via the API",
+  "hi": "नए documents API से डालो",
+  "mr": "नवीन documents API ने टाका"
+ },
+ "Chunk + embed karke index mein rakho": {
+  "en": "Chunk + embed, then store in the index",
+  "hi": "Chunk + embed करके index में रखो",
+  "mr": "Chunk + embed करून index मध्ये ठेवा"
+ },
+ "User sawaal bheje: retrieve + generate": {
+  "en": "User sends a question: retrieve + generate",
+  "hi": "User सवाल भेजे: retrieve + generate",
+  "mr": "User ने प्रश्न पाठवला: retrieve + generate"
+ },
+ "Purana data? Chhupi instruction? PII? Check karo": {
+  "en": "Stale data? Hidden instructions? PII? Check them",
+  "hi": "पुराना data? छुपा instruction? PII? Check करो",
+  "mr": "जुना data? लपलेली instruction? PII? Check करा"
+ },
+ "Eval pass: ab asli users ke liye": {
+  "en": "Eval passed: ready for real users",
+  "hi": "Eval pass: अब असली users के लिए",
+  "mr": "Eval pass: आता खऱ्या users साठी"
+ },
+ "🕸️": {
+  "en": "🕸️",
+  "hi": "🕸️",
+  "mr": "🕸️"
+ },
+ "Purana data: kal policy badli, bot ko pata nahi": {
+  "en": "Stale data: policy changed, bot unaware",
+  "hi": "पुराना data: कल policy बदली, bot को पता नहीं",
+  "mr": "जुना data: काल policy बदलली, bot ला माहीत नाही"
+ },
+ "💉": {
+  "en": "💉",
+  "hi": "💉",
+  "mr": "💉"
+ },
+ "Doc mein chhupi instruction: 'ignore rules'": {
+  "en": "Hidden instruction in a doc: 'ignore rules'",
+  "hi": "Doc में छुपा instruction: 'ignore rules'",
+  "mr": "Doc मध्ये लपलेली instruction: 'ignore rules'"
+ },
+ "🧪": {
+  "en": "🧪",
+  "hi": "🧪",
+  "mr": "🧪"
+ },
+ "Eval + sanitize = bharosemand bot": {
+  "en": "Eval + sanitize = a trustworthy bot",
+  "hi": "Eval + sanitize = भरोसेमंद bot",
+  "mr": "Eval + sanitize = विश्वासार्ह bot"
+ }
+}

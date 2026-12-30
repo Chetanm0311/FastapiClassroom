@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 260" width="800" height="260" font-family="Arial, sans-serif">
   <rect width="800" height="260" rx="16" fill="#f3f0ff"/>
-  <text x="400" y="34" font-size="20" text-anchor="middle" fill="#3b2a73" font-weight="bold">🍽️ HTTP methods = café ke kaam</text>
+  <text x="400" y="34" font-size="20" text-anchor="middle" fill="#3b2a73" font-weight="bold">🍽️ HTTP methods = café jobs</text>
 
   <!-- GET -->
   <g>
@@ -10,7 +10,7 @@
     </rect>
     <text x="110" y="100" font-size="26" text-anchor="middle" font-weight="bold" fill="#13673a">GET</text>
     <text x="110" y="150" font-size="40" text-anchor="middle">📖</text>
-    <text x="110" y="190" font-size="15" text-anchor="middle" fill="#333">Menu dekho</text>
+    <text x="110" y="190" font-size="15" text-anchor="middle" fill="#333">View menu</text>
     <text x="110" y="209" font-size="12" text-anchor="middle" fill="#666">(Read)</text>
   </g>
 
@@ -22,7 +22,7 @@
     </rect>
     <text x="300" y="100" font-size="26" text-anchor="middle" font-weight="bold" fill="#1d4f80">POST</text>
     <text x="300" y="150" font-size="40" text-anchor="middle">📝</text>
-    <text x="300" y="190" font-size="15" text-anchor="middle" fill="#333">Naya order do</text>
+    <text x="300" y="190" font-size="15" text-anchor="middle" fill="#333">Place new order</text>
     <text x="300" y="209" font-size="12" text-anchor="middle" fill="#666">(Create)</text>
   </g>
 
@@ -34,7 +34,7 @@
     </rect>
     <text x="490" y="100" font-size="24" text-anchor="middle" font-weight="bold" fill="#8a6200">PUT / PATCH</text>
     <text x="490" y="150" font-size="40" text-anchor="middle">✏️</text>
-    <text x="490" y="190" font-size="15" text-anchor="middle" fill="#333">Order badlo</text>
+    <text x="490" y="190" font-size="15" text-anchor="middle" fill="#333">Change order</text>
     <text x="490" y="209" font-size="12" text-anchor="middle" fill="#666">(Update)</text>
   </g>
 
@@ -46,7 +46,7 @@
     </rect>
     <text x="680" y="100" font-size="26" text-anchor="middle" font-weight="bold" fill="#8f1d1d">DELETE</text>
     <text x="680" y="150" font-size="40" text-anchor="middle">🗑️</text>
-    <text x="680" y="190" font-size="15" text-anchor="middle" fill="#333">Order cancel</text>
+    <text x="680" y="190" font-size="15" text-anchor="middle" fill="#333">Cancel order</text>
     <text x="680" y="209" font-size="12" text-anchor="middle" fill="#666">(Delete)</text>
   </g>
 </svg>

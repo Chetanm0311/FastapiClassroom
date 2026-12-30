@@ -11,40 +11,40 @@
 <g font-family="Menlo, Consolas, monospace" font-size="14" fill="#cdd6f4">
 <text x="38" y="85">@mcp.tool()</text>
 <text x="38" y="113">def get_product(product_id: int) -&gt; dict:</text>
-<text x="38" y="141">    &quot;&quot;&quot;Product ki detail deta hai.&quot;&quot;&quot;</text>
+<text x="38" y="141">    """Returns product details."""</text>
 <text x="38" y="169">    if product_id not in CATALOG:</text>
-<text x="38" y="197">        raise ToolError(&quot;Product nahi mila&quot;)</text>
+<text x="38" y="197">        raise ToolError("Product not found")</text>
 <text x="38" y="225">    return CATALOG[product_id]</text>
 </g>
 <g font-size="16" fill="#a6e3a1">
 <g opacity="0">
 <text x="590" y="110" font-size="32">🔧</text>
-<text x="590" y="150">Ye function ab</text>
-<text x="590" y="174">ek MCP tool hai.</text>
+<text x="590" y="150">This function is now</text>
+<text x="590" y="174">an MCP tool.</text>
 <animate attributeName="opacity" dur="15s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.0;0.005;0.195;0.2;1"/>
 </g>
 <g opacity="0">
 <text x="590" y="110" font-size="32">🧬</text>
 <text x="590" y="150">product_id: int =</text>
-<text x="590" y="174">schema mein integer.</text>
+<text x="590" y="174">integer in schema.</text>
 <animate attributeName="opacity" dur="15s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.2;0.205;0.395;0.4;1"/>
 </g>
 <g opacity="0">
 <text x="590" y="110" font-size="32">📖</text>
-<text x="590" y="150">Model ye padhta hai.</text>
+<text x="590" y="150">The model reads this.</text>
 <animate attributeName="opacity" dur="15s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.4;0.405;0.595;0.6;1"/>
 </g>
 <g opacity="0">
 <text x="590" y="110" font-size="32">🧯</text>
-<text x="590" y="150">Nahi mila? ToolError:</text>
-<text x="590" y="174">model ko saaf wajah.</text>
+<text x="590" y="150">Not found? ToolError:</text>
+<text x="590" y="174">tells model why.</text>
 <animate attributeName="opacity" dur="15s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.6;0.605;0.795;0.8;1"/>
 </g>
 <g opacity="0">
 <text x="590" y="110" font-size="32">📤</text>
-<text x="590" y="150">Mila to dict wapas.</text>
+<text x="590" y="150">Found? Return dict.</text>
 <animate attributeName="opacity" dur="15s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.8;0.805;0.995;1.0;1"/>
 </g>
 </g>
-<text x="430" y="306" font-size="13" text-anchor="middle" fill="#9399b2">Har line ka kaam samjho, tab code yaad rehta hai 🧠</text>
+<text x="430" y="306" font-size="13" text-anchor="middle" fill="#9399b2">Understand each line and the code sticks 🧠</text>
 </svg>

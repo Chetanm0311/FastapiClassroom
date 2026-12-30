@@ -1,0 +1,262 @@
+{
+ "🧾 POST /orders: andar kya kya hota hai": {
+  "en": "🧾 POST /orders: what happens inside",
+  "hi": "🧾 POST /orders: अंदर क्या-क्या होता है",
+  "mr": "🧾 POST /orders: आत काय काय होते"
+ },
+ "📱": {
+  "en": "📱",
+  "hi": "📱",
+  "mr": "📱"
+ },
+ "💂": {
+  "en": "💂",
+  "hi": "💂",
+  "mr": "💂"
+ },
+ "🔎": {
+  "en": "🔎",
+  "hi": "🔎",
+  "mr": "🔎"
+ },
+ "💾": {
+  "en": "💾",
+  "hi": "💾",
+  "mr": "💾"
+ },
+ "🎉": {
+  "en": "🎉",
+  "hi": "🎉",
+  "mr": "🎉"
+ },
+ "POST /orders": {
+  "en": "POST /orders",
+  "hi": "POST /orders",
+  "mr": "POST /orders"
+ },
+ "Pydantic": {
+  "en": "Pydantic",
+  "hi": "Pydantic",
+  "mr": "Pydantic"
+ },
+ "Drink mili?": {
+  "en": "Drink found?",
+  "hi": "Drink मिली?",
+  "mr": "Drink मिळाली?"
+ },
+ "Order save": {
+  "en": "Order saved",
+  "hi": "Order save",
+  "mr": "Order save"
+ },
+ "201 Created": {
+  "en": "201 Created",
+  "hi": "201 Created",
+  "mr": "201 Created"
+ },
+ "drink_id=2, qty=3": {
+  "en": "drink_id=2, qty=3",
+  "hi": "drink_id=2, qty=3",
+  "mr": "drink_id=2, qty=3"
+ },
+ "qty 1 se 20? ✓": {
+  "en": "qty 1 to 20? ✓",
+  "hi": "qty 1 से 20? ✓",
+  "mr": "qty 1 ते 20? ✓"
+ },
+ "db.get(Drink, 2)": {
+  "en": "db.get(Drink, 2)",
+  "hi": "db.get(Drink, 2)",
+  "mr": "db.get(Drink, 2)"
+ },
+ "total = 60 × 3": {
+  "en": "total = 60 × 3",
+  "hi": "total = 60 × 3",
+  "mr": "total = 60 × 3"
+ },
+ "total: ₹180": {
+  "en": "total: ₹180",
+  "hi": "total: ₹180",
+  "mr": "total: ₹180"
+ },
+ "🧾 place_order: line by line": {
+  "en": "🧾 place_order: line by line",
+  "hi": "🧾 place_order: लाइन दर लाइन",
+  "mr": "🧾 place_order: ओळ by ओळ"
+ },
+ "@app.post(\"/orders\", status_code=201)": {
+  "en": "@app.post(\"/orders\", status_code=201)",
+  "hi": "@app.post(\"/orders\", status_code=201)",
+  "mr": "@app.post(\"/orders\", status_code=201)"
+ },
+ "def place_order(data: OrderCreate,": {
+  "en": "def place_order(data: OrderCreate,",
+  "hi": "def place_order(data: OrderCreate,",
+  "mr": "def place_order(data: OrderCreate,"
+ },
+ "                db: Session = Depends(get_db)):": {
+  "en": "                db: Session = Depends(get_db)):",
+  "hi": "                db: Session = Depends(get_db)):",
+  "mr": "                db: Session = Depends(get_db)):"
+ },
+ "    drink = db.get(Drink, data.drink_id)": {
+  "en": "    drink = db.get(Drink, data.drink_id)",
+  "hi": "    drink = db.get(Drink, data.drink_id)",
+  "mr": "    drink = db.get(Drink, data.drink_id)"
+ },
+ "    if drink is None:": {
+  "en": "    if drink is None:",
+  "hi": "    if drink is None:",
+  "mr": "    if drink is None:"
+ },
+ "        raise HTTPException(404, \"Drink nahi mili\")": {
+  "en": "        raise HTTPException(404, \"Drink not found\")",
+  "hi": "        raise HTTPException(404, \"Drink not found\")",
+  "mr": "        raise HTTPException(404, \"Drink not found\")"
+ },
+ "    order = Order(drink_id=drink.id, qty=data.qty,": {
+  "en": "    order = Order(drink_id=drink.id, qty=data.qty,",
+  "hi": "    order = Order(drink_id=drink.id, qty=data.qty,",
+  "mr": "    order = Order(drink_id=drink.id, qty=data.qty,"
+ },
+ "                  total=drink.price * data.qty)": {
+  "en": "                  total=drink.price * data.qty)",
+  "hi": "                  total=drink.price * data.qty)",
+  "mr": "                  total=drink.price * data.qty)"
+ },
+ "    db.add(order); db.commit()": {
+  "en": "    db.add(order); db.commit()",
+  "hi": "    db.add(order); db.commit()",
+  "mr": "    db.add(order); db.commit()"
+ },
+ "    return order": {
+  "en": "    return order",
+  "hi": "    return order",
+  "mr": "    return order"
+ },
+ "🪧": {
+  "en": "🪧",
+  "hi": "🪧",
+  "mr": "🪧"
+ },
+ "POST /orders board,": {
+  "en": "POST /orders board,",
+  "hi": "POST /orders board,",
+  "mr": "POST /orders board,"
+ },
+ "form + DB session.": {
+  "en": "form + DB session.",
+  "hi": "form + DB session।",
+  "mr": "form + DB session."
+ },
+ "Drink DB mein dhundo.": {
+  "en": "Find drink in DB.",
+  "hi": "Drink DB में ढूँढो।",
+  "mr": "Drink DB मध्ये शोधा."
+ },
+ "😅": {
+  "en": "😅",
+  "hi": "😅",
+  "mr": "😅"
+ },
+ "Nahi mili? 404,": {
+  "en": "Not found? 404,",
+  "hi": "नहीं मिली? 404,",
+  "mr": "नाही मिळाली? 404,"
+ },
+ "order mat banao.": {
+  "en": "don't create order.",
+  "hi": "order मत बनाओ।",
+  "mr": "order बनवू नका."
+ },
+ "🧮": {
+  "en": "🧮",
+  "hi": "🧮",
+  "mr": "🧮"
+ },
+ "Total = price × qty": {
+  "en": "Total = price × qty",
+  "hi": "Total = price × qty",
+  "mr": "Total = price × qty"
+ },
+ "(60 × 3 = 180).": {
+  "en": "(60 × 3 = 180).",
+  "hi": "(60 × 3 = 180)।",
+  "mr": "(60 × 3 = 180)."
+ },
+ "🧾": {
+  "en": "🧾",
+  "hi": "🧾",
+  "mr": "🧾"
+ },
+ "Save karo aur bill": {
+  "en": "Save it and return",
+  "hi": "Save करो और bill",
+  "mr": "Save करा आणि bill"
+ },
+ "wapas do.": {
+  "en": "the bill.",
+  "hi": "वापस दो।",
+  "mr": "परत द्या."
+ },
+ "Har line ka kaam samjho, tab code yaad rahega 🧠": {
+  "en": "Understand each line and the code sticks 🧠",
+  "hi": "हर लाइन का काम समझो, कोड याद रहेगा 🧠",
+  "mr": "प्रत्येक ओळीचे काम समजा, कोड लक्षात राहील 🧠"
+ },
+ "🎉 Grand opening: pehla order": {
+  "en": "🎉 Grand opening: first order",
+  "hi": "🎉 Grand opening: पहला order",
+  "mr": "🎉 Grand opening: पहिला order"
+ },
+ "Customer": {
+  "en": "Customer",
+  "hi": "Customer",
+  "mr": "Customer"
+ },
+ "☕": {
+  "en": "☕",
+  "hi": "☕",
+  "mr": "☕"
+ },
+ "Café API": {
+  "en": "Café API",
+  "hi": "Café API",
+  "mr": "Café API"
+ },
+ "__title__": {
+  "en": "Module 07 · Mini Project",
+  "hi": "मॉड्यूल 07 · Mini Project",
+  "mr": "मॉड्यूल 07 · Mini Project"
+ },
+ "✉️\n    ": {
+  "en": "✉️",
+  "hi": "✉️",
+  "mr": "✉️"
+ },
+ "🧾 Bill: Cold Coffee × 3 = ₹180 ☕\n    ": {
+  "en": "🧾 Bill: Cold Coffee × 3 = ₹180 ☕",
+  "hi": "🧾 Bill: Cold Coffee × 3 = ₹180 ☕",
+  "mr": "🧾 Bill: Cold Coffee × 3 = ₹180 ☕"
+ },
+ "🛵": {
+  "en": "🛵",
+  "hi": "🛵",
+  "mr": "🛵"
+ },
+ "POST /orders: Cold Coffee × 3": {
+  "en": "POST /orders: Cold Coffee × 3",
+  "hi": "POST /orders: Cold Coffee × 3",
+  "mr": "POST /orders: Cold Coffee × 3"
+ },
+ "60 × 3 = ₹180 (total hamne nikala)": {
+  "en": "60 × 3 = ₹180 (total worked out)",
+  "hi": "60 × 3 = ₹180 (total हमने निकाला)",
+  "mr": "60 × 3 = ₹180 (total आम्ही काढला)"
+ },
+ "201 Created: bill customer ko!": {
+  "en": "201 Created: bill to customer!",
+  "hi": "201 Created: bill customer को!",
+  "mr": "201 Created: bill customer ला!"
+ }
+}

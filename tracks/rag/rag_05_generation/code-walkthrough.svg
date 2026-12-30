@@ -7,35 +7,35 @@
 <rect x="26" y="121" width="528" height="26" rx="5" fill="#f9e2af" opacity="0"><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;0.35;0.35;0;0" keyTimes="0;0.5;0.505;0.745;0.75;1"/></rect>
 <rect x="26" y="149" width="528" height="26" rx="5" fill="#f9e2af" opacity="0"><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;0.35;0.35;0;0" keyTimes="0;0.75;0.755;0.995;1.0;1"/></rect>
 <g font-family="Menlo, Consolas, monospace" font-size="14" fill="#cdd6f4">
-<text x="38" y="85">lines = [f&quot;[{i}] {c}&quot; for i, c in enumerate(chunks, 1)]</text>
-<text x="38" y="113">prompt = &quot;Context:\n&quot; + &quot;\n&quot;.join(lines)</text>
-<text x="38" y="141">prompt += f&quot;\n\nQuestion: {question}\nAnswer:&quot;</text>
+<text x="38" y="85">lines = [f"[{i}] {c}" for i, c in enumerate(chunks, 1)]</text>
+<text x="38" y="113">prompt = "Context:\n" + "\n".join(lines)</text>
+<text x="38" y="141">prompt += f"\n\nQuestion: {question}\nAnswer:"</text>
 <text x="38" y="169">answer = fake_llm(prompt)</text>
 </g>
 <g font-size="16" fill="#a6e3a1">
 <g opacity="0">
 <text x="590" y="110" font-size="32">🔢</text>
-<text x="590" y="150">Har chunk ko number</text>
-<text x="590" y="174">do: [1], [2]...</text>
+<text x="590" y="150">Number each chunk:</text>
+<text x="590" y="174">[1], [2]...</text>
 <animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.0;0.005;0.245;0.25;1"/>
 </g>
 <g opacity="0">
 <text x="590" y="110" font-size="32">📦</text>
-<text x="590" y="150">Context ka block</text>
-<text x="590" y="174">banao.</text>
+<text x="590" y="150">Build the Context</text>
+<text x="590" y="174">block.</text>
 <animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.25;0.255;0.495;0.5;1"/>
 </g>
 <g opacity="0">
 <text x="590" y="110" font-size="32">❓</text>
-<text x="590" y="150">Neeche sawaal aur</text>
-<text x="590" y="174">&#x27;Answer:&#x27; lagao.</text>
+<text x="590" y="150">Add question and</text>
+<text x="590" y="174">'Answer:' below.</text>
 <animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.5;0.505;0.745;0.75;1"/>
 </g>
 <g opacity="0">
 <text x="590" y="110" font-size="32">🤖</text>
-<text x="590" y="150">LLM ko bhejo.</text>
+<text x="590" y="150">Send to LLM.</text>
 <animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.75;0.755;0.995;1.0;1"/>
 </g>
 </g>
-<text x="430" y="306" font-size="13" text-anchor="middle" fill="#9399b2">Har line ka kaam samjho, tab code yaad rehta hai 🧠</text>
+<text x="430" y="306" font-size="13" text-anchor="middle" fill="#9399b2">Understand each line's job and the code sticks 🧠</text>
 </svg>

@@ -1,0 +1,202 @@
+{
+ "💬 Prompts: ready-made templates": {
+  "en": "💬 Prompts: ready-made templates",
+  "hi": "💬 Prompts: बने-बनाए templates",
+  "mr": "💬 Prompts: तयार templates"
+ },
+ "📝": {
+  "en": "📝",
+  "hi": "📝",
+  "mr": "📝"
+ },
+ "Template": {
+  "en": "Template",
+  "hi": "Template",
+  "mr": "Template"
+ },
+ "📋": {
+  "en": "📋",
+  "hi": "📋",
+  "mr": "📋"
+ },
+ "prompts/list": {
+  "en": "prompts/list",
+  "hi": "prompts/list",
+  "mr": "prompts/list"
+ },
+ "👆": {
+  "en": "👆",
+  "hi": "👆",
+  "mr": "👆"
+ },
+ "User chunta hai": {
+  "en": "User picks",
+  "hi": "User चुनता है",
+  "mr": "User निवडतो"
+ },
+ "🧩": {
+  "en": "🧩",
+  "hi": "🧩",
+  "mr": "🧩"
+ },
+ "prompts/get": {
+  "en": "prompts/get",
+  "hi": "prompts/get",
+  "mr": "prompts/get"
+ },
+ "💬": {
+  "en": "💬",
+  "hi": "💬",
+  "mr": "💬"
+ },
+ "Model ko messages": {
+  "en": "Messages to model",
+  "hi": "Model को messages",
+  "mr": "Model ला messages"
+ },
+ "💬 Prompt banana: line by line": {
+  "en": "💬 Making a prompt: line by line",
+  "hi": "💬 Prompt बनाना: लाइन दर लाइन",
+  "mr": "💬 Prompt बनवणे: ओळी ओळीने"
+ },
+ "@mcp.prompt()": {
+  "en": "@mcp.prompt()",
+  "hi": "@mcp.prompt()",
+  "mr": "@mcp.prompt()"
+ },
+ "def order_summary(order_id: int) -> str:": {
+  "en": "def order_summary(order_id: int) -> str:",
+  "hi": "def order_summary(order_id: int) -> str:",
+  "mr": "def order_summary(order_id: int) -> str:"
+ },
+ "    \"\"\"Order ka summary likhwane ka prompt.\"\"\"": {
+  "en": "    \"\"\"Prompt to get an order summary.\"\"\"",
+  "hi": "    \"\"\"Prompt to get an order summary.\"\"\"",
+  "mr": "    \"\"\"Prompt to get an order summary.\"\"\""
+ },
+ "    return f\"Order {order_id} ka summary likho: items, total, status.\"": {
+  "en": "    return f\"Write a summary of order {order_id}: items, total, status.\"",
+  "hi": "    return f\"Write a summary of order {order_id}: items, total, status.\"",
+  "mr": "    return f\"Write a summary of order {order_id}: items, total, status.\""
+ },
+ "Ye function ab": {
+  "en": "This function is now",
+  "hi": "यह function अब",
+  "mr": "हे function आता"
+ },
+ "ek MCP prompt hai.": {
+  "en": "an MCP prompt.",
+  "hi": "एक MCP prompt है।",
+  "mr": "एक MCP prompt आहे."
+ },
+ "🧬": {
+  "en": "🧬",
+  "hi": "🧬",
+  "mr": "🧬"
+ },
+ "Arguments user se": {
+  "en": "User is asked",
+  "hi": "Arguments user से",
+  "mr": "Arguments user कडून"
+ },
+ "poochhe jayenge.": {
+  "en": "for the arguments.",
+  "hi": "पूछे जाएँगे।",
+  "mr": "विचारले जातील."
+ },
+ "📖": {
+  "en": "📖",
+  "hi": "📖",
+  "mr": "📖"
+ },
+ "Description menu": {
+  "en": "Description shows",
+  "hi": "Description menu",
+  "mr": "Description menu"
+ },
+ "mein dikhta hai.": {
+  "en": "in the menu.",
+  "hi": "में दिखता है।",
+  "mr": "मध्ये दिसते."
+ },
+ "Template bharkar": {
+  "en": "Filled template",
+  "hi": "Template भरकर",
+  "mr": "Template भरून"
+ },
+ "model ko jata hai.": {
+  "en": "goes to the model.",
+  "hi": "model को जाता है।",
+  "mr": "model ला जातो."
+ },
+ "Har line ka kaam samjho, tab code yaad rehta hai 🧠": {
+  "en": "Understand each line and the code sticks 🧠",
+  "hi": "हर line का काम समझो, तब code याद रहता है 🧠",
+  "mr": "प्रत्येक ओळीचे काम समजा, मग code लक्षात राहतो 🧠"
+ },
+ "💬 Ready-made sawaal": {
+  "en": "💬 Ready-made questions",
+  "hi": "💬 तैयार सवाल",
+  "mr": "💬 तयार प्रश्न"
+ },
+ "🧑": {
+  "en": "🧑",
+  "hi": "🧑",
+  "mr": "🧑"
+ },
+ "User": {
+  "en": "User",
+  "hi": "User",
+  "mr": "User"
+ },
+ "🤖": {
+  "en": "🤖",
+  "hi": "🤖",
+  "mr": "🤖"
+ },
+ "Model": {
+  "en": "Model",
+  "hi": "Model",
+  "mr": "Model"
+ },
+ "Server prompt template likhta hai (arguments ke saath)": {
+  "en": "The server defines a prompt template (with arguments)",
+  "hi": "Server prompt template लिखता है (arguments के साथ)",
+  "mr": "Server prompt template लिहितो (arguments सह)"
+ },
+ "Client poochta hai: kaun-kaun se prompts?": {
+  "en": "Client asks: which prompts exist?",
+  "hi": "Client पूछता है: कौन-कौन से prompts?",
+  "mr": "Client विचारतो: कोणते prompts?"
+ },
+ "User (ya UI) ek prompt chunta hai, jaise /order_summary": {
+  "en": "The user (or UI) picks a prompt, like /order_summary",
+  "hi": "User (या UI) एक prompt चुनता है, जैसे /order_summary",
+  "mr": "User (किंवा UI) एक prompt निवडतो, जसे /order_summary"
+ },
+ "Server arguments bharkar messages banata hai": {
+  "en": "The server fills in arguments and builds messages",
+  "hi": "Server arguments भरकर messages बनाता है",
+  "mr": "Server arguments भरून messages तयार करतो"
+ },
+ "Ye messages model ko jaate hain": {
+  "en": "These messages go to the model",
+  "hi": "ये messages model को जाते हैं",
+  "mr": "हे messages model कडे जातात"
+ },
+ "Server ek template deta hai: 'order summary banao'": {
+  "en": "The server provides a template: 'make an order summary'",
+  "hi": "Server एक template देता है: 'order summary बनाओ'",
+  "mr": "Server एक template देतो: 'order summary तयार करा'"
+ },
+ "User /command ki tarah chunta hai": {
+  "en": "The user picks it like a /command",
+  "hi": "User /command की तरह चुनता है",
+  "mr": "User /command सारखा निवडतो"
+ },
+ "Template bhar ke model ko jata hai": {
+  "en": "The filled template goes to the model",
+  "hi": "Template भरकर model को जाता है",
+  "mr": "Template भरून model कडे जातो"
+ }
+}

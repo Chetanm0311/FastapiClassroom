@@ -15,28 +15,28 @@
 <g font-size="16" fill="#a6e3a1">
 <g opacity="0">
 <text x="590" y="110" font-size="32">🎯</text>
-<text x="590" y="150">Ek sawaal ke ranked</text>
-<text x="590" y="174">results aur sahi id.</text>
+<text x="590" y="150">One question's ranked</text>
+<text x="590" y="174">results and right id.</text>
 <animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.0;0.005;0.245;0.25;1"/>
 </g>
 <g opacity="0">
 <text x="590" y="110" font-size="32">✅</text>
-<text x="590" y="150">Sahi doc top-k</text>
-<text x="590" y="174">mein hai? True/False.</text>
+<text x="590" y="150">Right doc in</text>
+<text x="590" y="174">top-k? True/False.</text>
 <animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.25;0.255;0.495;0.5;1"/>
 </g>
 <g opacity="0">
 <text x="590" y="110" font-size="32">🔁</text>
-<text x="590" y="150">Saare test sawaalon</text>
-<text x="590" y="174">par chalao.</text>
+<text x="590" y="150">Run on all test</text>
+<text x="590" y="174">questions.</text>
 <animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.5;0.505;0.745;0.75;1"/>
 </g>
 <g opacity="0">
 <text x="590" y="110" font-size="32">📊</text>
-<text x="590" y="150">True ka average</text>
+<text x="590" y="150">Average of True</text>
 <text x="590" y="174">= hit rate.</text>
 <animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.75;0.755;0.995;1.0;1"/>
 </g>
 </g>
-<text x="430" y="306" font-size="13" text-anchor="middle" fill="#9399b2">Har line ka kaam samjho, tab code yaad rehta hai 🧠</text>
+<text x="430" y="306" font-size="13" text-anchor="middle" fill="#9399b2">Understand each line's job and the code sticks 🧠</text>
 </svg>

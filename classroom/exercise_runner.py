@@ -49,7 +49,7 @@ def load_module():
     with contextlib.redirect_stdout(io.StringIO()):
         exec(compile(code, "main.py", "exec"), mod.__dict__)
     if not hasattr(mod, "app"):
-        raise RuntimeError("main.py mein `app = FastAPI()` nahi mila.")
+        raise RuntimeError("`app = FastAPI()` not found in main.py.")
     for name, value in (payload.get("inject") or {}).items():
         if hasattr(mod, name):
             setattr(mod, name, copy.deepcopy(value))

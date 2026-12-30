@@ -11,33 +11,33 @@
 <text x="38" y="85">def safe_join(base, user_path):</text>
 <text x="38" y="113">    target = (Path(base) / user_path).resolve()</text>
 <text x="38" y="141">    if not target.is_relative_to(Path(base).resolve()):</text>
-<text x="38" y="169">        raise ValueError(&quot;Bahar ka path mana hai&quot;)</text>
+<text x="38" y="169">        raise ValueError("Path outside base not allowed")</text>
 <text x="38" y="197">    return target</text>
 </g>
 <g font-size="16" fill="#a6e3a1">
 <g opacity="0">
 <text x="590" y="110" font-size="32">📂</text>
-<text x="590" y="150">base folder aur user</text>
-<text x="590" y="174">ka diya path.</text>
+<text x="590" y="150">base folder and the</text>
+<text x="590" y="174">user's path.</text>
 <animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.0;0.005;0.245;0.25;1"/>
 </g>
 <g opacity="0">
 <text x="590" y="110" font-size="32">🧭</text>
-<text x="590" y="150">Poora asli path nikalo</text>
-<text x="590" y="174">(.. ko suljha ke).</text>
+<text x="590" y="150">Get the full real path</text>
+<text x="590" y="174">(resolving ..).</text>
 <animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.25;0.255;0.495;0.5;1"/>
 </g>
 <g opacity="0">
 <text x="590" y="110" font-size="32">🚫</text>
-<text x="590" y="150">Base ke bahar gaya?</text>
-<text x="590" y="174">Rok do.</text>
+<text x="590" y="150">Outside base?</text>
+<text x="590" y="174">Block it.</text>
 <animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.5;0.505;0.745;0.75;1"/>
 </g>
 <g opacity="0">
 <text x="590" y="110" font-size="32">✅</text>
-<text x="590" y="150">Andar hai to do.</text>
+<text x="590" y="150">Inside? Return it.</text>
 <animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.75;0.755;0.995;1.0;1"/>
 </g>
 </g>
-<text x="430" y="306" font-size="13" text-anchor="middle" fill="#9399b2">Har line ka kaam samjho, tab code yaad rehta hai 🧠</text>
+<text x="430" y="306" font-size="13" text-anchor="middle" fill="#9399b2">Understand each line, and the code sticks 🧠</text>
 </svg>

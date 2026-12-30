@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" width="800" height="300" font-family="Arial, sans-serif">
+  <rect width="800" height="300" rx="16" fill="#effaf1"/>
+  <text x="400" y="34" font-size="20" text-anchor="middle" fill="#14532d" font-weight="bold">🧾 POST /orders: अंदर क्या-क्या होता है</text>
+
+  <line x1="80" y1="140" x2="720" y2="140" stroke="#b6e3c1" stroke-width="6" stroke-dasharray="12 10"/>
+
+  <circle cx="80" cy="140" r="22" fill="#e5e7eb" stroke="#14532d" stroke-width="3"><animate attributeName="fill" dur="12s" repeatCount="indefinite" calcMode="discrete" values="#e5e7eb;#4ade80" keyTimes="0;0.02"/></circle>
+  <circle cx="240" cy="140" r="22" fill="#e5e7eb" stroke="#14532d" stroke-width="3"><animate attributeName="fill" dur="12s" repeatCount="indefinite" calcMode="discrete" values="#e5e7eb;#4ade80" keyTimes="0;0.2"/></circle>
+  <circle cx="400" cy="140" r="22" fill="#e5e7eb" stroke="#14532d" stroke-width="3"><animate attributeName="fill" dur="12s" repeatCount="indefinite" calcMode="discrete" values="#e5e7eb;#4ade80" keyTimes="0;0.4"/></circle>
+  <circle cx="560" cy="140" r="22" fill="#e5e7eb" stroke="#14532d" stroke-width="3"><animate attributeName="fill" dur="12s" repeatCount="indefinite" calcMode="discrete" values="#e5e7eb;#4ade80" keyTimes="0;0.6"/></circle>
+  <circle cx="720" cy="140" r="22" fill="#e5e7eb" stroke="#14532d" stroke-width="3"><animate attributeName="fill" dur="12s" repeatCount="indefinite" calcMode="discrete" values="#e5e7eb;#4ade80" keyTimes="0;0.8"/></circle>
+
+  <g font-size="22" text-anchor="middle">
+    <text x="80" y="148">📱</text><text x="240" y="148">💂</text><text x="400" y="148">🔎</text><text x="560" y="148">💾</text><text x="720" y="148">🎉</text>
+  </g>
+  <g font-size="14" text-anchor="middle" fill="#14532d" font-weight="bold">
+    <text x="80" y="192">POST /orders</text>
+    <text x="240" y="192">Pydantic</text>
+    <text x="400" y="192">Drink मिली?</text>
+    <text x="560" y="192">Order save</text>
+    <text x="720" y="192">201 Created</text>
+  </g>
+  <g font-size="12" text-anchor="middle" fill="#555">
+    <text x="80" y="210">drink_id=2, qty=3</text>
+    <text x="240" y="210">qty 1 से 20? ✓</text>
+    <text x="400" y="210">db.get(Drink, 2)</text>
+    <text x="560" y="210">total = 60 × 3</text>
+    <text x="720" y="210">total: ₹180</text>
+  </g>
+
+  <text y="105" font-size="30" text-anchor="middle">✉️<animate attributeName="x" dur="12s" repeatCount="indefinite" values="80;240;400;560;720;720" keyTimes="0;0.2;0.4;0.6;0.8;1"/>
+  </text>
+
+  <text x="400" y="262" font-size="22" text-anchor="middle" fill="#15803d" font-weight="bold" opacity="0">🧾 Bill: Cold Coffee × 3 = ₹180 ☕<animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.8;0.83;1"/></text>
+</svg>

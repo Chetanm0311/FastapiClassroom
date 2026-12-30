@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 392" width="860" height="392" font-family="Arial, sans-serif">
+<rect width="860" height="392" rx="16" fill="#1e1e2e"/>
+<text x="430" y="34" font-size="20" text-anchor="middle" fill="#f9e2af" font-weight="bold">🚪 Dependency: line by line</text>
+<rect x="20" y="55" width="540" height="282" rx="10" fill="#11111b"/>
+<rect x="26" y="65" width="528" height="26" rx="5" fill="#f9e2af" opacity="0"><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;0.35;0.35;0;0" keyTimes="0;0.0;0.005;0.245;0.25;1"/></rect>
+<rect x="26" y="93" width="528" height="26" rx="5" fill="#f9e2af" opacity="0"><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;0.35;0.35;0;0" keyTimes="0;0.0;0.005;0.245;0.25;1"/></rect>
+<rect x="26" y="121" width="528" height="26" rx="5" fill="#f9e2af" opacity="0"><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;0.35;0.35;0;0" keyTimes="0;0.25;0.255;0.495;0.5;1"/></rect>
+<rect x="26" y="149" width="528" height="26" rx="5" fill="#f9e2af" opacity="0"><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;0.35;0.35;0;0" keyTimes="0;0.25;0.255;0.495;0.5;1"/></rect>
+<rect x="26" y="205" width="528" height="26" rx="5" fill="#f9e2af" opacity="0"><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;0.35;0.35;0;0" keyTimes="0;0.5;0.505;0.745;0.75;1"/></rect>
+<rect x="26" y="233" width="528" height="26" rx="5" fill="#f9e2af" opacity="0"><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;0.35;0.35;0;0" keyTimes="0;0.5;0.505;0.745;0.75;1"/></rect>
+<rect x="26" y="261" width="528" height="26" rx="5" fill="#f9e2af" opacity="0"><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;0.35;0.35;0;0" keyTimes="0;0.75;0.755;0.995;1.0;1"/></rect>
+<rect x="26" y="289" width="528" height="26" rx="5" fill="#f9e2af" opacity="0"><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;0.35;0.35;0;0" keyTimes="0;0.75;0.755;0.995;1.0;1"/></rect>
+<g font-family="Menlo, Consolas, monospace" font-size="14" fill="#cdd6f4">
+<text x="38" y="85">def require_staff(</text>
+<text x="38" y="113">        x_staff_key: str | None = Header(default=None)):</text>
+<text x="38" y="141">    if x_staff_key != &quot;chai123&quot;:</text>
+<text x="38" y="169">        raise HTTPException(401, &quot;Staff only!&quot;)</text>
+<text x="38" y="225">@app.delete(&quot;/drinks/{drink_id}&quot;,</text>
+<text x="38" y="253">            dependencies=[Depends(require_staff)])</text>
+<text x="38" y="281">def delete_drink(drink_id: int):</text>
+<text x="38" y="309">    del DRINKS[drink_id]</text>
+</g>
+<g font-size="16" fill="#a6e3a1">
+<g opacity="0">
+<text x="590" y="110" font-size="32">📋</text>
+<text x="590" y="150">Manager ki checklist:</text>
+<text x="590" y="174">header mein key chahiye.</text>
+<animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.0;0.005;0.245;0.25;1"/>
+</g>
+<g opacity="0">
+<text x="590" y="110" font-size="32">🚫</text>
+<text x="590" y="150">Key galat? seedha</text>
+<text x="590" y="174">401 Staff only!</text>
+<animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.25;0.255;0.495;0.5;1"/>
+</g>
+<g opacity="0">
+<text x="590" y="110" font-size="32">🚪</text>
+<text x="590" y="150">Endpoint ke bahar gate</text>
+<text x="590" y="174">lagaya: Depends(...)</text>
+<animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.5;0.505;0.745;0.75;1"/>
+</g>
+<g opacity="0">
+<text x="590" y="110" font-size="32">🍳</text>
+<text x="590" y="150">Gate paar kiya, tabhi</text>
+<text x="590" y="174">cook delete karega.</text>
+<animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.75;0.755;0.995;1.0;1"/>
+</g>
+</g>
+<text x="430" y="378" font-size="13" text-anchor="middle" fill="#9399b2">Har line ka kaam samjho, tab code yaad rahega 🧠</text>
+</svg>

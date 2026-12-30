@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 330" width="800" height="330" font-family="Arial, sans-serif">
+<rect width="800" height="330" rx="16" fill="#fff8e7"/>
+<text x="400" y="38" font-size="22" text-anchor="middle" fill="#333" font-weight="bold">🗣️ Pehla customer: CHAI!</text>
+<rect x="20" y="232" width="760" height="8" rx="4" fill="#00000022"/>
+<text x="80" y="215" font-size="60" text-anchor="middle">🧑</text>
+<text x="80" y="262" font-size="14" text-anchor="middle" fill="#444">Customer</text>
+<text x="720" y="215" font-size="60" text-anchor="middle">☕</text>
+<text x="720" y="262" font-size="14" text-anchor="middle" fill="#444">FastAPI</text>
+<text y="205" font-size="44" text-anchor="middle">💬<animate attributeName="x" dur="12s" repeatCount="indefinite" values="140;640;640;140;140" keyTimes="0;0.3333;0.6667;0.95;1"/></text>
+<text x="400" y="130" font-size="64" text-anchor="middle" opacity="0">🗣️<animate attributeName="opacity" dur="12s" repeatCount="indefinite" calcMode="discrete" values="1;0;0" keyTimes="0.0;0.3333;0.6667"/></text>
+<text x="400" y="305" font-size="18" text-anchor="middle" fill="#7a3e00" font-weight="bold" opacity="0">Customer ओरडला: GET /<animate attributeName="opacity" dur="12s" repeatCount="indefinite" calcMode="discrete" values="1;0;0" keyTimes="0.0;0.3333;0.6667"/></text>
+<text x="400" y="130" font-size="64" text-anchor="middle" opacity="0">👨‍🍳<animate attributeName="opacity" dur="12s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0.0;0.3333;0.6667"/></text>
+<text x="400" y="305" font-size="18" text-anchor="middle" fill="#1d4f80" font-weight="bold" opacity="0">read_root() function चालले<animate attributeName="opacity" dur="12s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0.0;0.3333;0.6667"/></text>
+<text x="400" y="130" font-size="64" text-anchor="middle" opacity="0">📜<animate attributeName="opacity" dur="12s" repeatCount="indefinite" calcMode="discrete" values="0;0;1" keyTimes="0.0;0.3333;0.6667"/></text>
+<text x="400" y="305" font-size="18" text-anchor="middle" fill="#15803d" font-weight="bold" opacity="0">उत्तर: {"message": "Welcome ☕"}<animate attributeName="opacity" dur="12s" repeatCount="indefinite" calcMode="discrete" values="0;0;1" keyTimes="0.0;0.3333;0.6667"/></text>
+</svg>

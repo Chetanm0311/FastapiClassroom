@@ -24,14 +24,14 @@ def run_student_code(code: str, tests: list[list[dict]], inject: dict | None = N
     for example the frontend in static/.
     """
     if len(code) > MAX_CODE or sum(len(v) for v in (files or {}).values()) > MAX_CODE * 3:
-        raise HTTPException(413, "Code bahut bada hai")
+        raise HTTPException(413, "Code is too large")
     payload = json.dumps({"code": code, "tests": tests, "inject": inject or {}, "files": files or {}})
     with tempfile.TemporaryDirectory() as tmp:
         try:
             proc = subprocess.run([sys.executable, str(RUNNER)], input=payload, cwd=tmp, env=GRADER_ENV,
                                   capture_output=True, text=True, timeout=RUN_TIMEOUT)
         except subprocess.TimeoutExpired:
-            return {"error": f"⏱️ Code {RUN_TIMEOUT} second mein khatam nahi hua. Kahin infinite loop to nahi hai?", "tests": []}
+            return {"error": f"⏱️ Code did not finish within {RUN_TIMEOUT} seconds. Is there an infinite loop?", "tests": []}
     line = next((ln for ln in reversed(proc.stdout.splitlines()) if ln.startswith("@@RESULT@@")), None)
     if line is None:
         return {"error": (proc.stderr or proc.stdout)[-1500:] or "Kuch gadbad hui", "tests": []}
@@ -159,7 +159,7 @@ def judge_test(test: dict, step_results: list[dict]) -> tuple[str, str]:
 def run_func_code(code: str, tests: list[dict] | None = None, files: dict | None = None, lines: list[str] | None = None) -> dict:
     """Run student functions: each test = {"setup", "expr", "ok_expr"}; or `lines` for the Try box (shared namespace)."""
     if len(code) > MAX_CODE:
-        raise HTTPException(413, "Code bahut bada hai")
+        raise HTTPException(413, "Code is too large")
     payload = json.dumps({"code": code, "files": files or {}, "lines": lines or [],
                           "tests": [{"setup": t.get("setup"), "expr": t["expr"], "ok_expr": t.get("ok_expr")} for t in (tests or [])]})
     with tempfile.TemporaryDirectory() as tmp:
@@ -167,7 +167,7 @@ def run_func_code(code: str, tests: list[dict] | None = None, files: dict | None
             proc = subprocess.run([sys.executable, str(FUNC_RUNNER)], input=payload, cwd=tmp, env=GRADER_ENV,
                                   capture_output=True, text=True, timeout=RUN_TIMEOUT)
         except subprocess.TimeoutExpired:
-            return {"error": f"⏱️ Code {RUN_TIMEOUT} second mein khatam nahi hua. Kahin infinite loop to nahi hai?", "tests": [], "lines": []}
+            return {"error": f"⏱️ Code did not finish within {RUN_TIMEOUT} seconds. Is there an infinite loop?", "tests": [], "lines": []}
     line = next((ln for ln in reversed(proc.stdout.splitlines()) if ln.startswith("@@RESULT@@")), None)
     if line is None:
         return {"error": (proc.stderr or proc.stdout)[-1500:] or "Kuch gadbad hui", "tests": [], "lines": []}

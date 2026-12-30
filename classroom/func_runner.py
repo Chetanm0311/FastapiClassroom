@@ -53,7 +53,7 @@ class Timeout(Exception):
 
 
 def _alarm(signum, frame):
-    raise Timeout("5 second mein khatam nahi hua. Infinite loop to nahi hai?")
+    raise Timeout("Did not finish within 5 seconds. Is there an infinite loop?")
 
 
 signal.signal(signal.SIGALRM, _alarm)

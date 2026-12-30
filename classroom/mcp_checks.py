@@ -223,7 +223,7 @@ class Inspector:
 
     def request(self, method: str, params: dict) -> dict:
         if not self.client:
-            raise McpError("Pehle 'Connect' dabao.")
+            raise McpError("Press 'Connect' first.")
         reply = self.client.request(method, params)
         return {"reply": reply, "trace": self._new_trace()}
 

@@ -1,0 +1,237 @@
+{
+ "🔍 URL ke hisse: Path vs Query": {
+  "en": "🔍 Parts of a URL: Path vs Query",
+  "hi": "🔍 URL के हिस्से: Path vs Query",
+  "mr": "🔍 URL चे भाग: Path vs Query"
+ },
+ "GET": {
+  "en": "GET",
+  "hi": "GET",
+  "mr": "GET"
+ },
+ "/drinks": {
+  "en": "/drinks",
+  "hi": "/drinks",
+  "mr": "/drinks"
+ },
+ "/2": {
+  "en": "/2",
+  "hi": "/2",
+  "mr": "/2"
+ },
+ "?cold=true&max_price=50": {
+  "en": "?cold=true&max_price=50",
+  "hi": "?cold=true&max_price=50",
+  "mr": "?cold=true&max_price=50"
+ },
+ "Yaad rakho: Path = KAUN, Query = KAISA 😄": {
+  "en": "Remember: Path = WHICH, Query = HOW 😄",
+  "hi": "याद रखो: Path = कौन, Query = कैसा 😄",
+  "mr": "लक्षात ठेवा: Path = कोणते, Query = कसे 😄"
+ },
+ "🧑‍🍳 GET ka code: line by line": {
+  "en": "🧑‍🍳 The GET code, line by line",
+  "hi": "🧑‍🍳 GET का कोड, लाइन दर लाइन",
+  "mr": "🧑‍🍳 GET चा कोड, ओळी ओळीने"
+ },
+ "from fastapi import FastAPI": {
+  "en": "from fastapi import FastAPI",
+  "hi": "from fastapi import FastAPI",
+  "mr": "from fastapi import FastAPI"
+ },
+ "app = FastAPI()": {
+  "en": "app = FastAPI()",
+  "hi": "app = FastAPI()",
+  "mr": "app = FastAPI()"
+ },
+ "@app.get(\"/drinks/{drink_id}\")": {
+  "en": "@app.get(\"/drinks/{drink_id}\")",
+  "hi": "@app.get(\"/drinks/{drink_id}\")",
+  "mr": "@app.get(\"/drinks/{drink_id}\")"
+ },
+ "def get_drink(drink_id: int):": {
+  "en": "def get_drink(drink_id: int):",
+  "hi": "def get_drink(drink_id: int):",
+  "mr": "def get_drink(drink_id: int):"
+ },
+ "    return {\"id\": drink_id}": {
+  "en": "    return {\"id\": drink_id}",
+  "hi": "    return {\"id\": drink_id}",
+  "mr": "    return {\"id\": drink_id}"
+ },
+ "🛒": {
+  "en": "🛒",
+  "hi": "🛒",
+  "mr": "🛒"
+ },
+ "FastAPI ko dukaan": {
+  "en": "Fetched FastAPI",
+  "hi": "FastAPI को दुकान",
+  "mr": "FastAPI दुकानातून"
+ },
+ "se mangwaya.": {
+  "en": "from the shop.",
+  "hi": "से मंगवाया।",
+  "mr": "मागवले."
+ },
+ "🏪": {
+  "en": "🏪",
+  "hi": "🏪",
+  "mr": "🏪"
+ },
+ "Café khola.": {
+  "en": "Opened the café.",
+  "hi": "Café खोला।",
+  "mr": "Café उघडला."
+ },
+ "app = poori dukaan.": {
+  "en": "app = the whole shop.",
+  "hi": "app = पूरी दुकान।",
+  "mr": "app = संपूर्ण दुकान."
+ },
+ "🪧": {
+  "en": "🪧",
+  "hi": "🪧",
+  "mr": "🪧"
+ },
+ "Board lagaya:": {
+  "en": "Put up a sign:",
+  "hi": "Board लगाया:",
+  "mr": "Board लावला:"
+ },
+ "\"GET /drinks/kuch\"": {
+  "en": "\"GET /drinks/any\"",
+  "hi": "\"GET /drinks/कुछ\"",
+  "mr": "\"GET /drinks/काही\""
+ },
+ "{drink_id} = khali jagah.": {
+  "en": "{drink_id} = a blank slot.",
+  "hi": "{drink_id} = खाली जगह।",
+  "mr": "{drink_id} = रिकामी जागा."
+ },
+ "👨‍🍳": {
+  "en": "👨‍🍳",
+  "hi": "👨‍🍳",
+  "mr": "👨‍🍳"
+ },
+ "Cook ko kaam diya.": {
+  "en": "Gave the cook a job.",
+  "hi": "Cook को काम दिया।",
+  "mr": "Cook ला काम दिले."
+ },
+ ": int = sirf number": {
+  "en": ": int = numbers only",
+  "hi": ": int = सिर्फ़ number",
+  "mr": ": int = फक्त number"
+ },
+ "chalega. \"banana\" ❌": {
+  "en": "allowed. \"banana\" ❌",
+  "hi": "चलेगा। \"banana\" ❌",
+  "mr": "चालेल. \"banana\" ❌"
+ },
+ "🍵": {
+  "en": "🍵",
+  "hi": "🍵",
+  "mr": "🍵"
+ },
+ "Thali mein dict": {
+  "en": "Dict on the plate;",
+  "hi": "Thali में dict",
+  "mr": "Thali मध्ये dict"
+ },
+ "parosa. FastAPI use": {
+  "en": "FastAPI turns it",
+  "hi": "परोसा। FastAPI उसे",
+  "mr": "वाढला. FastAPI त्याचा"
+ },
+ "khud JSON bana dega!": {
+  "en": "into JSON itself!",
+  "hi": "खुद JSON बना देगा!",
+  "mr": "स्वतः JSON करेल!"
+ },
+ "Sirf 5 line mein ek poora GET API 🎉": {
+  "en": "A full GET API in just 5 lines 🎉",
+  "hi": "सिर्फ़ 5 line में पूरा GET API 🎉",
+  "mr": "फक्त 5 line मध्ये पूर्ण GET API 🎉"
+ },
+ "🏛️ GET Museum: \"Dekho, par chhuo mat!\"": {
+  "en": "🏛 GET Museum: \"Look, don't touch!\"",
+  "hi": "🏛 GET Museum: \"देखो, छुओ मत!\"",
+  "mr": "🏛 GET Museum: \"पाहा, हात लावू नका!\""
+ },
+ "🖼️": {
+  "en": "🖼️",
+  "hi": "🖼️",
+  "mr": "🖼️"
+ },
+ "/drinks (data)": {
+  "en": "/drinks (data)",
+  "hi": "/drinks (data)",
+  "mr": "/drinks (data)"
+ },
+ "💂": {
+  "en": "💂",
+  "hi": "💂",
+  "mr": "💂"
+ },
+ "__title__": {
+  "en": "Module 02 · GET requests",
+  "hi": "मॉड्यूल 02 · GET requests",
+  "mr": "मॉड्यूल 02 · GET requests"
+ },
+ "/drinks\n    ": {
+  "en": "/drinks",
+  "hi": "/drinks",
+  "mr": "/drinks"
+ },
+ "📋 /drinks → \"menu ka kaunsa hissa?\" (resource)\n      ": {
+  "en": "📋 /drinks → \"which part of the menu?\" (resource)",
+  "hi": "📋 /drinks → \"menu का कौन सा हिस्सा?\" (resource)",
+  "mr": "📋 /drinks → \"menu चा कोणता भाग?\" (resource)"
+ },
+ "🎯 /2 = PATH param → ek khaas cheez (drink number 2)\n      ": {
+  "en": "🎯 /2 = PATH param → one specific item (drink #2)",
+  "hi": "🎯 /2 = PATH param → एक खास चीज़ (drink नंबर 2)",
+  "mr": "🎯 /2 = PATH param → एक विशिष्ट गोष्ट (drink क्रमांक 2)"
+ },
+ "🧹 ?cold=true... = QUERY param → filter lagao\n      ": {
+  "en": "🧹 ?cold=true... = QUERY param → add a filter",
+  "hi": "🧹 ?cold=true... = QUERY param → filter लगाओ",
+  "mr": "🧹 ?cold=true... = QUERY param → filter लावा"
+ },
+ "🧑\n    ": {
+  "en": "🧑",
+  "hi": "🧑",
+  "mr": "🧑"
+ },
+ "👀\n    ": {
+  "en": "👀",
+  "hi": "👀",
+  "mr": "👀"
+ },
+ "✋\n    ": {
+  "en": "✋",
+  "hi": "✋",
+  "mr": "✋"
+ },
+ "🚫\n    ": {
+  "en": "🚫",
+  "hi": "🚫",
+  "mr": "🚫"
+ },
+ "🚶 GET /drinks → visitor andar aaya\n      ": {
+  "en": "🚶 GET /drinks → visitor walks in",
+  "hi": "🚶 GET /drinks → visitor अंदर आया",
+  "mr": "🚶 GET /drinks → visitor आत आला"
+ },
+ "👀 200 OK! Dekh liya (JSON mila). Kuch badla nahi.\n      ": {
+  "en": "👀 200 OK! Looked (got JSON). Nothing changed.",
+  "hi": "👀 200 OK! देख लिया (JSON मिला)। कुछ बदला नहीं।",
+  "mr": "👀 200 OK! पाहिले (JSON मिळाले). काही बदलले नाही."
+ },
+ "✋ Chhuna/badalna? Wo POST/PUT/DELETE ka kaam hai!\n      ": {
+  "en": "✋ Touch or change? That's for POST/PUT/DELETE!",
+  "hi": "✋ छूना/बदलना? वो POST/PUT/DELETE का काम है!",
+  "mr": "✋ हात लावणे/बदलणे? ते POST/PUT/DELETE चे काम!"
+ }
+}

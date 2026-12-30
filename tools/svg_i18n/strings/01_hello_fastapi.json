@@ -1,0 +1,232 @@
+{
+ "☕ Ek request ka safar": {
+  "en": "☕ Journey of one request",
+  "hi": "☕ एक request का सफ़र",
+  "mr": "☕ एका request चा प्रवास"
+ },
+ "🧑‍💻": {
+  "en": "🧑‍💻",
+  "hi": "🧑‍💻",
+  "mr": "🧑‍💻"
+ },
+ "Client": {
+  "en": "Client",
+  "hi": "Client",
+  "mr": "Client"
+ },
+ "🧑‍🍳": {
+  "en": "🧑‍🍳",
+  "hi": "🧑‍🍳",
+  "mr": "🧑‍🍳"
+ },
+ "FastAPI (waiter)": {
+  "en": "FastAPI (waiter)",
+  "hi": "FastAPI (वेटर)",
+  "mr": "FastAPI (वेटर)"
+ },
+ "🗄️": {
+  "en": "🗄️",
+  "hi": "🗄️",
+  "mr": "🗄️"
+ },
+ "Database": {
+  "en": "Database",
+  "hi": "Database",
+  "mr": "Database"
+ },
+ "🧑‍🍳 Pehla endpoint: line by line": {
+  "en": "🧑‍🍳 Pehla endpoint: line by line",
+  "hi": "🧑‍🍳 Pehla endpoint: लाइन दर लाइन",
+  "mr": "🧑‍🍳 Pehla endpoint: ओळी ओळीने"
+ },
+ "from fastapi import FastAPI": {
+  "en": "from fastapi import FastAPI",
+  "hi": "from fastapi import FastAPI",
+  "mr": "from fastapi import FastAPI"
+ },
+ "app = FastAPI()": {
+  "en": "app = FastAPI()",
+  "hi": "app = FastAPI()",
+  "mr": "app = FastAPI()"
+ },
+ "@app.get(\"/\")": {
+  "en": "@app.get(\"/\")",
+  "hi": "@app.get(\"/\")",
+  "mr": "@app.get(\"/\")"
+ },
+ "def read_root():": {
+  "en": "def read_root():",
+  "hi": "def read_root():",
+  "mr": "def read_root():"
+ },
+ "    return {\"message\": \"Chai!\"}": {
+  "en": "    return {\"message\": \"Chai!\"}",
+  "hi": "    return {\"message\": \"Chai!\"}",
+  "mr": "    return {\"message\": \"Chai!\"}"
+ },
+ "🛒": {
+  "en": "🛒",
+  "hi": "🛒",
+  "mr": "🛒"
+ },
+ "FastAPI ko dukaan": {
+  "en": "Fetched FastAPI",
+  "hi": "FastAPI को दुकान",
+  "mr": "FastAPI दुकानातून"
+ },
+ "se mangwaya.": {
+  "en": "from the shop.",
+  "hi": "से मंगवाया।",
+  "mr": "मागवले."
+ },
+ "🏪": {
+  "en": "🏪",
+  "hi": "🏪",
+  "mr": "🏪"
+ },
+ "Café khola.": {
+  "en": "Opened the café.",
+  "hi": "Café खोला।",
+  "mr": "Café उघडला."
+ },
+ "app = poori dukaan.": {
+  "en": "app = the whole shop.",
+  "hi": "app = पूरी दुकान।",
+  "mr": "app = संपूर्ण दुकान."
+ },
+ "🪧": {
+  "en": "🪧",
+  "hi": "🪧",
+  "mr": "🪧"
+ },
+ "Board lagaya:": {
+  "en": "Put up a sign:",
+  "hi": "Board लगाया:",
+  "mr": "Board लावला:"
+ },
+ "GET / par ye chalega.": {
+  "en": "It runs on GET /.",
+  "hi": "GET / पर ये चलेगा।",
+  "mr": "GET / वर हे चालेल."
+ },
+ "👨‍🍳": {
+  "en": "👨‍🍳",
+  "hi": "👨‍🍳",
+  "mr": "👨‍🍳"
+ },
+ "Board ke neeche wala": {
+  "en": "The one under the sign",
+  "hi": "Board के नीचे वाला",
+  "mr": "Board खालचे"
+ },
+ "function = cook.": {
+  "en": "function = cook.",
+  "hi": "function = कुक।",
+  "mr": "function = कुक."
+ },
+ "🍵": {
+  "en": "🍵",
+  "hi": "🍵",
+  "mr": "🍵"
+ },
+ "Dict parosa, FastAPI": {
+  "en": "Served a dict, FastAPI",
+  "hi": "Dict परोसा, FastAPI",
+  "mr": "Dict वाढला, FastAPI"
+ },
+ "use JSON bana dega.": {
+  "en": "turns it into JSON.",
+  "hi": "उसे JSON बना देगा।",
+  "mr": "त्याचा JSON करेल."
+ },
+ "Har line ka kaam samjho, tab code yaad rahega 🧠": {
+  "en": "Understand each line's job and the code sticks 🧠",
+  "hi": "हर line का काम समझो, code याद रहेगा 🧠",
+  "mr": "प्रत्येक line चे काम समजा, code लक्षात राहील 🧠"
+ },
+ "🗣️ Pehla customer: CHAI!": {
+  "en": "🗣️ Pehla customer: CHAI!",
+  "hi": "🗣️ Pehla customer: CHAI!",
+  "mr": "🗣️ Pehla customer: CHAI!"
+ },
+ "🧑": {
+  "en": "🧑",
+  "hi": "🧑",
+  "mr": "🧑"
+ },
+ "Customer": {
+  "en": "Customer",
+  "hi": "Customer",
+  "mr": "Customer"
+ },
+ "☕": {
+  "en": "☕",
+  "hi": "☕",
+  "mr": "☕"
+ },
+ "FastAPI": {
+  "en": "FastAPI",
+  "hi": "FastAPI",
+  "mr": "FastAPI"
+ },
+ "__title__": {
+  "en": "Module 01 · Hello FastAPI",
+  "hi": "मॉड्यूल 01 · Hello FastAPI",
+  "mr": "मॉड्यूल 01 · Hello FastAPI"
+ },
+ "\n    ✉️\n    ": {
+  "en": "✉️",
+  "hi": "✉️",
+  "mr": "✉️"
+ },
+ "1️⃣ Client bolta hai: GET /drinks\n      ": {
+  "en": "1️⃣ Client says: GET /drinks",
+  "hi": "1️⃣ Client कहता है: GET /drinks",
+  "mr": "1️⃣ Client म्हणतो: GET /drinks"
+ },
+ "2️⃣ Waiter database se poochta hai\n      ": {
+  "en": "2️⃣ Waiter asks the database",
+  "hi": "2️⃣ Waiter database से पूछता है",
+  "mr": "2️⃣ Waiter database ला विचारतो"
+ },
+ "3️⃣ Database data wapas deta hai\n      ": {
+  "en": "3️⃣ Database returns the data",
+  "hi": "3️⃣ Database data लौटाता है",
+  "mr": "3️⃣ Database data परत देतो"
+ },
+ "4️⃣ Waiter JSON jawab laata hai ✅\n      ": {
+  "en": "4️⃣ Waiter brings the JSON reply ✅",
+  "hi": "4️⃣ Waiter JSON जवाब लाता है ✅",
+  "mr": "4️⃣ Waiter JSON उत्तर आणतो ✅"
+ },
+ "💬": {
+  "en": "💬",
+  "hi": "💬",
+  "mr": "💬"
+ },
+ "🗣️": {
+  "en": "🗣️",
+  "hi": "🗣️",
+  "mr": "🗣️"
+ },
+ "Customer chillaya: GET /": {
+  "en": "Customer shouts: GET /",
+  "hi": "Customer चिल्लाया: GET /",
+  "mr": "Customer ओरडला: GET /"
+ },
+ "read_root() function chala": {
+  "en": "read_root() runs",
+  "hi": "read_root() function चला",
+  "mr": "read_root() function चालले"
+ },
+ "📜": {
+  "en": "📜",
+  "hi": "📜",
+  "mr": "📜"
+ },
+ "Jawab: {\"message\": \"Welcome ☕\"}": {
+  "en": "Reply: {\"message\": \"Welcome ☕\"}",
+  "hi": "जवाब: {\"message\": \"Welcome ☕\"}",
+  "mr": "उत्तर: {\"message\": \"Welcome ☕\"}"
+ }
+}

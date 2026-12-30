@@ -17,27 +17,27 @@
 <g font-size="16" fill="#a6e3a1">
 <g opacity="0">
 <text x="590" y="110" font-size="32">📏</text>
-<text x="590" y="150">items, cursor aur</text>
-<text x="590" y="174">page ka size.</text>
+<text x="590" y="150">items, cursor and</text>
+<text x="590" y="174">page size.</text>
 <animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.0;0.005;0.245;0.25;1"/>
 </g>
 <g opacity="0">
 <text x="590" y="110" font-size="32">📍</text>
-<text x="590" y="150">Cursor se shuruaat</text>
-<text x="590" y="174">(pehli baar: 0).</text>
+<text x="590" y="150">Start from cursor</text>
+<text x="590" y="174">(first time: 0).</text>
 <animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.25;0.255;0.495;0.5;1"/>
 </g>
 <g opacity="0">
 <text x="590" y="110" font-size="32">✂️</text>
-<text x="590" y="150">Sirf ek page kaato.</text>
+<text x="590" y="150">Slice just one page.</text>
 <animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.5;0.505;0.745;0.75;1"/>
 </g>
 <g opacity="0">
 <text x="590" y="110" font-size="32">➡️</text>
-<text x="590" y="150">Agla cursor do, ya</text>
-<text x="590" y="174">None agar khatam.</text>
+<text x="590" y="150">Return next cursor, or</text>
+<text x="590" y="174">None if done.</text>
 <animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.75;0.755;0.995;1.0;1"/>
 </g>
 </g>
-<text x="430" y="306" font-size="13" text-anchor="middle" fill="#9399b2">Har line ka kaam samjho, tab code yaad rehta hai 🧠</text>
+<text x="430" y="306" font-size="13" text-anchor="middle" fill="#9399b2">Understand each line, and the code sticks 🧠</text>
 </svg>

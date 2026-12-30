@@ -17,26 +17,26 @@
 <g font-size="16" fill="#a6e3a1">
 <g opacity="0">
 <text x="590" y="110" font-size="32">🧮</text>
-<text x="590" y="150">Sawaal ka vector.</text>
+<text x="590" y="150">Question's vector.</text>
 <animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.0;0.005;0.245;0.25;1"/>
 </g>
 <g opacity="0">
 <text x="590" y="110" font-size="32">📏</text>
-<text x="590" y="150">Har chunk ka score</text>
-<text x="590" y="174">nikalo.</text>
+<text x="590" y="150">Get each chunk's</text>
+<text x="590" y="174">score.</text>
 <animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.25;0.255;0.495;0.5;1"/>
 </g>
 <g opacity="0">
 <text x="590" y="110" font-size="32">⬇️</text>
-<text x="590" y="150">Bade score se</text>
-<text x="590" y="174">chhote ki taraf sort.</text>
+<text x="590" y="150">Sort from high</text>
+<text x="590" y="174">score to low.</text>
 <animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.5;0.505;0.745;0.75;1"/>
 </g>
 <g opacity="0">
 <text x="590" y="110" font-size="32">🏆</text>
-<text x="590" y="150">Sirf top 3 rakho.</text>
+<text x="590" y="150">Keep top 3 only.</text>
 <animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.75;0.755;0.995;1.0;1"/>
 </g>
 </g>
-<text x="430" y="306" font-size="13" text-anchor="middle" fill="#9399b2">Har line ka kaam samjho, tab code yaad rehta hai 🧠</text>
+<text x="430" y="306" font-size="13" text-anchor="middle" fill="#9399b2">Understand each line's job and the code sticks 🧠</text>
 </svg>

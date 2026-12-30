@@ -1,0 +1,222 @@
+{
+ "🛠️ Tool ka safar": {
+  "en": "🛠 A tool's journey",
+  "hi": "🛠 Tool का सफ़र",
+  "mr": "🛠 Tool चा प्रवास"
+ },
+ "📝": {
+  "en": "📝",
+  "hi": "📝",
+  "mr": "📝"
+ },
+ "def + docstring": {
+  "en": "def + docstring",
+  "hi": "def + docstring",
+  "mr": "def + docstring"
+ },
+ "🧬": {
+  "en": "🧬",
+  "hi": "🧬",
+  "mr": "🧬"
+ },
+ "inputSchema": {
+  "en": "inputSchema",
+  "hi": "inputSchema",
+  "mr": "inputSchema"
+ },
+ "🤖": {
+  "en": "🤖",
+  "hi": "🤖",
+  "mr": "🤖"
+ },
+ "Model chunta hai": {
+  "en": "Model picks",
+  "hi": "Model चुनता है",
+  "mr": "Model निवडतो"
+ },
+ "▶️": {
+  "en": "▶️",
+  "hi": "▶️",
+  "mr": "▶️"
+ },
+ "tools/call": {
+  "en": "tools/call",
+  "hi": "tools/call",
+  "mr": "tools/call"
+ },
+ "📤": {
+  "en": "📤",
+  "hi": "📤",
+  "mr": "📤"
+ },
+ "result / isError": {
+  "en": "result / isError",
+  "hi": "result / isError",
+  "mr": "result / isError"
+ },
+ "🧰 Tool with error: line by line": {
+  "en": "🧰 Tool with error: line by line",
+  "hi": "🧰 Error वाला tool: लाइन दर लाइन",
+  "mr": "🧰 Error असलेला tool: ओळी ओळीने"
+ },
+ "@mcp.tool()": {
+  "en": "@mcp.tool()",
+  "hi": "@mcp.tool()",
+  "mr": "@mcp.tool()"
+ },
+ "def get_product(product_id: int) -> dict:": {
+  "en": "def get_product(product_id: int) -> dict:",
+  "hi": "def get_product(product_id: int) -> dict:",
+  "mr": "def get_product(product_id: int) -> dict:"
+ },
+ "    \"\"\"Product ki detail deta hai.\"\"\"": {
+  "en": "    \"\"\"Returns product details.\"\"\"",
+  "hi": "    \"\"\"Returns product details.\"\"\"",
+  "mr": "    \"\"\"Returns product details.\"\"\""
+ },
+ "    if product_id not in CATALOG:": {
+  "en": "    if product_id not in CATALOG:",
+  "hi": "    if product_id not in CATALOG:",
+  "mr": "    if product_id not in CATALOG:"
+ },
+ "        raise ToolError(\"Product nahi mila\")": {
+  "en": "        raise ToolError(\"Product not found\")",
+  "hi": "        raise ToolError(\"Product not found\")",
+  "mr": "        raise ToolError(\"Product not found\")"
+ },
+ "    return CATALOG[product_id]": {
+  "en": "    return CATALOG[product_id]",
+  "hi": "    return CATALOG[product_id]",
+  "mr": "    return CATALOG[product_id]"
+ },
+ "🔧": {
+  "en": "🔧",
+  "hi": "🔧",
+  "mr": "🔧"
+ },
+ "Ye function ab": {
+  "en": "This function is now",
+  "hi": "यह function अब",
+  "mr": "हे function आता"
+ },
+ "ek MCP tool hai.": {
+  "en": "an MCP tool.",
+  "hi": "एक MCP tool है।",
+  "mr": "एक MCP tool आहे."
+ },
+ "product_id: int =": {
+  "en": "product_id: int =",
+  "hi": "product_id: int =",
+  "mr": "product_id: int ="
+ },
+ "schema mein integer.": {
+  "en": "integer in schema.",
+  "hi": "schema में integer।",
+  "mr": "schema मध्ये integer."
+ },
+ "📖": {
+  "en": "📖",
+  "hi": "📖",
+  "mr": "📖"
+ },
+ "Model ye padhta hai.": {
+  "en": "The model reads this.",
+  "hi": "Model यह पढ़ता है।",
+  "mr": "Model हे वाचतो."
+ },
+ "🧯": {
+  "en": "🧯",
+  "hi": "🧯",
+  "mr": "🧯"
+ },
+ "Nahi mila? ToolError:": {
+  "en": "Not found? ToolError:",
+  "hi": "नहीं मिला? ToolError:",
+  "mr": "नाही मिळाला? ToolError:"
+ },
+ "model ko saaf wajah.": {
+  "en": "tells model why.",
+  "hi": "model को साफ़ वजह।",
+  "mr": "model ला स्पष्ट कारण."
+ },
+ "Mila to dict wapas.": {
+  "en": "Found? Return dict.",
+  "hi": "मिला तो dict लौटाओ।",
+  "mr": "सापडला तर dict परत."
+ },
+ "Har line ka kaam samjho, tab code yaad rehta hai 🧠": {
+  "en": "Understand each line and the code sticks 🧠",
+  "hi": "हर line का काम समझो, तब code याद रहता है 🧠",
+  "mr": "प्रत्येक ओळीचे काम समजा, मग code लक्षात राहतो 🧠"
+ },
+ "🛠️ Tool ka kaam": {
+  "en": "🛠 What a tool does",
+  "hi": "🛠 Tool का काम",
+  "mr": "🛠 Tool चे काम"
+ },
+ "Model": {
+  "en": "Model",
+  "hi": "Model",
+  "mr": "Model"
+ },
+ "🧰": {
+  "en": "🧰",
+  "hi": "🧰",
+  "mr": "🧰"
+ },
+ "Tool": {
+  "en": "Tool",
+  "hi": "Tool",
+  "mr": "Tool"
+ },
+ "Python function likho, docstring mein batao kya karta hai": {
+  "en": "Write a Python function, describe it in the docstring",
+  "hi": "Python function लिखो, docstring में बताओ क्या करता है",
+  "mr": "Python function लिहा, docstring मध्ये काय करतो ते सांगा"
+ },
+ "Type hints se JSON schema apne aap banta hai": {
+  "en": "Type hints generate the JSON schema automatically",
+  "hi": "Type hints से JSON schema अपने आप बनता है",
+  "mr": "Type hints मधून JSON schema आपोआप तयार होतो"
+ },
+ "Model docstring padhkar sahi tool chunta hai": {
+  "en": "Model reads the docstring, picks the right tool",
+  "hi": "Model docstring पढ़कर सही tool चुनता है",
+  "mr": "Model docstring वाचून योग्य tool निवडतो"
+ },
+ "Client tools/call bhejta hai": {
+  "en": "The client sends tools/call",
+  "hi": "Client tools/call भेजता है",
+  "mr": "Client tools/call पाठवतो"
+ },
+ "Success par result, galti par isError: true": {
+  "en": "Success: result. Failure: isError: true",
+  "hi": "Success पर result, गलती पर isError: true",
+  "mr": "Success वर result, चूक झाल्यास isError: true"
+ },
+ "📞": {
+  "en": "📞",
+  "hi": "📞",
+  "mr": "📞"
+ },
+ "Model docstring padhta hai: 'ye tool kya karta hai'": {
+  "en": "Model reads the docstring: 'what this tool does'",
+  "hi": "Model docstring पढ़ता है: 'ये tool क्या करता है'",
+  "mr": "Model docstring वाचतो: 'हा tool काय करतो'"
+ },
+ "Sahi arguments bheje: tool chala": {
+  "en": "Correct arguments sent: the tool ran",
+  "hi": "सही arguments भेजे: tool चला",
+  "mr": "योग्य arguments पाठवले: tool चालला"
+ },
+ "🚫": {
+  "en": "🚫",
+  "hi": "🚫",
+  "mr": "🚫"
+ },
+ "Galat type: isError=true, model dobara try karta hai": {
+  "en": "Wrong type: isError=true, the model tries again",
+  "hi": "गलत type: isError=true, model दोबारा try करता है",
+  "mr": "चुकीचा type: isError=true, model पुन्हा try करतो"
+ }
+}

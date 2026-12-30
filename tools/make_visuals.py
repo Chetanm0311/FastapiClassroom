@@ -1,6 +1,6 @@
 """Generates the animated SVGs (flow, funny scene, code walkthrough) for the RAG and MCP modules.
 
-    python tools/make_visuals.py          # rewrites animation.svg, story-scene.svg, code-walkthrough.svg in each module
+    python tools/make_visuals.py          # rewrites the source SVGs in tools/svg_src/; then run tools/svg_i18n/build.py
 
 Each module is described by a small spec below, so the pictures stay consistent and are easy to change.
 """
@@ -275,7 +275,7 @@ SPECS = {
 
 def main():
     for rel, spec in SPECS.items():
-        folder = ROOT / rel
+        folder = ROOT / "tools" / "svg_src" / rel     # sources; tools/svg_i18n/build.py writes en/hi/mr into the module
         folder.mkdir(parents=True, exist_ok=True)
         flow(folder / "animation.svg", *spec["flow"])
         scene(folder / "story-scene.svg", *spec["scene"])

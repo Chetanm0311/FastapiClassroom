@@ -53,7 +53,7 @@ class McpRequestIn(BaseModel):
 def _lab(lab_id: str) -> dict:
     lab = LABS_BY_ID.get(lab_id)
     if lab is None:
-        raise HTTPException(404, "Project nahi mila")
+        raise HTTPException(404, "Project not found")
     return lab
 
 
@@ -62,7 +62,7 @@ def _clean(files: dict[str, str], lab: dict) -> dict[str, str]:
     if set(files) != set(lab["file_order"]):
         raise HTTPException(400, f"Ye files chahiye: {', '.join(lab['file_order'])}")
     if any(len(v) > MAX_FILE for v in files.values()):
-        raise HTTPException(413, "File bahut badi hai")
+        raise HTTPException(413, "File is too large")
     return files
 
 
@@ -163,7 +163,7 @@ def mcp_request(body: McpRequestIn):
 def mcp_agent(body: AgentIn):
     """Let the LOCAL model (Ollama) answer using the tools of the student's connected MCP server."""
     if not inspector.client:
-        raise HTTPException(400, "Pehle 🔌 Connect karo")
+        raise HTTPException(400, "Press 🔌 Connect first")
     try:
         result = run_agent(body.question, inspector.client, max_steps=5)
     except OllamaUnavailable as exc:
@@ -206,12 +206,12 @@ def mcp_start(lab_id: str, body: FilesIn):
     """Start the student's MCP server, do the handshake and list everything it offers."""
     lab = _lab(lab_id)
     if lab["type"] != "mcp":
-        raise HTTPException(400, "Ye MCP project nahi hai")
+        raise HTTPException(400, "This is not an MCP project")
     files = _clean(body.files, lab)
     try:
         return inspector.start(lab_id, project_files(files, lab))
     except McpError as exc:
-        raise HTTPException(500, f"Server start nahi hua:\n{exc}")
+        raise HTTPException(500, f"Server failed to start:\n{exc}")
 
 
 @router.post("/{lab_id}/run")
@@ -219,12 +219,12 @@ def run(lab_id: str, body: FilesIn):
     """Write the project to a folder and start it as a real server for the preview iframe (web labs)."""
     lab = _lab(lab_id)
     if lab["type"] != "web":
-        raise HTTPException(400, "Is project mein preview nahi hai. Inspector se 'Connect' karo")
+        raise HTTPException(400, "This project has no preview. Use 'Connect' in the Inspector")
     files = _clean(body.files, lab)
     stop_lab()
     port = next((p for p in LAB_PORTS if not _port_in_use(p)), None)
     if port is None:
-        raise HTTPException(409, "Preview ke liye koi khaali port nahi mila")
+        raise HTTPException(409, "No free port found for the preview")
     project = LAB_ROOT / lab_id
     shutil.rmtree(project, ignore_errors=True)
     for rel, text in project_files(files, lab).items():
@@ -248,4 +248,4 @@ def run(lab_id: str, body: FilesIn):
             pass
     tail = LOG_FILE.read_text(errors="replace")[-1800:]
     stop_lab()
-    raise HTTPException(500, f"Server start nahi hua:\n{tail}")
+    raise HTTPException(500, f"Server failed to start:\n{tail}")

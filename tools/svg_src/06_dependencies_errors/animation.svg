@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" width="800" height="300" font-family="Arial, sans-serif">
+  <rect width="800" height="300" rx="16" fill="#f5f0ff"/>
+  <text x="400" y="34" font-size="20" text-anchor="middle" fill="#3b2a73" font-weight="bold">🚪 Depends = pehle gate, phir kitchen</text>
+
+  <line x1="60" y1="150" x2="730" y2="150" stroke="#cdbff0" stroke-width="6" stroke-dasharray="12 10"/>
+
+  <text x="60" y="185" font-size="38" text-anchor="middle">🧑</text>
+  <text x="260" y="175" font-size="44" text-anchor="middle">📏</text>
+  <text x="260" y="205" font-size="13" text-anchor="middle" fill="#3b2a73">pagination</text>
+  <text x="480" y="175" font-size="48" text-anchor="middle">🧑‍💼</text>
+  <text x="480" y="205" font-size="13" text-anchor="middle" fill="#3b2a73">require_staff (Manager)</text>
+  <text x="725" y="185" font-size="38" text-anchor="middle">🍳</text>
+  <text x="725" y="205" font-size="13" text-anchor="middle" fill="#3b2a73">endpoint</text>
+
+  <!-- A: wrong key -->
+  <text y="135" font-size="26" text-anchor="middle">📄
+    <animate attributeName="x" dur="12s" repeatCount="indefinite" values="60;480;480;60;60" keyTimes="0;0.25;0.3;0.45;1"/>
+    <animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="1;1;0;0" keyTimes="0;0.45;0.47;1"/>
+  </text>
+  <text x="400" y="90" font-size="17" text-anchor="middle" fill="#b91c1c" font-weight="bold" opacity="0">🔑 key: "galat" → ❌ 401 Staff only!
+    <animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.25;0.27;0.45;0.47;1"/></text>
+
+  <!-- B: right key -->
+  <text y="135" font-size="26" text-anchor="middle" x="60" opacity="0">📄
+    <animate attributeName="x" dur="12s" repeatCount="indefinite" values="60;60;480;725;725" keyTimes="0;0.5;0.7;0.9;1"/>
+    <animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.5;0.51;0.9;0.92;1"/>
+  </text>
+  <text x="400" y="90" font-size="17" text-anchor="middle" fill="#15803d" font-weight="bold" opacity="0">🔑 key: "chai123" → ✅ 204 Deleted
+    <animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.7;0.72;0.9;0.92;1"/></text>
+
+  <text x="400" y="270" font-size="15" text-anchor="middle" fill="#555">Gate ek baar likho, har endpoint par lagao. Code dobara nahi likhna! 😎</text>
+</svg>

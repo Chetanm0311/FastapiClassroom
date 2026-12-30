@@ -1,0 +1,232 @@
+{
+ "🦙 Local AI (Ollama) ke saath RAG": {
+  "en": "🦙 RAG with local AI (Ollama)",
+  "hi": "🦙 Local AI (Ollama) के साथ RAG",
+  "mr": "🦙 Local AI (Ollama) सह RAG"
+ },
+ "🦙": {
+  "en": "🦙",
+  "hi": "🦙",
+  "mr": "🦙"
+ },
+ "Ollama chalu": {
+  "en": "Start Ollama",
+  "hi": "Ollama चालू",
+  "mr": "Ollama सुरू"
+ },
+ "🧮": {
+  "en": "🧮",
+  "hi": "🧮",
+  "mr": "🧮"
+ },
+ "Asli embeddings": {
+  "en": "Real embeddings",
+  "hi": "असली embeddings",
+  "mr": "खरे embeddings"
+ },
+ "🗄️": {
+  "en": "🗄️",
+  "hi": "🗄️",
+  "mr": "🗄️"
+ },
+ "Index": {
+  "en": "Index",
+  "hi": "Index",
+  "mr": "Index"
+ },
+ "🔎": {
+  "en": "🔎",
+  "hi": "🔎",
+  "mr": "🔎"
+ },
+ "Retrieve": {
+  "en": "Retrieve",
+  "hi": "Retrieve",
+  "mr": "Retrieve"
+ },
+ "🤖": {
+  "en": "🤖",
+  "hi": "🤖",
+  "mr": "🤖"
+ },
+ "Asli LLM": {
+  "en": "Real LLM",
+  "hi": "असली LLM",
+  "mr": "खरा LLM"
+ },
+ "🦙 Asli RAG: line by line": {
+  "en": "🦙 Real RAG: line by line",
+  "hi": "🦙 असली RAG: लाइन दर लाइन",
+  "mr": "🦙 खरा RAG: ओळ by ओळ"
+ },
+ "vectors = ollama_embed(docs)": {
+  "en": "vectors = ollama_embed(docs)",
+  "hi": "vectors = ollama_embed(docs)",
+  "mr": "vectors = ollama_embed(docs)"
+ },
+ "qv = ollama_embed(question)": {
+  "en": "qv = ollama_embed(question)",
+  "hi": "qv = ollama_embed(question)",
+  "mr": "qv = ollama_embed(question)"
+ },
+ "top = sorted(scores, reverse=True)[:2]": {
+  "en": "top = sorted(scores, reverse=True)[:2]",
+  "hi": "top = sorted(scores, reverse=True)[:2]",
+  "mr": "top = sorted(scores, reverse=True)[:2]"
+ },
+ "prompt = build_prompt(question, top)": {
+  "en": "prompt = build_prompt(question, top)",
+  "hi": "prompt = build_prompt(question, top)",
+  "mr": "prompt = build_prompt(question, top)"
+ },
+ "answer = ollama_generate(prompt)": {
+  "en": "answer = ollama_generate(prompt)",
+  "hi": "answer = ollama_generate(prompt)",
+  "mr": "answer = ollama_generate(prompt)"
+ },
+ "Saare docs ke asli": {
+  "en": "Real vectors for",
+  "hi": "सभी docs के असली",
+  "mr": "सर्व docs चे खरे"
+ },
+ "vectors, ek baar.": {
+  "en": "all docs, once.",
+  "hi": "vectors, एक बार।",
+  "mr": "vectors, एकदाच."
+ },
+ "❓": {
+  "en": "❓",
+  "hi": "❓",
+  "mr": "❓"
+ },
+ "Sawaal ka vector.": {
+  "en": "Question's vector.",
+  "hi": "सवाल का vector।",
+  "mr": "प्रश्नाचा vector."
+ },
+ "🏆": {
+  "en": "🏆",
+  "hi": "🏆",
+  "mr": "🏆"
+ },
+ "Sabse paas wale 2": {
+  "en": "The 2 closest",
+  "hi": "सबसे पास वाले 2",
+  "mr": "सर्वात जवळचे 2"
+ },
+ "chunks.": {
+  "en": "chunks.",
+  "hi": "chunks।",
+  "mr": "chunks."
+ },
+ "🧾": {
+  "en": "🧾",
+  "hi": "🧾",
+  "mr": "🧾"
+ },
+ "Context + sawaal =": {
+  "en": "Context + question =",
+  "hi": "Context + सवाल =",
+  "mr": "Context + प्रश्न ="
+ },
+ "prompt.": {
+  "en": "prompt.",
+  "hi": "prompt।",
+  "mr": "prompt."
+ },
+ "Local llama3.2 jawab": {
+  "en": "Local llama3.2 writes",
+  "hi": "Local llama3.2 जवाब",
+  "mr": "Local llama3.2 उत्तर"
+ },
+ "banata hai.": {
+  "en": "the answer.",
+  "hi": "बनाता है।",
+  "mr": "बनवतो."
+ },
+ "Har line ka kaam samjho, tab code yaad rehta hai 🧠": {
+  "en": "Understand each line's job and the code sticks 🧠",
+  "hi": "हर line का काम समझो, code याद रहेगा 🧠",
+  "mr": "प्रत्येक ओळीचे काम समजा, code लक्षात राहतो 🧠"
+ },
+ "🦙 Apna AI, apne laptop par": {
+  "en": "🦙 Your own AI, on your laptop",
+  "hi": "🦙 अपना AI, अपने laptop पर",
+  "mr": "🦙 आपला AI, आपल्या laptop वर"
+ },
+ "🧑": {
+  "en": "🧑",
+  "hi": "🧑",
+  "mr": "🧑"
+ },
+ "Tum": {
+  "en": "You",
+  "hi": "तुम",
+  "mr": "तुम्ही"
+ },
+ "💻": {
+  "en": "💻",
+  "hi": "💻",
+  "mr": "💻"
+ },
+ "Tumhara laptop": {
+  "en": "Your laptop",
+  "hi": "तुम्हारा laptop",
+  "mr": "तुमचा laptop"
+ },
+ "Ollama app chalu, models pull ho chuke (llama3.2, nomic-embed-text)": {
+  "en": "Ollama app running, models pulled (llama3.2, nomic-embed-text)",
+  "hi": "Ollama app चालू, models pull हो चुके (llama3.2, nomic-embed-text)",
+  "mr": "Ollama app सुरू, models pull झाले (llama3.2, nomic-embed-text)"
+ },
+ "Har chunk ka seekha hua vector: 768 numbers": {
+  "en": "Each chunk's learned vector: 768 numbers",
+  "hi": "हर chunk का सीखा हुआ vector: 768 numbers",
+  "mr": "प्रत्येक chunk चा शिकलेला vector: 768 numbers"
+ },
+ "Vectors laptop ki memory mein index ban gaye": {
+  "en": "Vectors indexed in the laptop's memory",
+  "hi": "Vectors laptop की memory में index बन गए",
+  "mr": "Vectors laptop च्या memory मध्ये index झाले"
+ },
+ "Sawaal ka vector, sabse paas wale chunks": {
+  "en": "Question vector, nearest chunks",
+  "hi": "सवाल का vector, सबसे पास वाले chunks",
+  "mr": "प्रश्नाचा vector, सर्वात जवळचे chunks"
+ },
+ "llama3.2 context padhkar jawab likhta hai": {
+  "en": "llama3.2 reads context, writes answer",
+  "hi": "llama3.2 context पढ़कर जवाब लिखता है",
+  "mr": "llama3.2 context वाचून उत्तर लिहितो"
+ },
+ "🔒": {
+  "en": "🔒",
+  "hi": "🔒",
+  "mr": "🔒"
+ },
+ "Data laptop se bahar nahi jata": {
+  "en": "Data never leaves the laptop",
+  "hi": "Data laptop से बाहर नहीं जाता",
+  "mr": "Data laptop बाहेर जात नाही"
+ },
+ "💸": {
+  "en": "💸",
+  "hi": "💸",
+  "mr": "💸"
+ },
+ "Na API key, na bill": {
+  "en": "No API key, no bill",
+  "hi": "न API key, न bill",
+  "mr": "ना API key, ना bill"
+ },
+ "🐢": {
+  "en": "🐢",
+  "hi": "🐢",
+  "mr": "🐢"
+ },
+ "Chhota model: kabhi galti bhi karta hai": {
+  "en": "Small model: sometimes makes mistakes",
+  "hi": "छोटा model: कभी गलती भी करता है",
+  "mr": "लहान model: कधी चुकतोही"
+ }
+}
